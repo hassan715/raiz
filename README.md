@@ -77,3 +77,14 @@ npm run tauri dev
 # 4. Build for production
 npm run tauri build
 ```
+
+### Using Docker instead
+
+If you'd rather not install Rust, Node and the Tauri system libraries locally, the
+repo includes a Docker setup. See [docs/DOCKER.md](docs/DOCKER.md) for details.
+
+```bash
+docker compose run --rm check   # lint, typecheck, clippy, fmt, tests
+docker compose up dev           # run the app with hot reload
+docker build --target artifacts --output type=local,dest=dist-docker .   # .rpm/.deb
+```

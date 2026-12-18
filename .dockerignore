@@ -1,0 +1,21 @@
+# Keep the build context small and reproducible.
+node_modules
+dist
+dist-ssr
+src-tauri/target
+dist-docker
+**/*.log
+.vscode
+.idea
+.DS_Store
+.env
+.env.*
+*.local
+
+# Never send vault data into an image
+*.enc
+*.sqlite
+.raiz
+
+# Note: .git is intentionally NOT ignored – vite.config.ts reads the commit
+# count from it to compute the build number.

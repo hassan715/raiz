@@ -25,3 +25,7 @@ dist-ssr
 src-tauri/target
 *.enc
 *.sqlite
+
+# Docker build output
+dist-docker
+.env
