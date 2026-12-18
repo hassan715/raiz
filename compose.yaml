@@ -1,0 +1,80 @@
+# Raiz – Docker Compose setup (see docs/DOCKER.md).
+#
+#   docker compose run --rm check   # lint, typecheck, clippy, fmt, cargo test
+#   docker compose run --rm shell   # interactive shell with the full toolchain
+#   docker compose up dev           # `npm run tauri dev` with the window on your desktop
+
+x-raiz-common: &raiz-common
+  build:
+    context: .
+    target: dev
+    args:
+      USER_UID: ${UID:-1000}
+      USER_GID: ${GID:-1000}
+  image: raiz-dev:latest
+  working_dir: /app
+  volumes:
+    # `z` = shared SELinux label so the container can read the repo on Fedora
+    - .:/app:z
+    # Linux-container builds of these must not clash with host-native ones
+    - node_modules:/app/node_modules
+    - cargo-target:/app/src-tauri/target
+    - cargo-registry:/usr/local/cargo/registry
+    - cargo-git:/usr/local/cargo/git
+    # Throw-away vault for development – your real ~/.raiz is NOT mounted
+    - raiz-dev-data:/home/raiz/.raiz
+
+services:
+  check:
+    <<: *raiz-common
+    profiles: [tools]
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        npm run typecheck
+        npm run lint
+        cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
+        cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
+        cargo test --manifest-path src-tauri/Cargo.toml
+
+  shell:
+    <<: *raiz-common
+    profiles: [tools]
+    stdin_open: true
+    tty: true
+    command: bash
+
+  dev:
+    <<: *raiz-common
+    command: npm run tauri dev
+    environment:
+      # Wayland first (Fedora default), XWayland/X11 as fallback
+      GDK_BACKEND: wayland,x11
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-wayland-0}
+      XDG_RUNTIME_DIR: /run/user/host
+      DISPLAY: ${DISPLAY:-:0}
+      # WebKitGTK's DMA-BUF renderer often fails inside containers
+      WEBKIT_DISABLE_DMABUF_RENDERER: '1'
+    volumes:
+      - .:/app:z
+      - node_modules:/app/node_modules
+      - cargo-target:/app/src-tauri/target
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+      - raiz-dev-data:/home/raiz/.raiz
+      - ${XDG_RUNTIME_DIR:-/run/user/1000}:/run/user/host
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    devices:
+      - /dev/dri:/dev/dri
+    security_opt:
+      # SELinux blocks access to the host display sockets otherwise
+      - label=disable
+
+volumes:
+  node_modules:
+  cargo-target:
+  cargo-registry:
+  cargo-git:
+  raiz-dev-data:
