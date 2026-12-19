@@ -92,6 +92,16 @@ and `cargo-registry` volumes.
   SELinux on and mount the repo with `:z`.
 - `WEBKIT_DISABLE_DMABUF_RENDERER=1` is set because WebKitGTK's DMA-BUF renderer
   often fails inside containers and shows a blank window.
+- Your runtime folder (`$XDG_RUNTIME_DIR`, usually `/run/user/1000`) is
+  mounted at the same path inside the container. This lets the app reach your
+  desktop's accessibility service, so screen readers such as Orca can read it.
+  It also means the app inside the container can reach your desktop session
+  bus, just as it would when run natively.
+- These warnings are harmless and can be ignored:
+  `amdgpu: os_same_file_description …` (Docker's security profile blocks a
+  system call the graphics driver uses), `Failed to load module
+"colorreload-gtk-module"` and similar (KDE add-ons that aren't installed in
+  the container), and Compose's `Watch → watch is not yet configured` hint.
 - Global shortcuts and the tray icon depend on the host session's D-Bus and
   might not work inside the container. Test those features with a native
   build or the installed package.
