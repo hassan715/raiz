@@ -53,7 +53,9 @@ services:
       # Wayland first (Fedora default), XWayland/X11 as fallback
       GDK_BACKEND: wayland,x11
       WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-wayland-0}
-      XDG_RUNTIME_DIR: /run/user/host
+      # Same path as on the host: the session bus hands out host paths (e.g. the
+      # accessibility bus at $XDG_RUNTIME_DIR/at-spi/bus_0), so they must resolve here too
+      XDG_RUNTIME_DIR: ${XDG_RUNTIME_DIR:-/run/user/1000}
       DISPLAY: ${DISPLAY:-:0}
       # WebKitGTK's DMA-BUF renderer often fails inside containers
       WEBKIT_DISABLE_DMABUF_RENDERER: '1'
@@ -64,7 +66,7 @@ services:
       - cargo-registry:/usr/local/cargo/registry
       - cargo-git:/usr/local/cargo/git
       - raiz-dev-data:/home/raiz/.raiz
-      - ${XDG_RUNTIME_DIR:-/run/user/1000}:/run/user/host
+      - ${XDG_RUNTIME_DIR:-/run/user/1000}:${XDG_RUNTIME_DIR:-/run/user/1000}
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
     devices:
       - /dev/dri:/dev/dri
