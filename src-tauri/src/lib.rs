@@ -740,7 +740,7 @@ pub fn run() {
             let quit_i = MenuItem::with_id(app, "quit", "Quit Raiz", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&toggle_i, &quit_i])?;
 
-            let _tray = TrayIconBuilder::with_id(TRAY_ID)
+            let tray = TrayIconBuilder::with_id(TRAY_ID)
                 .icon(app.default_window_icon().unwrap().clone())
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id.as_ref() {
@@ -778,6 +778,11 @@ pub fn run() {
                     }
                 })
                 .build(app)?;
+
+            // Start hidden: the setting lives in the frontend's localStorage, so the
+            // main window shows the icon once it has read it (syncTrayVisibility in
+            // src/utils/tray.ts). This avoids the icon flashing when the setting is off.
+            tray.set_visible(false)?;
 
             Ok(())
         })
