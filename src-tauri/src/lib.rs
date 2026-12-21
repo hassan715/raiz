@@ -20,6 +20,9 @@ use tauri::Manager;
 use tauri_plugin_autostart::MacosLauncher;
 use tauri_plugin_clipboard_manager::ClipboardExt;
 
+/// Tray icon id; the frontend looks it up to show/hide it (see src/utils/tray.ts).
+const TRAY_ID: &str = "raiz-tray";
+
 #[cfg(target_family = "unix")]
 fn prevent_os_swap() {
     unsafe {
@@ -736,7 +739,7 @@ pub fn run() {
             let quit_i = MenuItem::with_id(app, "quit", "Quit Raiz", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&toggle_i, &quit_i])?;
 
-            let _tray = TrayIconBuilder::new()
+            let _tray = TrayIconBuilder::with_id(TRAY_ID)
                 .icon(app.default_window_icon().unwrap().clone())
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id.as_ref() {

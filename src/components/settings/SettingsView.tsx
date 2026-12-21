@@ -8,6 +8,7 @@ import {
   isEnabled as isAutostartEnabled,
 } from '@tauri-apps/plugin-autostart';
 import { useTheme } from '../../context/ThemeContext';
+import { syncTrayVisibility } from '../../utils/tray';
 import { InnerVault } from '../../types';
 import {
   Shield,
@@ -495,6 +496,7 @@ export default function SettingsView() {
                   onChange={(v) => {
                     setKeepInTray(v);
                     localStorage.setItem('raiz_keep_tray', v.toString());
+                    syncTrayVisibility();
                   }}
                   title="Keep Raiz in the notification area"
                   description="Raiz will be available in the notification area even when the main window is closed."
