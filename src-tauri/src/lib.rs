@@ -708,6 +708,7 @@ fn update_accessed_at(account_id: Uuid, state: tauri::State<'_, AppState>) -> Re
     }
 }
 
+#[cfg(not(tarpaulin_include))]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     prevent_os_swap();
