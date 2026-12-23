@@ -20,6 +20,9 @@ use tauri::Manager;
 use tauri_plugin_autostart::MacosLauncher;
 use tauri_plugin_clipboard_manager::ClipboardExt;
 
+/// Tray icon id, used to find the tray when removing it.
+const TRAY_ID: &str = "raiz-tray";
+
 #[cfg(target_family = "unix")]
 fn prevent_os_swap() {
     unsafe {
@@ -705,6 +708,66 @@ fn update_accessed_at(account_id: Uuid, state: tauri::State<'_, AppState>) -> Re
     }
 }
 
+/// Shows the main window if it is hidden, hides it otherwise.
+#[cfg(not(tarpaulin_include))]
+fn toggle_main_window(app: &tauri::AppHandle) {
+    if let Some(window) = app.get_webview_window("main") {
+        if window.is_visible().unwrap_or(false) {
+            let _ = window.hide();
+        } else {
+            let _ = window.show();
+            let _ = window.set_focus();
+        }
+    }
+}
+
+#[cfg(not(tarpaulin_include))]
+fn build_tray(app: &tauri::AppHandle) -> tauri::Result<()> {
+    let toggle_i = MenuItem::with_id(app, "toggle", "Show/Hide Raiz", true, None::<&str>)?;
+    let quit_i = MenuItem::with_id(app, "quit", "Quit Raiz", true, None::<&str>)?;
+    let menu = Menu::with_items(app, &[&toggle_i, &quit_i])?;
+
+    TrayIconBuilder::with_id(TRAY_ID)
+        .icon(app.default_window_icon().unwrap().clone())
+        .menu(&menu)
+        .on_menu_event(|app, event| match event.id.as_ref() {
+            "quit" => app.exit(0),
+            "toggle" => toggle_main_window(app),
+            _ => {}
+        })
+        .on_tray_icon_event(|tray, event| {
+            if let TrayIconEvent::Click {
+                button: MouseButton::Left,
+                button_state: MouseButtonState::Up,
+                ..
+            } = event
+            {
+                toggle_main_window(tray.app_handle());
+            }
+        })
+        .build(app)?;
+    Ok(())
+}
+
+/// Shows or hides the tray icon to match the "Keep Raiz in the notification area"
+/// setting, which lives in the frontend's localStorage (see src/utils/tray.ts).
+///
+/// The tray is created lazily, the first time the setting is on. With the setting
+/// off at launch it is never registered, so StatusNotifierItem trays (KDE, GNOME
+/// with AppIndicator) don't reserve an empty slot for it. Once created it is only
+/// hidden and shown: removing it leaves its D-Bus object behind, and a new tray
+/// with the same id then fails to register.
+#[cfg(not(tarpaulin_include))]
+#[tauri::command]
+fn set_tray_enabled(app: tauri::AppHandle, enabled: bool) -> Result<(), String> {
+    match app.tray_by_id(TRAY_ID) {
+        Some(tray) => tray.set_visible(enabled).map_err(|e| e.to_string()),
+        None if enabled => build_tray(&app).map_err(|e| e.to_string()),
+        None => Ok(()),
+    }
+}
+
+#[cfg(not(tarpaulin_include))]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     prevent_os_swap();
@@ -731,52 +794,6 @@ pub fn run() {
             Some(vec![]),
         ))
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
-        .setup(|app| {
-            let toggle_i = MenuItem::with_id(app, "toggle", "Show/Hide Raiz", true, None::<&str>)?;
-            let quit_i = MenuItem::with_id(app, "quit", "Quit Raiz", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&toggle_i, &quit_i])?;
-
-            let _tray = TrayIconBuilder::new()
-                .icon(app.default_window_icon().unwrap().clone())
-                .menu(&menu)
-                .on_menu_event(|app, event| match event.id.as_ref() {
-                    "quit" => app.exit(0),
-                    "toggle" => {
-                        if let Some(window) = app.get_webview_window("main") {
-                            let is_visible = window.is_visible().unwrap_or(false);
-                            if is_visible {
-                                let _ = window.hide();
-                            } else {
-                                let _ = window.show();
-                                let _ = window.set_focus();
-                            }
-                        }
-                    }
-                    _ => {}
-                })
-                .on_tray_icon_event(|tray, event| {
-                    if let TrayIconEvent::Click {
-                        button: MouseButton::Left,
-                        button_state: MouseButtonState::Up,
-                        ..
-                    } = event
-                    {
-                        let app = tray.app_handle();
-                        if let Some(window) = app.get_webview_window("main") {
-                            let is_visible = window.is_visible().unwrap_or(false);
-                            if is_visible {
-                                let _ = window.hide();
-                            } else {
-                                let _ = window.show();
-                                let _ = window.set_focus();
-                            }
-                        }
-                    }
-                })
-                .build(app)?;
-
-            Ok(())
-        })
         .manage(state)
         .invoke_handler(tauri::generate_handler![
             check_vault_exists,
@@ -807,7 +824,8 @@ pub fn run() {
             update_profile_name,
             move_account_to_vault,
             get_most_common_username,
-            update_accessed_at
+            update_accessed_at,
+            set_tray_enabled
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

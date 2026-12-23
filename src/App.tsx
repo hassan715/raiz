@@ -11,6 +11,7 @@ import SettingsView from './components/settings/SettingsView';
 import TitleBar from './components/layout/TitleBar';
 import { useVault } from './context/VaultContext';
 import { useIdleTimeout } from './hooks/useIdleTimeout';
+import { isKeepInTrayEnabled, syncTrayVisibility } from './utils/tray';
 import { ThemeProvider } from './context/ThemeContext';
 
 // Helper to safely enforce strict Tauri shortcut formatting
@@ -55,6 +56,16 @@ function MainWindow({ appWindow, isBlurred }: { appWindow: Window; isBlurred: bo
     const saved = localStorage.getItem('raiz_auto_lock');
     return saved ? parseInt(saved, 10) : 10;
   });
+
+  // Match the tray icon to the "Keep Raiz in the notification area" setting
+  useEffect(() => {
+    syncTrayVisibility();
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'raiz_keep_tray') syncTrayVisibility();
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
 
   const lockVaultRef = useRef(lockVault);
   useEffect(() => {
@@ -210,8 +221,7 @@ function MainWindow({ appWindow, isBlurred }: { appWindow: Window; isBlurred: bo
             return;
           }
 
-          const keepInTray = localStorage.getItem('raiz_keep_tray') !== 'false';
-          if (keepInTray) {
+          if (isKeepInTrayEnabled()) {
             event.preventDefault();
             await appWindow.hide();
           }
