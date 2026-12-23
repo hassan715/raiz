@@ -17,8 +17,6 @@
     "core:window:allow-show",
     "core:window:allow-hide",
     "core:window:allow-destroy",
-    "core:tray:allow-get-by-id",
-    "core:tray:allow-set-visible",
     "core:window:allow-set-focus",
     "core:window:allow-create",
     "core:webview:allow-create-webview-window",

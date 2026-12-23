@@ -1,16 +1,15 @@
-import { TrayIcon } from '@tauri-apps/api/tray';
-
-// Must match TRAY_ID in src-tauri/src/lib.rs
-const TRAY_ID = 'raiz-tray';
+import { invoke } from '@tauri-apps/api/core';
 
 export const isKeepInTrayEnabled = () => localStorage.getItem('raiz_keep_tray') !== 'false';
 
-/** Shows or hides the tray icon to match the "Keep Raiz in the notification area" setting. */
+/**
+ * Shows or hides the tray icon to match the "Keep Raiz in the notification area" setting.
+ * The tray is not created at startup, so this is also what first creates it.
+ */
 export async function syncTrayVisibility(): Promise<void> {
   try {
-    const tray = await TrayIcon.getById(TRAY_ID);
-    await tray?.setVisible(isKeepInTrayEnabled());
+    await invoke('set_tray_enabled', { enabled: isKeepInTrayEnabled() });
   } catch (error) {
-    console.error('Failed to update tray icon visibility:', error);
+    console.error('Failed to update the tray icon:', error);
   }
 }
