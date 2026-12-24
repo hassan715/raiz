@@ -1,0 +1,39 @@
+name: Retry stalled build
+
+# GitHub sometimes can't find a free macOS runner. After about 15 minutes in the
+# queue it cancels the job ("The job was not acquired by Runner of type hosted
+# even after multiple attempts") and the Build run fails without having built
+# anything. This re-runs only those jobs, at most twice per run.
+#
+# workflow_run only runs from the copy of this file on the default branch.
+
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Re-run jobs that never got a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          # A job GitHub never started is cancelled with no runner assigned.
+          # Jobs that ran and failed have a runner, and are left alone.
+          stalled=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" \
+            --jq '[.jobs[] | select(.conclusion == "cancelled" and (.runner_name // "") == "") | .name] | join(", ")')
+          if [ -z "$stalled" ]; then
+            echo "No stalled jobs; nothing to retry."
+            exit 0
+          fi
+          echo "Re-running jobs that never got a runner: $stalled"
+          gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"

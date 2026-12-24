@@ -13,11 +13,23 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its older, still-running build, so stale
+# jobs don't hold a place in the macOS queue. Each push to dev or master has a
+# group of its own, so those runs are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     # We use a matrix to test compiling on all 3 major desktop OSes
     runs-on: ${{ matrix.os }}
+    # Time spent waiting for a runner doesn't count; this only stops a hung build.
+    timeout-minutes: 45
     strategy:
+      # Let the other OSes finish when one fails, so a stalled macOS job
+      # doesn't hide whether Linux and Windows build.
+      fail-fast: false
       matrix:
         os: [ubuntu-22.04, macos-latest, windows-latest]
 
