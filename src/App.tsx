@@ -124,6 +124,7 @@ function MainWindow({ appWindow, isBlurred }: { appWindow: Window; isBlurred: bo
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
+  // A left click on the tray icon runs the "Click the icon to" action from Settings
   useEffect(() => {
     const unlistenLeftClick = listen('tray-left-clicked', async () => {
       const action = localStorage.getItem('raiz_tray_action') || 'show_main';
@@ -136,19 +137,14 @@ function MainWindow({ appWindow, isBlurred }: { appWindow: Window; isBlurred: bo
       }
     });
 
-    const unlistenToggle = listen('tray-toggle-clicked', async () => {
-      const isVisible = await appWindow.isVisible();
-      if (isVisible) {
-        await appWindow.hide();
-      } else {
-        await appWindow.show();
-        await appWindow.setFocus();
-      }
+    // "Lock Raiz" in the tray menu (src-tauri/src/tray.rs)
+    const unlistenLock = listen('tray-lock-clicked', () => {
+      lockVaultRef.current();
     });
 
     return () => {
       unlistenLeftClick.then((f) => f());
-      unlistenToggle.then((f) => f());
+      unlistenLock.then((f) => f());
     };
   }, [appWindow]);
 
