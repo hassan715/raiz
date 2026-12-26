@@ -808,4 +808,22 @@ mod tests {
             "The .raiz/data directory should exist on the filesystem after resolution"
         );
     }
+
+    #[test]
+    fn wipe_vault_keys_drops_the_vault_and_the_key() {
+        let state = AppState {
+            encrypted_vault_ram: Mutex::new(Some((vec![1, 2, 3], vec![4, 5, 6]))),
+            ram_key: [7; 32],
+            dek: Mutex::new(Some([9; 32])),
+            file_path: String::new(),
+        };
+
+        wipe_vault_keys(&state);
+        assert!(state.encrypted_vault_ram.lock().unwrap().is_none());
+        assert!(state.dek.lock().unwrap().is_none());
+
+        // Locking an already locked vault (e.g. tray "Lock Raiz" twice) is harmless.
+        wipe_vault_keys(&state);
+        assert!(state.dek.lock().unwrap().is_none());
+    }
 }
