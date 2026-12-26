@@ -256,7 +256,7 @@ function MainWindow({ appWindow, isBlurred }: { appWindow: Window; isBlurred: bo
       {isFullyUnlocked && <PrivacyOverlay isBlurred={isBlurred} />}
       <WindowOutline />
 
-      <div className="flex flex-col h-screen w-full bg-background text-text-main overflow-hidden">
+      <div className="app-frame flex flex-col h-screen w-full bg-background text-text-main overflow-hidden">
         <TitleBar
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}

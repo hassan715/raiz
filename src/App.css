@@ -10,7 +10,6 @@
   --color-surface: var(--bg-surface);
   --color-sidebar: var(--bg-sidebar);
   --color-border: var(--border-color);
-  --color-window-outline: var(--window-outline);
 
   --color-text-main: var(--text-primary);
   --color-text-muted: var(--text-secondary);
@@ -68,6 +67,11 @@
 
     --text-primary: #f9f9fb;
     --text-secondary: #8e949b;
+  }
+
+  /* 1px edge around the main window on Linux (see WindowOutline.tsx) */
+  html.window-outline .app-frame {
+    border: 1px solid var(--window-outline);
   }
 
   /* Global Reset & Base Styles */
