@@ -2,6 +2,8 @@ mod crypto;
 mod models;
 mod storage;
 mod tray;
+#[cfg(target_os = "linux")]
+mod window_shadow;
 
 use crypto::{generate_password, generate_recovery_phrase};
 use models::{Account, AccountDetails, Vault};
@@ -15,6 +17,8 @@ use storage::{load_vault, recover_vault, save_vault, update_vault};
 use uuid::Uuid;
 use zeroize::Zeroize;
 
+#[cfg(target_os = "linux")]
+use tauri::Manager;
 use tauri_plugin_autostart::MacosLauncher;
 use tauri_plugin_clipboard_manager::ClipboardExt;
 
@@ -739,6 +743,13 @@ pub fn run() {
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .manage(state)
         .manage(tray::TrayState::default())
+        .setup(|_app| {
+            #[cfg(target_os = "linux")]
+            if let Some(window) = _app.get_webview_window("main") {
+                window_shadow::enable(&window);
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             check_vault_exists,
             create_vault,
