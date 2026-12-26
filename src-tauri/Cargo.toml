@@ -39,8 +39,6 @@ libc = "0.2.186"
 # The tray icon on Linux (see src/tray.rs)
 [target.'cfg(target_os = "linux")'.dependencies]
 ksni = "0.3.9"
-# The main window's shadow (see src/window_shadow.rs); the version Tauri uses
-gtk = "0.18"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(tarpaulin_include)'] }
