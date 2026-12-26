@@ -124,20 +124,20 @@ function MainWindow({ appWindow, isBlurred }: { appWindow: Window; isBlurred: bo
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
-  // A left click on the tray icon runs the "Click the icon to" action from Settings
+  // A left click on the tray icon while the window is showing runs the "Click the
+  // icon to" action from Settings. A hidden window is shown by Rust instead
+  // (src-tauri/src/tray.rs), since a hidden page may not get events.
   useEffect(() => {
     const unlistenLeftClick = listen('tray-left-clicked', async () => {
       const action = localStorage.getItem('raiz_tray_action') || 'show_main';
-      if (action === 'show_main') {
-        await appWindow.show();
-        await appWindow.setFocus();
-      } else if (action === 'lock_vault') {
-        lockVaultRef.current();
-        await appWindow.hide();
+      if (action === 'lock_vault') {
+        await lockVaultRef.current();
       }
+      await appWindow.hide();
     });
 
-    // "Lock Raiz" in the tray menu (src-tauri/src/tray.rs)
+    // "Lock Raiz" in the tray menu. Rust has already wiped the keys; this shows
+    // the unlock screen.
     const unlistenLock = listen('tray-lock-clicked', () => {
       lockVaultRef.current();
     });

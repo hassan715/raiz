@@ -171,6 +171,13 @@ fn unlock_vault(password: &str, state: tauri::State<'_, AppState>) -> Result<Str
 #[cfg(not(tarpaulin_include))]
 #[tauri::command]
 fn lock_vault(state: tauri::State<'_, AppState>) {
+    wipe_vault_keys(&state);
+}
+
+/// Locks the vault: drops the in-memory vault and wipes the data encryption key.
+/// Also used by the tray's "Lock Raiz", which can't wait for the (possibly
+/// suspended) hidden page to ask for it.
+fn wipe_vault_keys(state: &AppState) {
     *state.encrypted_vault_ram.lock().unwrap() = None;
 
     let mut dek_guard = state.dek.lock().unwrap();
@@ -800,5 +807,23 @@ mod tests {
             parent_data.exists(),
             "The .raiz/data directory should exist on the filesystem after resolution"
         );
+    }
+
+    #[test]
+    fn wipe_vault_keys_drops_the_vault_and_the_key() {
+        let state = AppState {
+            encrypted_vault_ram: Mutex::new(Some((vec![1, 2, 3], vec![4, 5, 6]))),
+            ram_key: [7; 32],
+            dek: Mutex::new(Some([9; 32])),
+            file_path: String::new(),
+        };
+
+        wipe_vault_keys(&state);
+        assert!(state.encrypted_vault_ram.lock().unwrap().is_none());
+        assert!(state.dek.lock().unwrap().is_none());
+
+        // Locking an already locked vault (e.g. tray "Lock Raiz" twice) is harmless.
+        wipe_vault_keys(&state);
+        assert!(state.dek.lock().unwrap().is_none());
     }
 }

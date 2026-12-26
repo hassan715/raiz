@@ -1,9 +1,9 @@
 //! The tray icon in the notification area.
 //!
-//! As in most desktop apps, a left click runs the action chosen in Settings
-//! ("Click the icon to": show the main window or lock the vault) and a right click
-//! opens a menu. Both the setting and the vault lock live in the frontend, so those
-//! two actions are sent to it as events; App.tsx handles them.
+//! As in most desktop apps, a left click brings back a hidden window, and on a
+//! showing window runs the action chosen in Settings ("Click the icon to": hide the
+//! window, or lock the vault and hide it); a right click opens a menu. The setting
+//! lives in the frontend, so that action is sent to it as an event; App.tsx handles it.
 //!
 //! On Linux, Tauri's tray draws through libappindicator, which opens the menu on
 //! every click and never tells the app about it. So Linux uses ksni instead, which
@@ -18,7 +18,8 @@ use tauri::{AppHandle, Emitter, Manager};
 
 /// Id of Tauri's tray icon, used to find it again.
 const TRAY_ID: &str = "raiz-tray";
-/// Sent to the frontend on a left click; it runs the action chosen in Settings.
+/// Sent to the frontend on a left click on a showing window; it runs the action
+/// chosen in Settings.
 const LEFT_CLICK_EVENT: &str = "tray-left-clicked";
 /// Sent to the frontend when "Lock Raiz" is chosen in the menu.
 const LOCK_EVENT: &str = "tray-lock-clicked";
@@ -43,13 +44,32 @@ fn toggle_main_window(app: &AppHandle) {
     }
 }
 
+/// Left click. A hidden or minimized window is brought back here in Rust: the page
+/// of a hidden window may be suspended (WebKitGTK on Wayland) and miss events.
+/// When the window is showing, the page runs the "Click the icon to" action:
+/// hide the window, or lock the vault and hide it.
 #[cfg(not(tarpaulin_include))]
 fn on_left_click(app: &AppHandle) {
-    let _ = app.emit(LEFT_CLICK_EVENT, ());
+    let Some(window) = app.get_webview_window("main") else {
+        return;
+    };
+    let visible = window.is_visible().unwrap_or(false);
+    let minimized = window.is_minimized().unwrap_or(false);
+    if visible && !minimized {
+        let _ = app.emit(LEFT_CLICK_EVENT, ());
+    } else {
+        let _ = window.unminimize();
+        let _ = window.show();
+        let _ = window.set_focus();
+    }
 }
 
+/// "Lock Raiz" in the menu. The keys are wiped here right away, so the vault is
+/// locked even if the hidden window's page is suspended; the page then switches
+/// to the unlock screen when it gets the event.
 #[cfg(not(tarpaulin_include))]
 fn on_lock(app: &AppHandle) {
+    crate::wipe_vault_keys(&app.state::<crate::AppState>());
     let _ = app.emit(LOCK_EVENT, ());
 }
 
