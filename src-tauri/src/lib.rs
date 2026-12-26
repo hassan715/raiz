@@ -171,6 +171,13 @@ fn unlock_vault(password: &str, state: tauri::State<'_, AppState>) -> Result<Str
 #[cfg(not(tarpaulin_include))]
 #[tauri::command]
 fn lock_vault(state: tauri::State<'_, AppState>) {
+    wipe_vault_keys(&state);
+}
+
+/// Locks the vault: drops the in-memory vault and wipes the data encryption key.
+/// Also used by the tray's "Lock Raiz", which can't wait for the (possibly
+/// suspended) hidden page to ask for it.
+fn wipe_vault_keys(state: &AppState) {
     *state.encrypted_vault_ram.lock().unwrap() = None;
 
     let mut dek_guard = state.dek.lock().unwrap();

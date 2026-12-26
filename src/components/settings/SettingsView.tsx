@@ -511,20 +511,20 @@ export default function SettingsView() {
                     }}
                     aria-label="Tray action"
                   >
-                    <Button className="flex items-center justify-between min-w-[200px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <Button className="flex items-center justify-between min-w-[240px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                       <SelectValue />
                       <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                     </Button>
                     <Popover
                       placement="bottom start"
-                      className="w-[200px] bg-surface border border-border rounded-md shadow-xl z-50"
+                      className="w-[240px] bg-surface border border-border rounded-md shadow-xl z-50"
                     >
                       <ListBox className="outline-none p-1">
                         <ListBoxItem
                           id="show_main"
                           className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
                         >
-                          Show the main window
+                          Show or hide the main window
                         </ListBoxItem>
                         <ListBoxItem
                           id="lock_vault"
