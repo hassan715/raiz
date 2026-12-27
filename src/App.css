@@ -22,10 +22,11 @@
   /* Accessibility */
   --color-ring: var(--primary-muted);
 
-  /* Native System Typography */
+  /* Inter, bundled with the app (no network), so text looks the same on every platform;
+     the system fonts are only a fallback */
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
