@@ -372,12 +372,10 @@ export default function AppShell({
             className={`w-full h-16 flex items-center justify-between px-4 border-b border-border hover:bg-surface transition-colors cursor-pointer outline-none ${kbRingInset} group`}
           >
             <div className="flex items-center overflow-hidden">
-              <div className="w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold mr-3 shrink-0">
+              <div className="w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-semibold mr-3 shrink-0">
                 {profileName.charAt(0).toUpperCase()}
               </div>
-              <span className="text-sm font-semibold truncate tracking-wide text-text-main">
-                {profileName}
-              </span>
+              <span className="text-sm font-semibold truncate text-text-main">{profileName}</span>
             </div>
             <ChevronDown
               className="w-4 h-4 text-text-muted transition-transform shrink-0 ml-2 group-data-[pressed]:rotate-180"
@@ -461,7 +459,7 @@ export default function AppShell({
             <div className="flex items-center justify-between w-full hover:bg-surface group">
               <Button
                 slot="trigger"
-                className={`flex-1 flex items-center py-2 px-3 text-sm font-medium text-text-muted tracking-wider hover:text-text-main transition-colors outline-none rounded-md ${kbRing}`}
+                className={`flex-1 flex items-center py-2 px-3 text-sm font-medium text-text-muted hover:text-text-main transition-colors outline-none rounded-md ${kbRing}`}
               >
                 <ChevronRight
                   className="w-4 h-4 mr-3 transition-transform group-data-[expanded]:rotate-90"
@@ -512,7 +510,7 @@ export default function AppShell({
               <div className="flex items-center justify-between w-full hover:bg-surface group">
                 <Button
                   slot="trigger"
-                  className={`flex-1 flex items-center py-2 px-3 text-sm font-medium text-text-muted tracking-wider hover:text-text-main transition-colors outline-none rounded-md ${kbRing}`}
+                  className={`flex-1 flex items-center py-2 px-3 text-sm font-medium text-text-muted hover:text-text-main transition-colors outline-none rounded-md ${kbRing}`}
                 >
                   <ChevronRight
                     className="w-4 h-4 mr-3 transition-transform group-data-[expanded]:rotate-90"
@@ -794,7 +792,7 @@ export default function AppShell({
           <Dialog className="outline-none" aria-label="Delete Vault">
             {({ close }) => (
               <>
-                <Heading className="text-lg font-bold text-danger mb-4">Delete Vault?</Heading>
+                <Heading className="text-lg font-semibold text-danger mb-4">Delete Vault?</Heading>
                 <p className="text-sm text-text-main mb-6 leading-relaxed">
                   This vault and its {vaultToDeleteItemCount} items will be permanently deleted.
                 </p>
@@ -828,7 +826,7 @@ export default function AppShell({
                   <button
                     onClick={handleDeleteVault}
                     disabled={isCreating || confirmDeleteName !== vaultToDelete?.name}
-                    className="px-4 py-2 bg-danger text-white text-sm font-bold rounded-md hover:bg-danger/90 disabled:opacity-50 transition-colors shadow-sm"
+                    className="px-4 py-2 bg-danger text-white text-sm font-medium rounded-md hover:bg-danger/90 disabled:opacity-50 transition-colors shadow-sm"
                   >
                     {isCreating ? 'Deleting...' : 'Permanently delete vault'}
                   </button>

@@ -344,9 +344,7 @@ export default function VaultItemDetail({
   const DetailRow = ({ label, value, field }: { label: string; value: string; field: string }) => (
     <div className="group p-4 bg-background border border-border rounded-xl relative hover:border-primary/50 transition-colors flex items-center justify-between min-w-0 w-full overflow-hidden">
       <div className="flex flex-col flex-1 min-w-0 pr-8">
-        <label className="block text-xs font-bold text-text-muted mb-1.5 uppercase tracking-wider">
-          {label}
-        </label>
+        <label className="block text-xs font-medium text-text-muted mb-1">{label}</label>
         <p className="text-sm font-medium text-text-main truncate select-text">{value}</p>
       </div>
       <Button
@@ -370,9 +368,7 @@ export default function VaultItemDetail({
     return (
       <div className="group p-4 bg-background border border-border rounded-xl relative hover:border-primary/50 transition-colors flex items-center justify-between min-w-0 w-full overflow-hidden">
         <div className="flex flex-col flex-1 min-w-0 pr-24">
-          <label className="block text-xs font-bold text-text-muted mb-1.5 uppercase tracking-wider">
-            {label}
-          </label>
+          <label className="block text-xs font-medium text-text-muted mb-1">{label}</label>
           <p className="text-sm font-mono truncate select-text whitespace-pre-wrap break-all text-text-main">
             {isRevealed ? rawValue : '••••••••••••••••'}
           </p>
@@ -409,7 +405,7 @@ export default function VaultItemDetail({
       onClick={() => openUrl(value)}
     >
       <div className="flex flex-col flex-1 min-w-0 pr-8">
-        <label className="block text-xs font-bold text-text-muted mb-1.5 uppercase tracking-wider pointer-events-none">
+        <label className="block text-xs font-medium text-text-muted mb-1 pointer-events-none">
           {label}
         </label>
         <div className="text-sm font-medium text-primary flex items-center min-w-0 pointer-events-none">
@@ -426,9 +422,7 @@ export default function VaultItemDetail({
       <div className="group p-4 bg-background border border-border rounded-xl relative hover:border-primary/50 transition-colors flex items-start justify-between min-w-0 w-full overflow-hidden">
         <div className="flex flex-col flex-1 min-w-0 pr-8">
           {account.account_type !== 'Secure Note' && (
-            <label className="block text-xs font-bold text-text-muted mb-1.5 uppercase tracking-wider">
-              Note
-            </label>
+            <label className="block text-xs font-medium text-text-muted mb-1">Note</label>
           )}
           <p className="text-sm text-text-main whitespace-pre-wrap font-mono leading-relaxed break-all w-full overflow-hidden select-text">
             {finalNotesString}
@@ -544,7 +538,7 @@ export default function VaultItemDetail({
       >
         <div className="flex items-center text-xs font-semibold text-text-muted min-w-0 pr-4">
           <Folder className="w-3.5 h-3.5 mr-2 opacity-70 shrink-0" />
-          <span className="uppercase tracking-wider truncate">In: {vaultName}</span>
+          <span className="truncate">In {vaultName}</span>
         </div>
 
         <div className="flex items-center space-x-1 relative shrink-0">
@@ -631,7 +625,7 @@ export default function VaultItemDetail({
               {renderItemIcon()}
             </div>
             <div className="flex flex-col min-w-0">
-              <h2 className="text-xl font-bold text-text-main">{account.account_name}</h2>
+              <h2 className="text-xl font-semibold text-text-main">{account.account_name}</h2>
             </div>
           </div>
         </div>
@@ -654,7 +648,7 @@ export default function VaultItemDetail({
                       <span className="truncate">Two-Factor Authentication</span>
                     </div>
                     <span
-                      className={`text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 ml-3 ${has2FA ? 'bg-success/10 text-success' : 'bg-surface border border-border text-text-muted'}`}
+                      className={`text-xs font-medium uppercase tracking-wide px-2.5 py-1 rounded-full shrink-0 ml-3 ${has2FA ? 'bg-success/10 text-success' : 'bg-surface border border-border text-text-muted'}`}
                     >
                       {has2FA ? 'Enabled' : 'Disabled'}
                     </span>
@@ -663,7 +657,7 @@ export default function VaultItemDetail({
                   {recoveryCodes && recoveryCodes.length > 0 && (
                     <div className="p-5 bg-background border border-border rounded-xl min-w-0 w-full group relative">
                       <div className="flex justify-between items-center mb-4">
-                        <label className="block text-xs font-bold text-text-muted uppercase tracking-wider">
+                        <label className="block text-xs font-medium text-text-muted">
                           Recovery Codes
                         </label>
                         <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -748,9 +742,7 @@ export default function VaultItemDetail({
             <>
               <hr className="border-border" />
               <div className="min-w-0 w-full">
-                <label className="block text-xs font-bold text-text-muted mb-3 uppercase tracking-wider">
-                  Tags
-                </label>
+                <label className="block text-xs font-medium text-text-muted mb-3">Tags</label>
                 <div className="flex flex-wrap gap-2 min-w-0">
                   {account.tags.map((tag) => (
                     <span
@@ -787,7 +779,7 @@ export default function VaultItemDetail({
                   <div className="relative">
                     <div className="absolute -left-7.25 top-0.5 w-2.5 h-2.5 bg-text-muted rounded-full ring-4 ring-background" />
                     <div className="flex flex-col min-w-0">
-                      <div className="flex items-center text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
+                      <div className="flex items-center text-xs font-medium text-text-muted mb-1">
                         <Calendar className="w-3 h-3 mr-1.5 opacity-70" /> Created
                       </div>
                       <p className="text-xs font-medium text-text-main truncate">
@@ -798,7 +790,7 @@ export default function VaultItemDetail({
                   <div className="relative">
                     <div className="absolute -left-7.25 top-0.5 w-2.5 h-2.5 bg-primary rounded-full ring-4 ring-background" />
                     <div className="flex flex-col min-w-0">
-                      <div className="flex items-center text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
+                      <div className="flex items-center text-xs font-medium text-text-muted mb-1">
                         <Edit className="w-3 h-3 mr-1.5 opacity-70" /> Last Updated
                       </div>
                       <p className="text-xs font-medium text-text-main truncate">
@@ -810,7 +802,7 @@ export default function VaultItemDetail({
                     <div className="relative animate-in fade-in duration-200">
                       <div className="absolute -left-7.25 top-0.5 w-2.5 h-2.5 bg-text-muted rounded-full ring-4 ring-background" />
                       <div className="flex flex-col min-w-0">
-                        <div className="flex items-center text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
+                        <div className="flex items-center text-xs font-medium text-text-muted mb-1">
                           <Clock className="w-3 h-3 mr-1.5 opacity-70" /> Last Accessed
                         </div>
                         <p className="text-xs font-medium text-text-main truncate">
@@ -860,7 +852,7 @@ export default function VaultItemDetail({
                       <Folder className="w-4 h-4 mr-3 shrink-0" /> Personal (Default)
                     </span>
                     {account.vault_id === '00000000-0000-0000-0000-000000000000' && (
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-primary/10 rounded">
+                      <span className="text-xs font-medium uppercase tracking-wide px-2 py-0.5 bg-primary/10 rounded">
                         Current
                       </span>
                     )}
@@ -881,7 +873,7 @@ export default function VaultItemDetail({
                             <span className="truncate">{vault.name}</span>
                           </span>
                           {isCurrent && (
-                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-primary/10 rounded shrink-0">
+                            <span className="text-xs font-medium uppercase tracking-wide px-2 py-0.5 bg-primary/10 rounded shrink-0">
                               Current
                             </span>
                           )}
@@ -914,7 +906,7 @@ export default function VaultItemDetail({
               <>
                 <div className="flex items-center mb-4 text-danger">
                   <AlertTriangle className="w-6 h-6 mr-3 shrink-0" />
-                  <Heading className="text-lg font-bold">Delete Item?</Heading>
+                  <Heading className="text-lg font-semibold">Delete Item?</Heading>
                 </div>
                 <p className="text-sm text-text-main mb-6 leading-relaxed">
                   Are you sure you want to permanently delete{' '}
@@ -932,7 +924,7 @@ export default function VaultItemDetail({
                   <Button
                     onPress={confirmAndDelete}
                     isDisabled={isDeleting}
-                    className={`px-4 py-2 bg-danger text-white text-sm font-bold rounded-md hover:bg-danger/90 disabled:opacity-50 transition-colors shadow-sm ${kbRing}`}
+                    className={`px-4 py-2 bg-danger text-white text-sm font-medium rounded-md hover:bg-danger/90 disabled:opacity-50 transition-colors shadow-sm ${kbRing}`}
                   >
                     {isDeleting ? 'Deleting...' : 'Permanently Delete'}
                   </Button>

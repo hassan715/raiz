@@ -256,7 +256,7 @@ export default function VaultDashboard({
               >
                 <div
                   id="sort-menu-heading"
-                  className="px-3 pt-1.5 pb-2 text-xs font-bold text-text-muted tracking-wider"
+                  className="px-3 pt-1.5 pb-2 text-xs font-medium text-text-muted"
                 >
                   Sort By
                 </div>
@@ -416,7 +416,7 @@ export default function VaultDashboard({
             <div className="w-16 h-16 bg-background border border-border rounded-full flex items-center justify-center mb-4">
               <Fingerprint className="w-8 h-8 text-primary opacity-50" />
             </div>
-            <h3 className="text-lg font-bold text-text-main mb-2">No Item Selected</h3>
+            <h3 className="text-lg font-semibold text-text-main mb-2">No Item Selected</h3>
             <p className="text-sm text-text-muted max-w-sm leading-relaxed">
               Select an item from the list to view its secure details, edit properties, or manage
               its settings.

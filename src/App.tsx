@@ -38,7 +38,7 @@ const PrivacyOverlay = ({ isBlurred }: { isBlurred: boolean }) => {
       <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-full flex items-center justify-center mb-3 shadow-xl">
         <Shield className="w-8 h-8 text-primary" />
       </div>
-      <p className="text-sm font-bold text-text-main">Privacy Mode Active</p>
+      <p className="text-sm font-semibold text-text-main">Privacy Mode Active</p>
     </div>
   );
 };
