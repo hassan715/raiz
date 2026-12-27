@@ -2,6 +2,9 @@ import { useState, useEffect, useMemo } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Minus, Copy, Square, X, Search, Plus } from 'lucide-react';
 
+/** Linux desktops draw no shadow or border around windows without native decorations. */
+const isLinux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+
 interface TitleBarProps {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
@@ -52,6 +55,17 @@ export default function TitleBar({
       unlistenFn?.();
     };
   }, [appWindow]);
+
+  // On Linux, outline the window (App.css, .app-frame) so it has a clear edge against
+  // other windows and the wallpaper: Raiz draws its own title bar, and Linux desktops
+  // give such a window no shadow or border (Windows and macOS do). Not while maximized.
+  // This reuses the maximized state above, without further window queries: a separate
+  // resize listener with its own queries froze the window on Fedora KDE.
+  useEffect(() => {
+    if (!isLinux) return;
+    document.documentElement.classList.toggle('window-outline', !isMaximized);
+    return () => document.documentElement.classList.remove('window-outline');
+  }, [isMaximized]);
 
   return (
     <div className="h-13 w-full select-none z-50 shrink-0 bg-background flex items-center overflow-hidden transition-colors">

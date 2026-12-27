@@ -9,7 +9,6 @@ import Gateway from './components/auth/Gateway';
 import VaultDashboard from './components/dashboard/VaultDashboard';
 import SettingsView from './components/settings/SettingsView';
 import TitleBar from './components/layout/TitleBar';
-import WindowOutline from './components/layout/WindowOutline';
 import { useVault } from './context/VaultContext';
 import { useIdleTimeout } from './hooks/useIdleTimeout';
 import { isKeepInTrayEnabled, syncTrayVisibility } from './utils/tray';
@@ -254,7 +253,6 @@ function MainWindow({ appWindow, isBlurred }: { appWindow: Window; isBlurred: bo
   return (
     <>
       {isFullyUnlocked && <PrivacyOverlay isBlurred={isBlurred} />}
-      <WindowOutline />
 
       <div className="app-frame flex flex-col h-screen w-full bg-background text-text-main overflow-hidden">
         <TitleBar

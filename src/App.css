@@ -69,7 +69,7 @@
     --text-secondary: #8e949b;
   }
 
-  /* 1px edge around the main window on Linux (see WindowOutline.tsx) */
+  /* 1px edge around the main window on Linux, unless maximized (see TitleBar.tsx) */
   html.window-outline .app-frame {
     border: 1px solid var(--window-outline);
   }
