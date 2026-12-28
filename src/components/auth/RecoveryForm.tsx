@@ -97,9 +97,7 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
     <div className="w-full max-w-sm mx-auto animate-in fade-in duration-300 select-none">
       {/* Header — step context announced as a heading */}
       <div className="flex flex-col items-start mb-5">
-        <h2 className="text-xl font-bold text-text-main tracking-tight mb-1 text-left">
-          Account Recovery
-        </h2>
+        <h2 className="text-xl font-semibold text-text-main mb-1 text-left">Account Recovery</h2>
         <p
           className="text-sm text-text-muted text-left max-w-xs leading-relaxed"
           aria-live="polite"
@@ -121,7 +119,7 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
             <p
               id={errorId}
               role="alert"
-              className="text-xs text-danger font-semibold tracking-wide animate-in fade-in duration-200 text-left mb-1.5"
+              className="text-xs text-danger font-medium animate-in fade-in duration-200 text-left mb-1.5"
             >
               {error}
             </p>
@@ -191,7 +189,7 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
             <p
               id={errorId}
               role="alert"
-              className="text-xs text-danger font-semibold tracking-wide animate-in fade-in duration-200 text-left mb-1.5"
+              className="text-xs text-danger font-medium animate-in fade-in duration-200 text-left mb-1.5"
             >
               {error}
             </p>
@@ -330,7 +328,7 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
           aria-label={STEP_LABELS.NEW_PHRASE}
           className="space-y-4 animate-in slide-in-from-right-2"
         >
-          <p role="alert" className="text-xs text-danger font-semibold text-left tracking-wide">
+          <p role="alert" className="text-xs text-danger font-medium text-left">
             Warning: Your old phrase is invalid. Save this new backup immediately.
           </p>
 

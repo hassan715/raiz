@@ -15,7 +15,7 @@ export default function Gateway({ children }: GatewayProps) {
     return (
       <div className="flex-1 w-full bg-background flex flex-col items-center justify-center text-text-muted">
         <Shield className="w-12 h-12 text-primary animate-pulse mb-4" />
-        <p className="text-sm font-medium tracking-wide">Initializing Cryptography Engine...</p>
+        <p className="text-sm font-medium">Initializing Cryptography Engine...</p>
       </div>
     );
   }

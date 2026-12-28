@@ -85,7 +85,7 @@ export default function SetupForm() {
     <div className="w-full max-w-sm mx-auto animate-in fade-in duration-300 select-none">
       {/* Header Context Group: Dynamically maps the subtext based on the view state */}
       <div className="flex flex-col items-start mb-5">
-        <h2 className="text-xl font-bold text-text-main tracking-tight mb-1 text-left">
+        <h2 className="text-xl font-semibold text-text-main mb-1 text-left">
           {recoveryPhrase ? 'Backup Your Vault' : 'Create Identity'}
         </h2>
         <p
@@ -104,7 +104,7 @@ export default function SetupForm() {
           aria-label="Step 2 of 2: Back up recovery phrase"
           className="space-y-4 animate-in slide-in-from-right-2"
         >
-          <p role="alert" className="text-xs text-danger font-semibold text-left tracking-wide">
+          <p role="alert" className="text-xs text-danger font-medium text-left">
             Warning: This is the ONLY way to recover your vault if you lose your password.
           </p>
 
@@ -159,7 +159,7 @@ export default function SetupForm() {
               <p
                 id={errorId}
                 role="alert"
-                className="text-xs text-danger font-semibold tracking-wide animate-in fade-in duration-200 text-left mb-1.5"
+                className="text-xs text-danger font-medium animate-in fade-in duration-200 text-left mb-1.5"
               >
                 {error}
               </p>

@@ -562,7 +562,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">Default Vault</h4>
+                <h4 className="text-sm font-semibold text-text-main mb-3">Default Vault</h4>
                 <div className="flex items-center space-x-3">
                   <span className="text-sm text-text-main">Save new items in:</span>
                   <Select
@@ -606,7 +606,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">Keyboard Shortcut</h4>
+                <h4 className="text-sm font-semibold text-text-main mb-3">Keyboard Shortcut</h4>
                 <div className="space-y-2">
                   <ShortcutField
                     label="Lock Raiz:"
@@ -666,7 +666,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">Interface Zoom</h4>
+                <h4 className="text-sm font-semibold text-text-main mb-3">Interface Zoom</h4>
                 <div className="flex items-center space-x-3">
                   <div className="flex items-center bg-background border border-border rounded-md overflow-hidden">
                     <Button
@@ -700,7 +700,9 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">Always Show in Sidebar</h4>
+                <h4 className="text-sm font-semibold text-text-main mb-3">
+                  Always Show in Sidebar
+                </h4>
                 <div className="space-y-3">
                   <SettingsCheckbox
                     isSelected={showTags}
@@ -738,7 +740,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">Auto-lock</h4>
+                <h4 className="text-sm font-semibold text-text-main mb-3">Auto-lock</h4>
                 <div className="space-y-4">
                   <SettingsCheckbox
                     isSelected={lockOnSleep}
@@ -824,7 +826,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">Clipboard</h4>
+                <h4 className="text-sm font-semibold text-text-main mb-3">Clipboard</h4>
                 <SettingsCheckbox
                   isSelected={clearClipboard}
                   onChange={(v) => {
@@ -838,7 +840,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">Concealed Fields</h4>
+                <h4 className="text-sm font-semibold text-text-main mb-3">Concealed Fields</h4>
                 <div className="space-y-3">
                   <SettingsCheckbox
                     isSelected={concealedAlwaysShow}
@@ -862,7 +864,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">Vault Password</h4>
+                <h4 className="text-sm font-semibold text-text-main mb-3">Vault Password</h4>
                 <form onSubmit={handleChangePassword} className="space-y-4">
                   <div className="space-y-3">
                     <TextField
@@ -925,7 +927,9 @@ export default function SettingsView() {
               <div className="p-5 border border-primary/20 rounded-xl bg-primary/5 flex items-start space-x-4">
                 <ShieldCheck className="w-6 h-6 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-text-main mb-1">Offline First Guarantee</h4>
+                  <h4 className="text-sm font-semibold text-text-main mb-1">
+                    Offline First Guarantee
+                  </h4>
                   <p className="text-sm text-text-muted leading-relaxed">
                     Raiz operates entirely offline locally on your machine. Your data never leaves
                     your device unless you explicitly export it. There is absolutely no telemetry,
@@ -938,7 +942,7 @@ export default function SettingsView() {
 
               {/* Shoulder Surfing Protection */}
               <div>
-                <h4 className="text-sm font-bold text-text-main mb-3">
+                <h4 className="text-sm font-semibold text-text-main mb-3">
                   Shoulder Surfing Protection
                 </h4>
                 <div className="space-y-4">
@@ -1143,7 +1147,7 @@ export default function SettingsView() {
                     fill="#F9FAFB"
                   />
                 </svg>
-                <h2 className="text-3xl font-extrabold text-text-main tracking-tight">Raiz</h2>
+                <h2 className="text-2xl font-semibold text-text-main">Raiz</h2>
               </div>
               <p className="text-sm text-text-main font-medium mt-1">
                 Raiz for {osName} {appVersion}
@@ -1232,7 +1236,7 @@ export default function SettingsView() {
                 <div className="p-6 overflow-y-auto flex-1 min-h-0">
                   <Heading
                     slot="title"
-                    className="text-lg font-bold text-text-main mb-5 text-center shrink-0"
+                    className="text-lg font-semibold text-text-main mb-5 text-center shrink-0"
                   >
                     Pick your preferred way to unlock Raiz
                   </Heading>
@@ -1253,12 +1257,10 @@ export default function SettingsView() {
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1.5 w-full">
-                            <span className="font-bold text-text-main text-sm">{key}</span>
+                            <span className="font-medium text-text-main text-sm">{key}</span>
                             {isSelected && <Check className="w-3.5 h-3.5 text-primary shrink-0" />}
                           </div>
-                          <p className="text-[11px] text-text-muted leading-relaxed">
-                            {preset.desc}
-                          </p>
+                          <p className="text-xs text-text-muted leading-relaxed">{preset.desc}</p>
                         </Button>
                       );
                     })}
@@ -1268,7 +1270,7 @@ export default function SettingsView() {
                   <div className="border border-border rounded-xl bg-background flex flex-col min-h-0">
                     <Button
                       onPress={() => setIsPreviewExpanded(!isPreviewExpanded)}
-                      className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-bold text-text-main hover:bg-surface transition-colors outline-none cursor-pointer shrink-0"
+                      className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-semibold text-text-main hover:bg-surface transition-colors outline-none cursor-pointer shrink-0"
                     >
                       Preview changes
                       {isPreviewExpanded ? (
@@ -1282,11 +1284,11 @@ export default function SettingsView() {
                       <div className="px-4 pb-4 space-y-4 border-t border-border bg-surface/30 animate-in fade-in duration-200 overflow-y-auto min-h-0">
                         {/* Auto-Lock Block */}
                         <div className="pt-3">
-                          <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-2">
+                          <p className="text-xs font-medium text-text-muted uppercase tracking-wide mb-2">
                             Auto-lock
                           </p>
                           <div className="space-y-2">
-                            <div className="flex justify-between items-center text-[13px]">
+                            <div className="flex justify-between items-center text-sm">
                               <span className="text-text-main pr-2">
                                 Lock when device locks or sleeps:
                               </span>
@@ -1307,7 +1309,7 @@ export default function SettingsView() {
                               </div>
                             </div>
 
-                            <div className="flex justify-between items-center text-[13px]">
+                            <div className="flex justify-between items-center text-sm">
                               <span className="text-text-main pr-2">
                                 Lock after the device is idle for:
                               </span>
@@ -1332,10 +1334,10 @@ export default function SettingsView() {
 
                         {/* Clipboard Block */}
                         <div className="pt-1">
-                          <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-2">
+                          <p className="text-xs font-medium text-text-muted uppercase tracking-wide mb-2">
                             Clipboard
                           </p>
-                          <div className="flex justify-between items-center text-[13px]">
+                          <div className="flex justify-between items-center text-sm">
                             <span className="text-text-main pr-2">
                               Clear copied passwords after 90 seconds:
                             </span>
@@ -1365,13 +1367,13 @@ export default function SettingsView() {
                 <div className="p-4 border-t border-border bg-surface flex flex-col space-y-2.5 shrink-0">
                   <Button
                     onPress={applySelectedPreset}
-                    className="w-full flex justify-center py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60 shadow-sm"
+                    className="w-full flex justify-center py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60 shadow-sm"
                   >
                     Update settings
                   </Button>
                   <Button
                     onPress={close}
-                    className="w-full flex justify-center py-2 bg-background border border-border text-text-main text-sm font-bold rounded-lg hover:bg-surface-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
+                    className="w-full flex justify-center py-2 bg-background border border-border text-text-main text-sm font-medium rounded-lg hover:bg-surface-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
                     Keep existing settings
                   </Button>

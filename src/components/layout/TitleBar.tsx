@@ -73,7 +73,7 @@ export default function TitleBar({
       <div
         data-tauri-drag-region
         onDoubleClick={handleToggleMaximize}
-        className={`h-full flex items-center space-x-2 pl-4 text-md font-bold tracking-wider text-text-muted shrink-0 transition-all ${
+        className={`h-full flex items-center space-x-2 pl-4 text-sm font-semibold text-text-muted shrink-0 transition-all ${
           isSidebarVisible
             ? 'w-52 bg-sidebar border-r border-border'
             : 'bg-transparent border-transparent'

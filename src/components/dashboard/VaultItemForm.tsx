@@ -1079,7 +1079,7 @@ export default function VaultItemForm({
                           {/* 2. Quick-Add Available Tags List */}
                           {globalTags.filter((t) => !selectedTags.includes(t)).length > 0 && (
                             <div className="flex flex-wrap items-center gap-1.5 mt-1 animate-in fade-in duration-300">
-                              <span className="text-[11px] font-medium text-text-muted uppercase tracking-wider mr-1">
+                              <span className="text-xs font-medium text-text-muted mr-1">
                                 Available:
                               </span>
                               {globalTags
