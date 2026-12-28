@@ -837,7 +837,7 @@ export default function VaultItemDetail({
                     <X className="w-5 h-5" />
                   </Button>
                 </div>
-                <p className="text-xs text-text-muted mb-4">
+                <p className="text-sm text-text-muted mb-4">
                   Select a destination vault for <strong>{account.account_name}</strong>:
                 </p>
                 <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
