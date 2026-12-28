@@ -650,7 +650,7 @@ export default function AppShell({
                   >
                     <Label className="text-sm font-medium text-text-muted">Vault Name *</Label>
                     <Input
-                      className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-[invalid]:border-danger"
+                      className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-[invalid]:border-danger"
                       placeholder="e.g., Work, Finance, Travel"
                     />
                   </TextField>
@@ -663,7 +663,7 @@ export default function AppShell({
                       Description (Optional)
                     </Label>
                     <TextArea
-                      className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors resize-none"
+                      className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors resize-none"
                       placeholder="What is this vault for?"
                       rows={3}
                     />
@@ -733,7 +733,7 @@ export default function AppShell({
                     className="w-full flex flex-col gap-1"
                   >
                     <Label className="text-sm font-medium text-text-muted">Vault Name *</Label>
-                    <Input className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-[invalid]:border-danger" />
+                    <Input className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-[invalid]:border-danger" />
                   </TextField>
                   <TextField
                     value={editVaultDescription}
@@ -744,7 +744,7 @@ export default function AppShell({
                       Description (Optional)
                     </Label>
                     <TextArea
-                      className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors resize-none"
+                      className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors resize-none"
                       rows={3}
                     />
                   </TextField>
@@ -807,7 +807,7 @@ export default function AppShell({
                     Please type <strong>{vaultToDelete?.name}</strong> to confirm.
                   </Label>
                   <Input
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-danger transition-colors data-[invalid]:border-danger"
+                    className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-danger transition-colors data-[invalid]:border-danger"
                     placeholder={vaultToDelete?.name}
                   />
                   {deleteError && (
