@@ -142,7 +142,7 @@ export default function TitleBar({
             tabIndex={-1}
             onClick={() => appWindow.minimize()}
             onDoubleClick={(e) => e.stopPropagation()}
-            className="h-full w-11.5 flex items-center justify-center hover:bg-gray-200 text-text-muted transition-colors"
+            className="h-full w-11.5 flex items-center justify-center hover:bg-surface-hover text-text-muted transition-colors"
             title="Minimize"
           >
             <Minus className="w-4 h-4 pointer-events-none" />
@@ -152,7 +152,7 @@ export default function TitleBar({
             tabIndex={-1}
             onClick={handleToggleMaximize}
             onDoubleClick={(e) => e.stopPropagation()}
-            className="h-full w-11.5 flex items-center justify-center hover:bg-gray-200 text-text-muted transition-colors"
+            className="h-full w-11.5 flex items-center justify-center hover:bg-surface-hover text-text-muted transition-colors"
             title={isMaximized ? 'Restore' : 'Maximize'}
           >
             {isMaximized ? (
@@ -166,7 +166,7 @@ export default function TitleBar({
             tabIndex={-1}
             onClick={() => appWindow.close()}
             onDoubleClick={(e) => e.stopPropagation()}
-            className="h-full w-11.5 flex items-center justify-center hover:bg-danger text-text-muted hover:text-white transition-colors"
+            className="h-full w-11.5 flex items-center justify-center hover:bg-danger-solid text-text-muted hover:text-white transition-colors"
             title="Close"
           >
             <X className="w-4 h-4 pointer-events-none" />

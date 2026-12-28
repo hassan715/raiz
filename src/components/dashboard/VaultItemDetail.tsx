@@ -574,7 +574,7 @@ export default function VaultItemDetail({
               <Menu className="outline-none flex flex-col">
                 <MenuItem
                   onAction={toggleFavorite}
-                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-gray-200 transition-colors"
+                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-surface-hover transition-colors"
                 >
                   <Star
                     className={`w-4 h-4 mr-3 ${account.is_favorite ? 'text-warning' : 'text-text-muted'}`}
@@ -584,14 +584,14 @@ export default function VaultItemDetail({
                 </MenuItem>
                 <MenuItem
                   onAction={() => setIsMoveModalOpen(true)}
-                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-gray-200 transition-colors"
+                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-surface-hover transition-colors"
                 >
                   <FolderInput className="w-4 h-4 mr-3 text-text-muted" /> Move...
                 </MenuItem>
                 <Separator className="h-px bg-border my-1.5 mx-2" />
                 <MenuItem
                   onAction={handleArchiveToggle}
-                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-gray-200 transition-colors"
+                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-surface-hover transition-colors"
                 >
                   {isArchived ? (
                     <>
@@ -924,7 +924,7 @@ export default function VaultItemDetail({
                   <Button
                     onPress={confirmAndDelete}
                     isDisabled={isDeleting}
-                    className={`px-4 py-2 bg-danger text-white text-sm font-medium rounded-md hover:bg-danger/90 disabled:opacity-50 transition-colors shadow-sm ${kbRing}`}
+                    className={`px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors shadow-sm ${kbRing}`}
                   >
                     {isDeleting ? 'Deleting...' : 'Permanently Delete'}
                   </Button>

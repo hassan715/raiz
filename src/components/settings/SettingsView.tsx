@@ -1097,7 +1097,7 @@ export default function SettingsView() {
                           <Button
                             onPress={handleDeleteVault}
                             isDisabled={deleteConfirmText !== 'DELETE' || isDeleting}
-                            className="px-4 py-2 bg-danger text-white text-sm font-medium rounded-md hover:bg-danger/90 disabled:opacity-50 transition-colors flex items-center justify-center min-w-[100px] outline-none cursor-pointer"
+                            className="px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors flex items-center justify-center min-w-[100px] outline-none cursor-pointer"
                           >
                             {isDeleting ? (
                               <Loader2 className="w-4 h-4 animate-spin shrink-0" />

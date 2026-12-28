@@ -390,21 +390,21 @@ export default function AppShell({
             <Menu className="outline-none">
               <MenuItem
                 onAction={handleExportVault}
-                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-gray-200"
+                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-surface-hover"
               >
                 <Download className="w-4 h-4 mr-3 text-text-muted" aria-hidden="true" /> Export
               </MenuItem>
               <Separator className="h-px bg-border my-1.5 mx-2" />
               <MenuItem
                 onAction={handleOpenSettings}
-                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-gray-200"
+                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-surface-hover"
               >
                 <Settings className="w-4 h-4 mr-3 text-text-muted" aria-hidden="true" /> Settings
               </MenuItem>
               <Separator className="h-px bg-border my-1.5 mx-2" />
               <MenuItem
                 onAction={lockVault}
-                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-gray-200"
+                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-surface-hover"
               >
                 <LogOut className="w-4 h-4 mr-3 text-text-muted" aria-hidden="true" /> Lock Raiz
               </MenuItem>
@@ -598,14 +598,14 @@ export default function AppShell({
           <button
             role="menuitem"
             onClick={openEditModal}
-            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-gray-200 focus-visible:bg-gray-200 outline-none rounded-md transition-colors"
+            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-surface-hover focus-visible:bg-surface-hover outline-none rounded-md transition-colors"
           >
             Edit Details
           </button>
           <button
             role="menuitem"
             onClick={openDeleteModal}
-            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-gray-200 focus-visible:bg-gray-200 outline-none rounded-md transition-colors"
+            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-surface-hover focus-visible:bg-surface-hover outline-none rounded-md transition-colors"
           >
             Delete Vault
           </button>
@@ -826,7 +826,7 @@ export default function AppShell({
                   <button
                     onClick={handleDeleteVault}
                     disabled={isCreating || confirmDeleteName !== vaultToDelete?.name}
-                    className="px-4 py-2 bg-danger text-white text-sm font-medium rounded-md hover:bg-danger/90 disabled:opacity-50 transition-colors shadow-sm"
+                    className="px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors shadow-sm"
                   >
                     {isCreating ? 'Deleting...' : 'Permanently delete vault'}
                   </button>
