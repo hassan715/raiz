@@ -759,7 +759,7 @@ export default function SettingsView() {
                       onSelectionChange={(k) => updateLockTimeout(Number(k))}
                       aria-label="Auto-lock timeout"
                     >
-                      <Button className="flex items-center justify-between min-w-[120px] px-3 py-1 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                      <Button className="flex items-center justify-between min-w-[120px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                         <SelectValue />
                         <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                       </Button>
@@ -986,7 +986,7 @@ export default function SettingsView() {
                     }}
                     aria-label="Release channel"
                   >
-                    <Button className="flex items-center justify-between min-w-[140px] px-3 py-1 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <Button className="flex items-center justify-between min-w-[140px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                       <SelectValue />
                       <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                     </Button>
@@ -1030,7 +1030,7 @@ export default function SettingsView() {
                   }}
                   aria-label="Language"
                 >
-                  <Button className="flex items-center justify-between min-w-[180px] px-3 py-1 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                  <Button className="flex items-center justify-between min-w-[180px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                     <SelectValue />
                     <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                   </Button>

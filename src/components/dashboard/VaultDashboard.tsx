@@ -203,7 +203,7 @@ export default function VaultDashboard({
       {/* MIDDLE PANE: CATEGORY ITEM LIST                                */}
       {/* ============================================================== */}
       <div className="w-64 flex flex-col h-full border-r border-border bg-background z-10 shrink-0 overflow-hidden">
-        <header className="flex items-center justify-between px-2 h-12.5 shrink-0 bg-surface/30">
+        <header className="flex items-center justify-between px-2 h-14 shrink-0 bg-surface/30">
           <div className="flex items-center">
             {/* Dynamic Filter Menu (Left) */}
             <MenuTrigger>

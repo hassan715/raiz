@@ -858,7 +858,7 @@ export default function VaultItemForm({
           {({ close }) => (
             <>
               {/* HEADER */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-background z-10 shrink-0">
+              <div className="flex items-center justify-between px-6 md:px-8 py-4 border-b border-border bg-background z-10 shrink-0">
                 <div className="flex items-center">
                   {step === 2 && !initialData && (
                     <Button
