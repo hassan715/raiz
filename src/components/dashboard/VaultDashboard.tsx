@@ -211,9 +211,9 @@ export default function VaultDashboard({
                 aria-label="Filter items by type"
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded-md text-sm font-semibold text-text-main hover:bg-text-main/5 transition-colors outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary/60"
               >
-                <Filter className="w-3.5 h-3.5 text-text-muted" />
+                <Filter className="w-4 h-4 text-text-muted" />
                 <span>{typeFilter === 'All' ? 'All Types' : typeFilter}</span>
-                <ChevronDown className="w-3.5 h-3.5 text-text-muted opacity-70" />
+                <ChevronDown className="w-4 h-4 text-text-muted opacity-70" />
               </Button>
               <Popover
                 placement="bottom start"
