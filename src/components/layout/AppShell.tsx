@@ -369,7 +369,7 @@ export default function AppShell({
           }}
         >
           <Button
-            className={`w-full h-16 flex items-center justify-between px-4 border-b border-border hover:bg-surface transition-colors cursor-pointer outline-none ${kbRingInset} group`}
+            className={`w-full h-14 flex items-center justify-between px-4 border-b border-border hover:bg-surface transition-colors cursor-pointer outline-none ${kbRingInset} group`}
           >
             <div className="flex items-center overflow-hidden">
               <div className="w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-semibold mr-3 shrink-0">

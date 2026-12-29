@@ -534,7 +534,7 @@ export default function VaultItemDetail({
   return (
     <div className="flex-1 flex flex-col h-full bg-surface animate-in fade-in duration-200 min-w-0 overflow-x-hidden select-none">
       <div
-        className={`flex items-center justify-between px-6 py-3 bg-background shrink-0 z-20 transition-all duration-200 min-w-0 ${isScrolled ? 'shadow-md border-b border-border' : 'border-b border-transparent'}`}
+        className={`flex items-center justify-between px-6 h-14 bg-background shrink-0 z-20 transition-all duration-200 min-w-0 ${isScrolled ? 'shadow-md border-b border-border' : 'border-b border-transparent'}`}
       >
         <div className="flex items-center text-xs font-semibold text-text-muted min-w-0 pr-4">
           <Folder className="w-3.5 h-3.5 mr-2 opacity-70 shrink-0" />
