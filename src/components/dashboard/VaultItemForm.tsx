@@ -540,9 +540,9 @@ export default function VaultItemForm({
                   className={`text-xs font-medium text-primary hover:text-primary-hover flex items-center transition-colors rounded-sm ${kbRing}`}
                 >
                   {isGenerating ? (
-                    <Loader2 className="w-3 h-3 animate-spin mr-1" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" />
                   ) : (
-                    <RefreshCw className="w-3 h-3 mr-1" />
+                    <RefreshCw className="w-3.5 h-3.5 mr-1" />
                   )}{' '}
                   Generate Secure
                 </Button>
@@ -631,9 +631,9 @@ export default function VaultItemForm({
                   className={`text-xs font-medium text-primary hover:text-primary-hover flex items-center transition-colors rounded-sm ${kbRing}`}
                 >
                   {isGenerating ? (
-                    <Loader2 className="w-3 h-3 animate-spin mr-1" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" />
                   ) : (
-                    <RefreshCw className="w-3 h-3 mr-1" />
+                    <RefreshCw className="w-3.5 h-3.5 mr-1" />
                   )}{' '}
                   Generate Secure
                 </Button>
@@ -1055,7 +1055,7 @@ export default function VaultItemForm({
                                         textValue={tagInputValue.trim()}
                                         className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary-muted rounded-md flex items-center transition-colors text-sm text-primary font-medium"
                                       >
-                                        <Plus className="w-3.5 h-3.5 mr-2 shrink-0" /> Create "
+                                        <Plus className="w-4 h-4 mr-2 shrink-0" /> Create "
                                         {tagInputValue.trim()}"
                                       </ListBoxItem>
                                     )}
@@ -1066,7 +1066,7 @@ export default function VaultItemForm({
                                         textValue={t}
                                         className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary-muted rounded-md flex items-center transition-colors text-sm text-text-main"
                                       >
-                                        <Tag className="w-3.5 h-3.5 mr-2 text-text-muted shrink-0" />
+                                        <Tag className="w-4 h-4 mr-2 text-text-muted shrink-0" />
                                         <span className="truncate">{t}</span>
                                       </ListBoxItem>
                                     ))}
@@ -1154,7 +1154,7 @@ export default function VaultItemForm({
                                 textValue={v.name}
                                 className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary-muted rounded-md text-sm text-text-main transition-colors flex items-center"
                               >
-                                <Folder className="w-3.5 h-3.5 mr-2 text-text-muted shrink-0" />
+                                <Folder className="w-4 h-4 mr-2 text-text-muted shrink-0" />
                                 <span className="truncate">{v.name}</span>
                               </ListBoxItem>
                             ))}

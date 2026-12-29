@@ -780,7 +780,7 @@ export default function VaultItemDetail({
                     <div className="absolute -left-7.25 top-0.5 w-2.5 h-2.5 bg-text-muted rounded-full ring-4 ring-background" />
                     <div className="flex flex-col min-w-0">
                       <div className="flex items-center text-xs font-medium text-text-muted mb-1">
-                        <Calendar className="w-3 h-3 mr-1.5 opacity-70" /> Created
+                        <Calendar className="w-3.5 h-3.5 mr-1.5 opacity-70" /> Created
                       </div>
                       <p className="text-xs font-medium text-text-main truncate">
                         {formatDate(account.metadata.created_at)}
@@ -791,7 +791,7 @@ export default function VaultItemDetail({
                     <div className="absolute -left-7.25 top-0.5 w-2.5 h-2.5 bg-primary rounded-full ring-4 ring-background" />
                     <div className="flex flex-col min-w-0">
                       <div className="flex items-center text-xs font-medium text-text-muted mb-1">
-                        <Edit className="w-3 h-3 mr-1.5 opacity-70" /> Last Updated
+                        <Edit className="w-3.5 h-3.5 mr-1.5 opacity-70" /> Last Updated
                       </div>
                       <p className="text-xs font-medium text-text-main truncate">
                         {formatDate(account.metadata.updated_at)}
@@ -803,7 +803,7 @@ export default function VaultItemDetail({
                       <div className="absolute -left-7.25 top-0.5 w-2.5 h-2.5 bg-text-muted rounded-full ring-4 ring-background" />
                       <div className="flex flex-col min-w-0">
                         <div className="flex items-center text-xs font-medium text-text-muted mb-1">
-                          <Clock className="w-3 h-3 mr-1.5 opacity-70" /> Last Accessed
+                          <Clock className="w-3.5 h-3.5 mr-1.5 opacity-70" /> Last Accessed
                         </div>
                         <p className="text-xs font-medium text-text-main truncate">
                           {formatDate(account.metadata.accessed_at)}
