@@ -517,7 +517,7 @@ export default function VaultItemForm({
             >
               <Label className="text-sm font-medium text-text-muted">Username</Label>
               <Input
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main transition-colors ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus-visible:border-primary transition-colors ${kbRing}`}
               />
             </TextField>
             <TextField
@@ -528,7 +528,7 @@ export default function VaultItemForm({
             >
               <Label className="text-sm font-medium text-text-muted">Email</Label>
               <Input
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main transition-colors ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus-visible:border-primary transition-colors ${kbRing}`}
               />
             </TextField>
             <div className="w-full flex flex-col gap-1">
@@ -552,7 +552,7 @@ export default function VaultItemForm({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   type={showPassword ? 'text' : 'password'}
-                  className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono transition-colors ${kbRing}`}
+                  className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono focus-visible:border-primary transition-colors ${kbRing}`}
                 />
                 <Button
                   onPress={() => setShowPassword(!showPassword)}
@@ -598,7 +598,7 @@ export default function VaultItemForm({
                 <TextArea
                   rows={3}
                   placeholder="e.g. 8f92-a1b2, 7c83-d4e5..."
-                  className={`w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono text-sm transition-colors resize-none ${kbRing}`}
+                  className={`w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono text-sm focus-visible:border-primary transition-colors resize-none ${kbRing}`}
                 />
               </TextField>
             )}
@@ -617,7 +617,7 @@ export default function VaultItemForm({
                 Identifier (e.g. Wi-Fi SSID, API Key ID)
               </Label>
               <Input
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main transition-colors ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus-visible:border-primary transition-colors ${kbRing}`}
               />
             </TextField>
             <div className="w-full flex flex-col gap-1">
@@ -643,7 +643,7 @@ export default function VaultItemForm({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   type={showPassword ? 'text' : 'password'}
-                  className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono transition-colors ${kbRing}`}
+                  className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono focus-visible:border-primary transition-colors ${kbRing}`}
                 />
                 <Button
                   onPress={() => setShowPassword(!showPassword)}
@@ -663,7 +663,7 @@ export default function VaultItemForm({
             <TextArea
               rows={12}
               placeholder="Write or paste your secure text here..."
-              className={`w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono text-sm transition-colors resize-none ${kbRing}`}
+              className={`w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono text-sm focus-visible:border-primary transition-colors resize-none ${kbRing}`}
               required
             />
           </TextField>
@@ -679,7 +679,7 @@ export default function VaultItemForm({
             >
               <Label className="text-sm font-medium text-text-muted">Cardholder Name</Label>
               <Input
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main transition-colors ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus-visible:border-primary transition-colors ${kbRing}`}
               />
             </TextField>
             <TextField
@@ -689,7 +689,7 @@ export default function VaultItemForm({
             >
               <Label className="text-sm font-medium text-text-muted">Card Number</Label>
               <Input
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono transition-colors ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono focus-visible:border-primary transition-colors ${kbRing}`}
                 placeholder="0000 0000 0000 0000"
               />
             </TextField>
@@ -701,7 +701,7 @@ export default function VaultItemForm({
               >
                 <Label className="text-sm font-medium text-text-muted">Expiration</Label>
                 <Input
-                  className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono transition-colors ${kbRing}`}
+                  className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono focus-visible:border-primary transition-colors ${kbRing}`}
                   placeholder="MM/YY"
                 />
               </TextField>
@@ -712,7 +712,7 @@ export default function VaultItemForm({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     type={showPassword ? 'text' : 'password'}
-                    className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono transition-colors ${kbRing}`}
+                    className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono focus-visible:border-primary transition-colors ${kbRing}`}
                     placeholder="123"
                   />
                   <Button
@@ -738,7 +738,7 @@ export default function VaultItemForm({
               >
                 <Label className="text-sm font-medium text-text-muted">Full Legal Name</Label>
                 <Input
-                  className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main transition-colors ${kbRing}`}
+                  className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus-visible:border-primary transition-colors ${kbRing}`}
                   placeholder="John Doe"
                 />
               </TextField>
@@ -750,7 +750,7 @@ export default function VaultItemForm({
                 <Label className="text-sm font-medium text-text-muted">Date of Birth</Label>
                 <Input
                   type="date"
-                  className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main transition-colors ${kbRing}`}
+                  className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus-visible:border-primary transition-colors ${kbRing}`}
                 />
               </TextField>
             </div>
@@ -762,7 +762,7 @@ export default function VaultItemForm({
             >
               <Label className="text-sm font-medium text-text-muted">ID / Passport Number</Label>
               <Input
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono transition-colors ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono focus-visible:border-primary transition-colors ${kbRing}`}
                 placeholder="A12345678"
               />
             </TextField>
@@ -775,7 +775,7 @@ export default function VaultItemForm({
             >
               <Label className="text-sm font-medium text-text-muted">Phone Number</Label>
               <Input
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main transition-colors ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus-visible:border-primary transition-colors ${kbRing}`}
                 placeholder="+1 (555) 000-0000"
               />
             </TextField>
@@ -788,7 +788,7 @@ export default function VaultItemForm({
               <Label className="text-sm font-medium text-text-muted">Full Address</Label>
               <TextArea
                 rows={3}
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main transition-colors resize-none ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus-visible:border-primary transition-colors resize-none ${kbRing}`}
                 placeholder="123 Main St..."
               />
             </TextField>
@@ -805,7 +805,7 @@ export default function VaultItemForm({
             >
               <Label className="text-sm font-medium text-text-muted">Public Wallet Address</Label>
               <Input
-                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono transition-colors ${kbRing}`}
+                className={`text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main font-mono focus-visible:border-primary transition-colors ${kbRing}`}
                 placeholder="0x..."
               />
             </TextField>
@@ -819,7 +819,7 @@ export default function VaultItemForm({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     rows={3}
-                    className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono resize-none transition-colors ${kbRing}`}
+                    className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono resize-none focus-visible:border-primary transition-colors ${kbRing}`}
                     placeholder="word1 word2 word3..."
                   />
                 ) : (
@@ -827,7 +827,7 @@ export default function VaultItemForm({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     type="password"
-                    className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono transition-colors ${kbRing}`}
+                    className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main font-mono focus-visible:border-primary transition-colors ${kbRing}`}
                   />
                 )}
                 <Button
@@ -960,7 +960,7 @@ export default function VaultItemForm({
 
                           {/* 1. The Input and Selected Badges */}
                           <div
-                            className={`flex flex-wrap items-center gap-1.5 p-1.5 min-h-[40px] bg-background border border-border rounded-md focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/60 transition-colors`}
+                            className={`flex flex-wrap items-center gap-1.5 p-1.5 min-h-[40px] bg-background border border-border rounded-md focus-within:border-primary transition-colors ${kbNav ? 'focus-within:ring-2 focus-within:ring-primary/60' : ''}`}
                           >
                             {selectedTags.map((tag) => (
                               <div
@@ -1110,7 +1110,7 @@ export default function VaultItemForm({
                             <TextArea
                               rows={4}
                               placeholder="Add private details here..."
-                              className={`w-full px-3 py-2 bg-background border border-border rounded-md text-text-main text-sm transition-colors resize-none ${kbRing}`}
+                              className={`w-full px-3 py-2 bg-background border border-border rounded-md text-text-main text-sm focus-visible:border-primary transition-colors resize-none ${kbRing}`}
                             />
                           </TextField>
                         )}
