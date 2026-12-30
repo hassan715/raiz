@@ -1123,7 +1123,7 @@ export default function SettingsView() {
         isDismissable
         className="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out p-4"
       >
-        <Modal className="relative bg-surface border border-border shadow-2xl rounded-2xl w-full max-w-[640px] flex flex-col overflow-hidden max-h-[85vh] outline-none">
+        <Modal className="relative bg-surface border border-border shadow-2xl rounded-xl w-full max-w-[640px] flex flex-col overflow-hidden max-h-[85vh] outline-none">
           <Dialog
             aria-label="Select Unlock Preset"
             className="outline-none flex flex-col w-full h-full overflow-hidden"
@@ -1134,7 +1134,7 @@ export default function SettingsView() {
                 <div className="relative h-24 bg-primary/5 flex items-center justify-center border-b border-border/50 shrink-0">
                   <Button
                     onPress={close}
-                    className="absolute top-4 right-4 p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-background transition-colors outline-none cursor-pointer z-50"
+                    className="absolute top-4 right-4 p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-surface-hover transition-colors outline-none cursor-pointer z-50"
                     aria-label="Close preset dialog"
                   >
                     <X className="w-5 h-5" />

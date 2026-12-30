@@ -864,7 +864,7 @@ export default function VaultItemForm({
                   {step === 2 && !initialData && (
                     <Button
                       onPress={() => setStep(1)}
-                      className={`mr-3 p-1.5 text-text-muted hover:text-text-main hover:bg-surface rounded-md transition-colors ${kbRing}`}
+                      className={`mr-3 p-1.5 text-text-muted hover:text-text-main hover:bg-surface-hover rounded-md transition-colors ${kbRing}`}
                       aria-label="Go Back"
                     >
                       <ChevronLeft className="w-5 h-5" />
@@ -882,7 +882,7 @@ export default function VaultItemForm({
                 <div className="flex items-center space-x-2">
                   <Button
                     onPress={close}
-                    className={`p-2 text-text-muted hover:text-text-main rounded-md hover:bg-surface transition-colors ${kbRing}`}
+                    className={`p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-surface-hover transition-colors ${kbRing}`}
                     aria-label="Close form"
                   >
                     <X className="w-5 h-5" />
