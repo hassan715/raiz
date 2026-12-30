@@ -16,6 +16,7 @@ import {
   ChevronRight,
   Tag,
   Download,
+  AlertTriangle,
 } from 'lucide-react';
 import { InnerVault, Account } from '../../types';
 import { useVault } from '../../context/VaultContext';
@@ -620,7 +621,7 @@ export default function AppShell({
           if (!open) blurRestoredFocus();
         }}
         isDismissable
-        className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
       >
         <Modal className="relative bg-surface border border-border shadow-2xl rounded-xl w-full max-w-md p-6 data-[entering]:animate-in data-[entering]:zoom-in-95 data-[exiting]:animate-out data-[exiting]:zoom-out-95 outline-none select-none">
           <Dialog className="outline-none" aria-label="Create New Vault">
@@ -632,7 +633,7 @@ export default function AppShell({
                   </Heading>
                   <Button
                     onPress={close}
-                    className={`p-1 text-text-muted hover:text-text-main rounded-md hover:bg-background transition-colors outline-none ${kbRing}`}
+                    className={`p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-surface-hover transition-colors outline-none ${kbRing}`}
                   >
                     <X className="w-5 h-5" aria-hidden="true" />
                   </Button>
@@ -706,7 +707,7 @@ export default function AppShell({
           if (!open) blurRestoredFocus();
         }}
         isDismissable
-        className="fixed inset-0 z-[70] flex items-center justify-center bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
+        className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
       >
         <Modal className="relative bg-surface border border-border shadow-2xl rounded-xl w-full max-w-md p-6 data-[entering]:animate-in data-[entering]:zoom-in-95 data-[exiting]:animate-out data-[exiting]:zoom-out-95 outline-none select-none">
           <Dialog className="outline-none" aria-label="Edit Vault">
@@ -716,7 +717,7 @@ export default function AppShell({
                   <Heading className="text-lg font-semibold text-text-main">Edit Vault</Heading>
                   <Button
                     onPress={close}
-                    className={`p-1 text-text-muted hover:text-text-main rounded-md hover:bg-background transition-colors outline-none ${kbRing}`}
+                    className={`p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-surface-hover transition-colors outline-none ${kbRing}`}
                   >
                     <X className="w-5 h-5" aria-hidden="true" />
                   </Button>
@@ -792,7 +793,10 @@ export default function AppShell({
           <Dialog className="outline-none" aria-label="Delete Vault">
             {({ close }) => (
               <>
-                <Heading className="text-lg font-semibold text-danger mb-4">Delete Vault?</Heading>
+                <div className="flex items-center mb-4 text-danger">
+                  <AlertTriangle className="w-6 h-6 mr-3 shrink-0" />
+                  <Heading className="text-lg font-semibold">Delete Vault?</Heading>
+                </div>
                 <p className="text-sm text-text-main mb-6 leading-relaxed">
                   This vault and its {vaultToDeleteItemCount} items will be permanently deleted.
                 </p>

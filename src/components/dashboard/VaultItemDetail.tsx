@@ -832,7 +832,7 @@ export default function VaultItemDetail({
                   <Heading className="text-lg font-semibold text-text-main">Move Item</Heading>
                   <Button
                     onPress={close}
-                    className={`p-1 text-text-muted hover:text-text-main rounded-md hover:bg-background transition-colors ${kbRing}`}
+                    className={`p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-surface-hover transition-colors ${kbRing}`}
                   >
                     <X className="w-5 h-5" />
                   </Button>
