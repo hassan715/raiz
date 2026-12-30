@@ -690,7 +690,7 @@ export default function SettingsView() {
                   <Button
                     onPress={() => updateZoom(100)}
                     isDisabled={zoomLevel === 100}
-                    className="px-3 py-1.5 text-sm font-medium text-text-main bg-background border border-border rounded-md hover:bg-surface disabled:opacity-50 transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
+                    className="px-3 py-1.5 text-sm font-medium text-text-main bg-background border border-border rounded-md hover:bg-surface-hover disabled:opacity-50 transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
                     Reset to Default
                   </Button>
@@ -906,7 +906,7 @@ export default function SettingsView() {
                     <Button
                       type="submit"
                       isDisabled={isChangingPwd || !currentPassword || !newPassword}
-                      className="flex justify-center items-center px-4 py-2 bg-surface border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary/60 cursor-pointer w-fit"
+                      className="flex justify-center items-center px-4 py-1.5 bg-background border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary/60 cursor-pointer w-fit"
                     >
                       {isChangingPwd && <Loader2 className="w-4 h-4 mr-2 animate-spin shrink-0" />}
                       Change Password
@@ -1090,7 +1090,7 @@ export default function SettingsView() {
                               setShowDeleteConfirm(false);
                               setDeleteConfirmText('');
                             }}
-                            className="px-4 py-2 bg-surface border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors outline-none cursor-pointer"
+                            className="px-4 py-2 text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors outline-none cursor-pointer"
                           >
                             Cancel
                           </Button>
@@ -1180,7 +1180,7 @@ export default function SettingsView() {
 
               <Button
                 onPress={handleCheckForUpdates}
-                className="col-start-2 row-start-2 justify-self-end self-center px-4 py-1.5 bg-background border border-primary text-primary text-sm font-medium rounded-md hover:bg-primary/5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/60 cursor-pointer whitespace-nowrap"
+                className="col-start-2 row-start-2 justify-self-end self-center px-4 py-1.5 bg-background border border-border text-primary text-sm font-medium rounded-md hover:bg-primary/5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/60 cursor-pointer whitespace-nowrap"
               >
                 Check for Updates
               </Button>
@@ -1367,13 +1367,13 @@ export default function SettingsView() {
                 <div className="p-4 border-t border-border bg-surface flex flex-col space-y-2.5 shrink-0">
                   <Button
                     onPress={applySelectedPreset}
-                    className="w-full flex justify-center py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60 shadow-sm"
+                    className="w-full flex justify-center py-2 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
                     Update settings
                   </Button>
                   <Button
                     onPress={close}
-                    className="w-full flex justify-center py-2 bg-background border border-border text-text-main text-sm font-medium rounded-lg hover:bg-surface-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
+                    className="w-full flex justify-center py-2 bg-background border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
                     Keep existing settings
                   </Button>

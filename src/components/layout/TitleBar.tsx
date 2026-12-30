@@ -121,7 +121,7 @@ export default function TitleBar({
               onClick={onNewItemClick}
               onDoubleClick={(e) => e.stopPropagation()}
               onMouseDown={(e) => e.stopPropagation()}
-              className="flex items-center px-3 py-1.5 bg-primary text-white text-xs font-medium rounded-md hover:bg-primary-hover transition-colors shadow-sm shrink-0 cursor-pointer"
+              className="flex items-center px-3 py-1.5 bg-primary text-white text-xs font-medium rounded-md hover:bg-primary-hover transition-colors shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4 mr-1.5 shrink-0 pointer-events-none" />
               New Item

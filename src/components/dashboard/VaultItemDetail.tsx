@@ -884,7 +884,7 @@ export default function VaultItemDetail({
                 <div className="mt-5 flex justify-end">
                   <Button
                     onPress={close}
-                    className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-background rounded-md transition-colors ${kbRing}`}
+                    className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-surface-hover rounded-md transition-colors ${kbRing}`}
                   >
                     Cancel
                   </Button>
@@ -917,14 +917,14 @@ export default function VaultItemDetail({
                   <Button
                     onPress={close}
                     isDisabled={isDeleting}
-                    className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-background rounded-md transition-colors ${kbRing}`}
+                    className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-surface-hover rounded-md transition-colors ${kbRing}`}
                   >
                     Cancel
                   </Button>
                   <Button
                     onPress={confirmAndDelete}
                     isDisabled={isDeleting}
-                    className={`px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors shadow-sm ${kbRing}`}
+                    className={`px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors ${kbRing}`}
                   >
                     {isDeleting ? 'Deleting...' : 'Permanently Delete'}
                   </Button>

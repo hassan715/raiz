@@ -1171,7 +1171,7 @@ export default function VaultItemForm({
                           ((accountType === 'Login' || accountType === 'Password') && !password) ||
                           (accountType === 'Secure Note' && !notes)
                         }
-                        className={`h-10 px-6 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm flex items-center justify-center min-w-20 outline-none ${kbRing}`}
+                        className={`h-10 px-6 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center min-w-20 outline-none ${kbRing}`}
                       >
                         {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Save'}
                       </Button>
