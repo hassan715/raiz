@@ -17,6 +17,7 @@ import {
   Wallet,
   ChevronDown,
   Folder,
+  Check,
   Plus,
 } from 'lucide-react';
 import { Account, InnerVault, BaseAccount } from '../../types';
@@ -482,7 +483,7 @@ export default function VaultItemForm({
           <ChevronDown className="w-4 h-4 transition-transform group-data-open:rotate-180" />
         </Button>
       </div>
-      <Popover className="w-(--trigger-width) bg-surface border border-border rounded-md shadow-lg overflow-hidden animate-in fade-in slide-in-from-top-1 z-50 placement-bottom select-none">
+      <Popover className="w-(--trigger-width) bg-surface border border-border rounded-lg shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-1 z-50 placement-bottom select-none">
         <ListBox className="outline-none p-1 max-h-60 overflow-y-auto">
           {(item: ServiceTemplate) => {
             const Icon = item.icon || Globe;
@@ -490,7 +491,7 @@ export default function VaultItemForm({
               <ListBoxItem
                 id={item.name}
                 textValue={item.url}
-                className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary-muted rounded-md flex items-center transition-colors"
+                className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary/10 rounded-md flex items-center transition-colors"
               >
                 <Icon className="w-4 h-4 mr-3 text-text-muted shrink-0" />
                 <div className="flex flex-col overflow-hidden">
@@ -1046,14 +1047,14 @@ export default function VaultItemForm({
                                 />
                               </div>
                               {showTagPopover && (
-                                <Popover className="w-[200px] bg-surface border border-border rounded-md shadow-lg overflow-hidden animate-in fade-in slide-in-from-top-1 z-50 placement-bottom">
+                                <Popover className="w-[200px] bg-surface border border-border rounded-lg shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-1 z-50 placement-bottom">
                                   <ListBox className="outline-none p-1 max-h-48 overflow-y-auto">
                                     {isCreatingNewTag && (
                                       <ListBoxItem
                                         key={`CREATE:${tagInputValue.trim()}`}
                                         id={`CREATE:${tagInputValue.trim()}`}
                                         textValue={tagInputValue.trim()}
-                                        className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary-muted rounded-md flex items-center transition-colors text-sm text-primary font-medium"
+                                        className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary/10 rounded-md flex items-center transition-colors text-sm text-primary font-medium"
                                       >
                                         <Plus className="w-4 h-4 mr-2 shrink-0" /> Create "
                                         {tagInputValue.trim()}"
@@ -1064,7 +1065,7 @@ export default function VaultItemForm({
                                         key={t}
                                         id={t}
                                         textValue={t}
-                                        className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary-muted rounded-md flex items-center transition-colors text-sm text-text-main"
+                                        className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary/10 rounded-md flex items-center transition-colors text-sm text-text-main"
                                       >
                                         <Tag className="w-4 h-4 mr-2 text-text-muted shrink-0" />
                                         <span className="truncate">{t}</span>
@@ -1144,7 +1145,7 @@ export default function VaultItemForm({
                         <Popover
                           placement="top end"
                           offset={4}
-                          className="w-(--trigger-width) bg-surface border border-border rounded-md shadow-xl z-50 data-entering:animate-in data-[entering]:fade-in data-[entering]:slide-in-from-bottom-2 data-exiting:animate-out data-[exiting]:fade-out data-[exiting]:slide-out-to-bottom-2 select-none"
+                          className="w-(--trigger-width) bg-surface border border-border rounded-lg shadow-xl z-50 data-entering:animate-in data-[entering]:fade-in data-[entering]:slide-in-from-bottom-2 data-exiting:animate-out data-[exiting]:fade-out data-[exiting]:slide-out-to-bottom-2 select-none"
                         >
                           <ListBox className="outline-none p-1 max-h-48 overflow-y-auto">
                             {availableVaults.map((v) => (
@@ -1152,10 +1153,17 @@ export default function VaultItemForm({
                                 key={v.id}
                                 id={v.id}
                                 textValue={v.name}
-                                className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary-muted rounded-md text-sm text-text-main transition-colors flex items-center"
+                                className="px-2 py-1.5 cursor-pointer outline-none data-focused:bg-primary/10 rounded-md text-sm text-text-main transition-colors flex items-center"
                               >
-                                <Folder className="w-4 h-4 mr-2 text-text-muted shrink-0" />
-                                <span className="truncate">{v.name}</span>
+                                {({ isSelected }) => (
+                                  <>
+                                    <Folder className="w-4 h-4 mr-2 text-text-muted shrink-0" />
+                                    <span className="truncate flex-1">{v.name}</span>
+                                    {isSelected && (
+                                      <Check className="w-4 h-4 text-primary shrink-0 ml-2" />
+                                    )}
+                                  </>
+                                )}
                               </ListBoxItem>
                             ))}
                           </ListBox>

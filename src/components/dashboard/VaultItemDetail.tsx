@@ -569,12 +569,12 @@ export default function VaultItemDetail({
             </Button>
             <Popover
               placement="bottom end"
-              className="w-48 bg-surface border border-border rounded-lg shadow-xl p-1.5 z-50 animate-in fade-in slide-in-from-top-2 select-none"
+              className="w-48 bg-surface border border-border rounded-lg shadow-xl p-1 z-50 animate-in fade-in slide-in-from-top-2 select-none"
             >
               <Menu className="outline-none flex flex-col">
                 <MenuItem
                   onAction={toggleFavorite}
-                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-surface-hover transition-colors"
+                  className="w-full flex items-center rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                 >
                   <Star
                     className={`w-4 h-4 mr-3 ${account.is_favorite ? 'text-warning' : 'text-text-muted'}`}
@@ -584,14 +584,14 @@ export default function VaultItemDetail({
                 </MenuItem>
                 <MenuItem
                   onAction={() => setIsMoveModalOpen(true)}
-                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-surface-hover transition-colors"
+                  className="w-full flex items-center rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                 >
                   <FolderInput className="w-4 h-4 mr-3 text-text-muted" /> Move...
                 </MenuItem>
-                <Separator className="h-px bg-border my-1.5 mx-2" />
+                <Separator className="h-px bg-border my-1 mx-1" />
                 <MenuItem
                   onAction={handleArchiveToggle}
-                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-surface-hover transition-colors"
+                  className="w-full flex items-center rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                 >
                   {isArchived ? (
                     <>
@@ -605,7 +605,7 @@ export default function VaultItemDetail({
                 </MenuItem>
                 <MenuItem
                   onAction={() => setIsDeleteModalOpen(true)}
-                  className="w-full flex items-center rounded-md px-3 py-2 text-sm text-danger cursor-pointer outline-none data-focused:bg-danger/10 transition-colors"
+                  className="w-full flex items-center rounded-md px-2 py-1.5 text-sm text-danger cursor-pointer outline-none data-focused:bg-danger/10 transition-colors"
                 >
                   <Trash2 className="w-4 h-4 mr-3" /> Delete
                 </MenuItem>

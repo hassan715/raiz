@@ -385,26 +385,26 @@ export default function AppShell({
           <Popover
             placement="bottom start"
             offset={-6}
-            className="w-52 bg-surface border border-border rounded-b-lg rounded-tr-lg shadow-xl p-1.5 z-50 data-[entering]:animate-in data-[entering]:fade-in data-[entering]:slide-in-from-top-2 select-none"
+            className="w-52 bg-surface border border-border rounded-b-lg rounded-tr-lg shadow-xl p-1 z-50 data-[entering]:animate-in data-[entering]:fade-in data-[entering]:slide-in-from-top-2 select-none"
           >
             <Menu className="outline-none">
               <MenuItem
                 onAction={handleExportVault}
-                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-surface-hover"
+                className="w-full flex items-center px-2 py-1.5 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-primary/10"
               >
                 <Download className="w-4 h-4 mr-3 text-text-muted" aria-hidden="true" /> Export
               </MenuItem>
-              <Separator className="h-px bg-border my-1.5 mx-2" />
+              <Separator className="h-px bg-border my-1 mx-1" />
               <MenuItem
                 onAction={handleOpenSettings}
-                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-surface-hover"
+                className="w-full flex items-center px-2 py-1.5 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-primary/10"
               >
                 <Settings className="w-4 h-4 mr-3 text-text-muted" aria-hidden="true" /> Settings
               </MenuItem>
-              <Separator className="h-px bg-border my-1.5 mx-2" />
+              <Separator className="h-px bg-border my-1 mx-1" />
               <MenuItem
                 onAction={lockVault}
-                className="w-full flex items-center px-3 py-2 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-surface-hover"
+                className="w-full flex items-center px-2 py-1.5 rounded-md text-sm text-text-main transition-colors cursor-pointer outline-none data-[focused]:bg-primary/10"
               >
                 <LogOut className="w-4 h-4 mr-3 text-text-muted" aria-hidden="true" /> Lock Raiz
               </MenuItem>
@@ -598,14 +598,14 @@ export default function AppShell({
           <button
             role="menuitem"
             onClick={openEditModal}
-            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-surface-hover focus-visible:bg-surface-hover outline-none rounded-md transition-colors"
+            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-primary/10 focus-visible:bg-primary/10 outline-none rounded-md transition-colors"
           >
             Edit Details
           </button>
           <button
             role="menuitem"
             onClick={openDeleteModal}
-            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-surface-hover focus-visible:bg-surface-hover outline-none rounded-md transition-colors"
+            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-primary/10 focus-visible:bg-primary/10 outline-none rounded-md transition-colors"
           >
             Delete Vault
           </button>
