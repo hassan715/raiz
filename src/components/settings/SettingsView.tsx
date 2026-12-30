@@ -93,6 +93,21 @@ const SettingsCheckbox = ({
 );
 
 // Helper component for keyboard shortcut inputs
+const SelectOption = ({ id, children }: { id: string; children: string }) => (
+  <ListBoxItem
+    id={id}
+    textValue={children}
+    className="flex items-center justify-between px-2 py-1.5 rounded-md text-sm text-text-main cursor-pointer outline-none data-[focused]:bg-primary/10"
+  >
+    {({ isSelected }) => (
+      <>
+        {children}
+        {isSelected && <Check className="w-4 h-4 text-primary shrink-0 ml-2" />}
+      </>
+    )}
+  </ListBoxItem>
+);
+
 const ShortcutField = ({
   label,
   value,
@@ -517,21 +532,11 @@ export default function SettingsView() {
                     </Button>
                     <Popover
                       placement="bottom start"
-                      className="w-[240px] bg-surface border border-border rounded-md shadow-xl z-50"
+                      className="w-[240px] bg-surface border border-border rounded-lg shadow-xl z-50"
                     >
                       <ListBox className="outline-none p-1">
-                        <ListBoxItem
-                          id="show_main"
-                          className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                        >
-                          Show or hide the main window
-                        </ListBoxItem>
-                        <ListBoxItem
-                          id="lock_vault"
-                          className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                        >
-                          Lock Raiz
-                        </ListBoxItem>
+                        <SelectOption id="show_main">Show or hide the main window</SelectOption>
+                        <SelectOption id="lock_vault">Lock Raiz</SelectOption>
                       </ListBox>
                     </Popover>
                   </Select>
@@ -579,23 +584,14 @@ export default function SettingsView() {
                     </Button>
                     <Popover
                       placement="bottom start"
-                      className="w-[200px] bg-surface border border-border rounded-md shadow-xl z-50"
+                      className="w-[200px] bg-surface border border-border rounded-lg shadow-xl z-50"
                     >
                       <ListBox className="outline-none p-1 max-h-48 overflow-y-auto">
-                        <ListBoxItem
-                          id="suggest"
-                          className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                        >
-                          Suggest a vault
-                        </ListBoxItem>
+                        <SelectOption id="suggest">Suggest a vault</SelectOption>
                         {vaults.map((v) => (
-                          <ListBoxItem
-                            key={v.id}
-                            id={v.id}
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
+                          <SelectOption key={v.id} id={v.id}>
                             {v.name}
-                          </ListBoxItem>
+                          </SelectOption>
                         ))}
                       </ListBox>
                     </Popover>
@@ -637,27 +633,12 @@ export default function SettingsView() {
                   </Button>
                   <Popover
                     placement="bottom start"
-                    className="w-[160px] bg-surface border border-border rounded-md shadow-xl z-50"
+                    className="w-[160px] bg-surface border border-border rounded-lg shadow-xl z-50"
                   >
                     <ListBox className="outline-none p-1">
-                      <ListBoxItem
-                        id="system"
-                        className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                      >
-                        Match system
-                      </ListBoxItem>
-                      <ListBoxItem
-                        id="light"
-                        className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                      >
-                        Light
-                      </ListBoxItem>
-                      <ListBoxItem
-                        id="dark"
-                        className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                      >
-                        Dark
-                      </ListBoxItem>
+                      <SelectOption id="system">Match system</SelectOption>
+                      <SelectOption id="light">Light</SelectOption>
+                      <SelectOption id="dark">Dark</SelectOption>
                     </ListBox>
                   </Popover>
                 </Select>
@@ -765,57 +746,17 @@ export default function SettingsView() {
                       </Button>
                       <Popover
                         placement="bottom start"
-                        className="w-[120px] bg-surface border border-border rounded-md shadow-xl z-50"
+                        className="w-[120px] bg-surface border border-border rounded-lg shadow-xl z-50"
                       >
                         <ListBox className="outline-none p-1">
-                          <ListBoxItem
-                            id="1"
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
-                            1 minute
-                          </ListBoxItem>
-                          <ListBoxItem
-                            id="3"
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
-                            3 minutes
-                          </ListBoxItem>
-                          <ListBoxItem
-                            id="5"
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
-                            5 minutes
-                          </ListBoxItem>
-                          <ListBoxItem
-                            id="10"
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
-                            10 minutes
-                          </ListBoxItem>
-                          <ListBoxItem
-                            id="15"
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
-                            15 minutes
-                          </ListBoxItem>
-                          <ListBoxItem
-                            id="30"
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
-                            30 minutes
-                          </ListBoxItem>
-                          <ListBoxItem
-                            id="60"
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
-                            1 hour
-                          </ListBoxItem>
-                          <ListBoxItem
-                            id="0"
-                            className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                          >
-                            Never
-                          </ListBoxItem>
+                          <SelectOption id="1">1 minute</SelectOption>
+                          <SelectOption id="3">3 minutes</SelectOption>
+                          <SelectOption id="5">5 minutes</SelectOption>
+                          <SelectOption id="10">10 minutes</SelectOption>
+                          <SelectOption id="15">15 minutes</SelectOption>
+                          <SelectOption id="30">30 minutes</SelectOption>
+                          <SelectOption id="60">1 hour</SelectOption>
+                          <SelectOption id="0">Never</SelectOption>
                         </ListBox>
                       </Popover>
                     </Select>
@@ -990,26 +931,11 @@ export default function SettingsView() {
                       <SelectValue />
                       <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                     </Button>
-                    <Popover className="w-[140px] bg-surface border border-border rounded-md shadow-xl z-50">
+                    <Popover className="w-[140px] bg-surface border border-border rounded-lg shadow-xl z-50">
                       <ListBox className="outline-none p-1">
-                        <ListBoxItem
-                          id="Production"
-                          className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                        >
-                          Production
-                        </ListBoxItem>
-                        <ListBoxItem
-                          id="Beta"
-                          className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                        >
-                          Beta
-                        </ListBoxItem>
-                        <ListBoxItem
-                          id="Nightly"
-                          className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                        >
-                          Nightly
-                        </ListBoxItem>
+                        <SelectOption id="Production">Production</SelectOption>
+                        <SelectOption id="Beta">Beta</SelectOption>
+                        <SelectOption id="Nightly">Nightly</SelectOption>
                       </ListBox>
                     </Popover>
                   </Select>
@@ -1034,20 +960,10 @@ export default function SettingsView() {
                     <SelectValue />
                     <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                   </Button>
-                  <Popover className="w-[180px] bg-surface border border-border rounded-md shadow-xl z-50">
+                  <Popover className="w-[180px] bg-surface border border-border rounded-lg shadow-xl z-50">
                     <ListBox className="outline-none p-1">
-                      <ListBoxItem
-                        id="Use system defaults"
-                        className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                      >
-                        Use system defaults
-                      </ListBoxItem>
-                      <ListBoxItem
-                        id="English"
-                        className="px-2 py-1.5 rounded-md text-sm text-text-main hover:bg-primary/10 cursor-pointer outline-none data-[focused]:bg-primary/10"
-                      >
-                        English
-                      </ListBoxItem>
+                      <SelectOption id="Use system defaults">Use system defaults</SelectOption>
+                      <SelectOption id="English">English</SelectOption>
                     </ListBox>
                   </Popover>
                 </Select>

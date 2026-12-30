@@ -217,7 +217,7 @@ export default function VaultDashboard({
               </Button>
               <Popover
                 placement="bottom start"
-                className="w-48 bg-surface border border-border rounded-xl shadow-xl p-1.5 z-50 data-entering:animate-in data-[entering]:fade-in data-[entering]:zoom-in-95 data-exiting:animate-out data-[exiting]:fade-out data-[exiting]:zoom-out-95 select-none"
+                className="w-48 bg-surface border border-border rounded-lg shadow-xl p-1 z-50 data-entering:animate-in data-[entering]:fade-in data-[entering]:zoom-in-95 data-exiting:animate-out data-[exiting]:fade-out data-[exiting]:zoom-out-95 select-none"
               >
                 <Menu
                   aria-label="Filter by type"
@@ -228,7 +228,7 @@ export default function VaultDashboard({
                     <MenuItem
                       key={type}
                       id={type}
-                      className="w-full flex items-center justify-between rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 data-focused:text-primary transition-colors"
+                      className="w-full flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                     >
                       {type === 'All' ? 'All Types' : type}
                       {typeFilter === type && (
@@ -252,7 +252,7 @@ export default function VaultDashboard({
               </Button>
               <Popover
                 placement="bottom end"
-                className="w-48 bg-surface border border-border rounded-xl shadow-xl p-1.5 z-50 data-entering:animate-in data-[entering]:fade-in data-[entering]:zoom-in-95 data-exiting:animate-out data-[exiting]:fade-out data-[exiting]:zoom-out-95 select-none"
+                className="w-48 bg-surface border border-border rounded-lg shadow-xl p-1 z-50 data-entering:animate-in data-[entering]:fade-in data-[entering]:zoom-in-95 data-exiting:animate-out data-[exiting]:fade-out data-[exiting]:zoom-out-95 select-none"
               >
                 <div
                   id="sort-menu-heading"
@@ -263,7 +263,7 @@ export default function VaultDashboard({
                 <Menu aria-labelledby="sort-menu-heading" className="outline-none flex flex-col">
                   <MenuItem
                     onAction={() => setSortField('title')}
-                    className="w-full flex items-center justify-between rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 data-focused:text-primary transition-colors"
+                    className="w-full flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                   >
                     Title
                     {sortField === 'title' && (
@@ -272,7 +272,7 @@ export default function VaultDashboard({
                   </MenuItem>
                   <MenuItem
                     onAction={() => setSortField('created_at')}
-                    className="w-full flex items-center justify-between rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 data-focused:text-primary transition-colors"
+                    className="w-full flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                   >
                     Date Created
                     {sortField === 'created_at' && (
@@ -281,7 +281,7 @@ export default function VaultDashboard({
                   </MenuItem>
                   <MenuItem
                     onAction={() => setSortField('updated_at')}
-                    className="w-full flex items-center justify-between rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 data-focused:text-primary transition-colors"
+                    className="w-full flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                   >
                     Date Modified
                     {sortField === 'updated_at' && (
@@ -290,7 +290,7 @@ export default function VaultDashboard({
                   </MenuItem>
                   <MenuItem
                     onAction={() => setSortField('accessed_at')}
-                    className="w-full flex items-center justify-between rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 data-focused:text-primary transition-colors"
+                    className="w-full flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                   >
                     Date Accessed
                     {sortField === 'accessed_at' && (
@@ -298,11 +298,11 @@ export default function VaultDashboard({
                     )}
                   </MenuItem>
 
-                  <Separator className="h-px bg-border my-1.5 mx-2" />
+                  <Separator className="h-px bg-border my-1 mx-1" />
 
                   <MenuItem
                     onAction={() => setSortOrder('asc')}
-                    className="w-full flex items-center justify-between rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 data-focused:text-primary transition-colors"
+                    className="w-full flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                   >
                     {sortField === 'title' ? 'A to Z' : 'Oldest First'}
                     {sortOrder === 'asc' && (
@@ -311,7 +311,7 @@ export default function VaultDashboard({
                   </MenuItem>
                   <MenuItem
                     onAction={() => setSortOrder('desc')}
-                    className="w-full flex items-center justify-between rounded-md px-3 py-2 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 data-focused:text-primary transition-colors"
+                    className="w-full flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                   >
                     {sortField === 'title' ? 'Z to A' : 'Newest First'}
                     {sortOrder === 'desc' && (
