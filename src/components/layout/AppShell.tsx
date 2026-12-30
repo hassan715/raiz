@@ -679,7 +679,7 @@ export default function AppShell({
                   <div className="pt-2 flex justify-end gap-3">
                     <Button
                       onPress={close}
-                      className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-background border border-transparent rounded-md transition-colors outline-none ${kbRing}`}
+                      className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-surface-hover border border-transparent rounded-md transition-colors outline-none ${kbRing}`}
                     >
                       Cancel
                     </Button>
@@ -759,7 +759,7 @@ export default function AppShell({
                   <div className="pt-2 flex justify-end gap-3">
                     <Button
                       onPress={close}
-                      className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-background border border-transparent rounded-md transition-colors outline-none ${kbRing}`}
+                      className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-surface-hover border border-transparent rounded-md transition-colors outline-none ${kbRing}`}
                     >
                       Cancel
                     </Button>
@@ -819,14 +819,14 @@ export default function AppShell({
                 <div className="flex justify-end space-x-3">
                   <Button
                     onPress={close}
-                    className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-background rounded-md transition-colors outline-none ${kbRing}`}
+                    className={`px-4 py-2 text-sm font-medium text-text-main hover:bg-surface-hover rounded-md transition-colors outline-none ${kbRing}`}
                   >
                     Cancel
                   </Button>
                   <button
                     onClick={handleDeleteVault}
                     disabled={isCreating || confirmDeleteName !== vaultToDelete?.name}
-                    className="px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors shadow-sm"
+                    className="px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors"
                   >
                     {isCreating ? 'Deleting...' : 'Permanently delete vault'}
                   </button>
