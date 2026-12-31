@@ -523,7 +523,7 @@ export default function AppShell({
 
               <DisclosurePanel className="space-y-1 mt-1">
                 {globalTags.length === 0 ? (
-                  <div className="px-9 py-2 text-xs text-text-muted italic">No tags yet</div>
+                  <div className="px-9 py-2 text-xs text-text-muted">No tags yet</div>
                 ) : (
                   globalTags.map((tag) => {
                     const isSelected = selectedTag === tag;

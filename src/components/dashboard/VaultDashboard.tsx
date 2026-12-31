@@ -16,6 +16,7 @@ import {
   Check,
   ChevronDown,
   Tag,
+  Search,
 } from 'lucide-react';
 import { MenuTrigger, Button, Popover, Menu, MenuItem, Separator } from 'react-aria-components';
 import { Account } from '../../types';
@@ -157,6 +158,34 @@ export default function VaultDashboard({
       if (valA > valB) return sortOrder === 'asc' ? 1 : -1;
       return 0;
     });
+
+  const emptyState = searchQuery.trim()
+    ? {
+        icon: Search,
+        title: 'No results',
+        hint: `Nothing matches "${searchQuery.trim()}".`,
+      }
+    : typeFilter !== 'All'
+      ? {
+          icon: Filter,
+          title: `No ${typeFilter.toLowerCase()} items`,
+          hint: 'Choose All Types to see everything.',
+        }
+      : activeView === 'archived'
+        ? { icon: Archive, title: 'No archived items', hint: 'Items you archive appear here.' }
+        : activeView === 'favorites'
+          ? {
+              icon: Star,
+              title: 'No favorites',
+              hint: 'Items you add to favorites appear here.',
+            }
+          : selectedTag
+            ? {
+                icon: Tag,
+                title: 'No items with this tag',
+                hint: 'Add the tag to an item to see it here.',
+              }
+            : { icon: Key, title: 'No items', hint: 'Use New Item to add a login, note or card.' };
 
   const getAccountSubtitle = (account: Account): string => {
     switch (account.account_type) {
@@ -335,17 +364,12 @@ export default function VaultDashboard({
               <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
             </div>
           ) : filteredAccounts.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-48 text-text-muted text-center px-2 border-2 border-dashed border-border rounded-xl mt-2">
-              {activeView === 'archived' ? (
-                <Archive className="w-6 h-6 mb-2 opacity-30" />
-              ) : activeView === 'favorites' ? (
-                <Star className="w-6 h-6 mb-2 opacity-30 text-warning" />
-              ) : selectedTag ? (
-                <Tag className="w-6 h-6 mb-2 opacity-30" />
-              ) : (
-                <Key className="w-6 h-6 mb-2 opacity-30" />
-              )}
-              <p className="text-sm font-medium text-text-main mb-1">No items</p>
+            <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
+              <div className="w-10 h-10 bg-background border border-border rounded-full flex items-center justify-center mb-3">
+                <emptyState.icon className="w-5 h-5 text-text-muted" />
+              </div>
+              <p className="text-sm font-medium text-text-main">{emptyState.title}</p>
+              <p className="text-xs text-text-muted mt-1 max-w-56 break-words">{emptyState.hint}</p>
             </div>
           ) : (
             <div className="flex flex-col space-y-1.5">
@@ -416,11 +440,13 @@ export default function VaultDashboard({
             <div className="w-16 h-16 bg-background border border-border rounded-full flex items-center justify-center mb-4">
               <Fingerprint className="w-8 h-8 text-primary opacity-50" />
             </div>
-            <h3 className="text-lg font-semibold text-text-main mb-2">No Item Selected</h3>
-            <p className="text-sm text-text-muted max-w-sm leading-relaxed">
-              Select an item from the list to view its secure details, edit properties, or manage
-              its settings.
-            </p>
+            <h3 className="text-lg font-semibold text-text-main mb-2">No item selected</h3>
+            {filteredAccounts.length > 0 && (
+              <p className="text-sm text-text-muted max-w-sm leading-relaxed">
+                Select an item from the list to view its secure details, edit properties, or manage
+                its settings.
+              </p>
+            )}
           </div>
         )}
       </div>
