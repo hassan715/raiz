@@ -92,7 +92,7 @@ export default function TitleBar({
   }, []);
 
   return (
-    <div className="h-13 w-full select-none z-50 shrink-0 bg-background flex items-center overflow-hidden transition-colors">
+    <header className="h-13 w-full select-none z-50 shrink-0 bg-background flex items-center overflow-hidden transition-colors">
       {/* BRAND ANCHOR */}
       <div
         data-tauri-drag-region
@@ -207,6 +207,6 @@ export default function TitleBar({
           </button>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

@@ -26,9 +26,15 @@ export default function BrandIcon({
         ? readableBrandColor(service.brandColor, isDark)
         : undefined;
 
-    return <IconComponent className={className} style={color ? { color } : undefined} />;
+    return (
+      <IconComponent
+        className={className}
+        style={color ? { color } : undefined}
+        aria-hidden="true"
+      />
+    );
   }
 
   // 3. Fallback: If it's a custom website we don't know, use the generic Globe
-  return <Globe className={className} />;
+  return <Globe className={className} aria-hidden="true" />;
 }

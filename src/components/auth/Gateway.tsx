@@ -13,30 +13,32 @@ export default function Gateway({ children }: GatewayProps) {
 
   if (status === 'LOADING') {
     return (
-      <div className="flex-1 w-full bg-background flex flex-col items-center justify-center text-text-muted">
-        <Shield className="w-12 h-12 text-primary animate-pulse mb-4" />
-        <p className="text-sm font-medium">Initializing cryptography engine…</p>
-      </div>
+      <main className="flex-1 w-full bg-background flex flex-col items-center justify-center text-text-muted">
+        <Shield className="w-12 h-12 text-primary animate-pulse mb-4" aria-hidden="true" />
+        <p role="status" className="text-sm font-medium">
+          Initializing cryptography engine…
+        </p>
+      </main>
     );
   }
 
   if (status === 'SETUP') {
     return (
-      <div className="flex-1 w-full bg-background overflow-y-auto">
+      <main className="flex-1 w-full bg-background overflow-y-auto">
         <div className="w-full min-h-full flex justify-center pt-[15vh] pb-12 px-4">
           <SetupForm />
         </div>
-      </div>
+      </main>
     );
   }
 
   if (status === 'LOCKED') {
     return (
-      <div className="flex-1 w-full bg-background overflow-y-auto">
+      <main className="flex-1 w-full bg-background overflow-y-auto">
         <div className="w-full min-h-full flex justify-center pt-[15vh] pb-12 px-4">
           <LoginForm />
         </div>
-      </div>
+      </main>
     );
   }
 

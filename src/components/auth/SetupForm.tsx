@@ -85,9 +85,9 @@ export default function SetupForm() {
     <div className="w-full max-w-sm mx-auto animate-in fade-in duration-300 select-none">
       {/* Header Context Group: Dynamically maps the subtext based on the view state */}
       <div className="flex flex-col items-start mb-5">
-        <h2 className="text-xl font-semibold text-text-main mb-1 text-left">
+        <h1 className="text-xl font-semibold text-text-main mb-1 text-left">
           {recoveryPhrase ? 'Backup Your Vault' : 'Create Identity'}
-        </h2>
+        </h1>
         <p
           className="text-sm text-text-muted text-left max-w-xs leading-relaxed transition-opacity"
           aria-live="polite"

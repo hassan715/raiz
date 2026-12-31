@@ -381,14 +381,21 @@ export default function VaultItemDetail({
         <div className="flex flex-col flex-1 min-w-0 pr-24">
           <label className="block text-xs font-medium text-text-muted mb-1">{label}</label>
           <p className="text-sm font-mono truncate select-text whitespace-pre-wrap break-all text-text-main">
-            {isRevealed ? rawValue : '••••••••••••••••'}
+            {isRevealed ? (
+              rawValue
+            ) : (
+              <>
+                <span aria-hidden="true">••••••••••••••••</span>
+                <span className="sr-only">Hidden</span>
+              </>
+            )}
           </p>
         </div>
         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity bg-background pl-2">
           <Button
             onPress={() => toggleSecretReveal(backendField)}
             className={`p-2 text-text-muted hover:text-text-main hover:bg-surface rounded-md transition-colors mr-1 ${kbRing}`}
-            aria-label={isRevealed ? 'Hide value' : 'Show value'}
+            aria-label={isRevealed ? `Hide ${label}` : `Show ${label}`}
           >
             {isRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </Button>
@@ -720,6 +727,13 @@ export default function VaultItemDetail({
                                   !rc.is_used && copyPlaintext(codeString, `code-${idx}`)
                                 }
                                 isDisabled={rc.is_used || !isRecoveryRevealed}
+                                aria-label={
+                                  rc.is_used
+                                    ? `Recovery code ${idx + 1}, used`
+                                    : isRecoveryRevealed
+                                      ? `Copy recovery code ${idx + 1}: ${codeString}`
+                                      : `Recovery code ${idx + 1}, hidden`
+                                }
                                 className={`flex-1 min-w-0 text-sm font-mono p-2.5 rounded-lg text-left transition-colors border flex items-center justify-between outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
                                   rc.is_used
                                     ? 'bg-surface border-transparent text-text-muted line-through opacity-40 cursor-not-allowed'
@@ -738,7 +752,11 @@ export default function VaultItemDetail({
                                     ? 'bg-primary border-primary text-white'
                                     : 'bg-background border-border text-text-muted hover:border-primary hover:text-primary'
                                 }`}
-                                aria-label={rc.is_used ? 'Mark as Unused' : 'Mark as Used'}
+                                aria-label={
+                                  rc.is_used
+                                    ? `Mark code ${idx + 1} as unused`
+                                    : `Mark code ${idx + 1} as used`
+                                }
                               >
                                 <CheckSquare className="w-4 h-4" />
                               </Button>
@@ -849,9 +867,12 @@ export default function VaultItemDetail({
             {({ close }) => (
               <>
                 <div className="flex items-center justify-between mb-2">
-                  <Heading className="text-lg font-semibold text-text-main">Move Item</Heading>
+                  <Heading slot="title" className="text-lg font-semibold text-text-main">
+                    Move Item
+                  </Heading>
                   <Button
                     onPress={close}
+                    aria-label="Close"
                     className={`p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-surface-hover transition-colors ${kbRing}`}
                   >
                     <X className="w-5 h-5" />
@@ -929,12 +950,14 @@ export default function VaultItemDetail({
         className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in"
       >
         <Modal className="relative bg-surface border border-danger/30 shadow-2xl rounded-xl w-full max-w-sm p-6 animate-in zoom-in-95 outline-none select-none">
-          <Dialog className="outline-none">
+          <Dialog role="alertdialog" className="outline-none">
             {({ close }) => (
               <>
                 <div className="flex items-center mb-4 text-danger">
-                  <AlertTriangle className="w-6 h-6 mr-3 shrink-0" />
-                  <Heading className="text-lg font-semibold">Delete Item?</Heading>
+                  <AlertTriangle className="w-6 h-6 mr-3 shrink-0" aria-hidden="true" />
+                  <Heading slot="title" className="text-lg font-semibold">
+                    Delete Item?
+                  </Heading>
                 </div>
                 <p className="text-sm text-text-main mb-6 leading-relaxed">
                   Are you sure you want to permanently delete{' '}

@@ -442,11 +442,11 @@ export default function VaultDashboard({
                         {renderItemIcon(account)}
                       </div>
                       <div className="overflow-hidden">
-                        <h3
+                        <p
                           className={`text-sm font-semibold truncate ${isSelected ? 'text-primary' : 'text-text-main'}`}
                         >
                           {account.account_name}
-                        </h3>
+                        </p>
                         <p className="text-xs text-text-muted truncate max-w-120px">
                           {getAccountSubtitle(account)}
                         </p>
@@ -490,7 +490,7 @@ export default function VaultDashboard({
             <div className="w-16 h-16 bg-background border border-border rounded-full flex items-center justify-center mb-4">
               <Fingerprint className="w-8 h-8 text-primary opacity-50" />
             </div>
-            <h3 className="text-lg font-semibold text-text-main mb-2">No item selected</h3>
+            <h2 className="text-lg font-semibold text-text-main mb-2">No item selected</h2>
             {filteredAccounts.length > 0 && (
               <p className="text-sm text-text-muted max-w-sm leading-relaxed">
                 Select an item from the list to view its secure details, edit properties, or manage
