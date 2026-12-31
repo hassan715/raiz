@@ -69,12 +69,14 @@ export default function LoginForm() {
           <button
             type="submit"
             disabled={isProcessing || !password}
+            aria-label={isProcessing ? 'Unlocking…' : 'Unlock'}
+            aria-busy={isProcessing}
             className="absolute right-2 top-2 p-1.5 bg-primary text-white rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center cursor-pointer"
           >
             {isProcessing ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
             ) : (
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             )}
           </button>
         </div>

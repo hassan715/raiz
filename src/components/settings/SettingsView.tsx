@@ -849,8 +849,17 @@ export default function SettingsView() {
                       isDisabled={isChangingPwd || !currentPassword || !newPassword}
                       className="flex justify-center items-center px-4 py-1.5 bg-background border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary/60 cursor-pointer w-fit"
                     >
-                      {isChangingPwd && <Loader2 className="w-4 h-4 mr-2 animate-spin shrink-0" />}
-                      Change Password
+                      {isChangingPwd ? (
+                        <>
+                          <Loader2
+                            className="w-4 h-4 mr-2 animate-spin shrink-0"
+                            aria-hidden="true"
+                          />
+                          Changing password…
+                        </>
+                      ) : (
+                        'Change Password'
+                      )}
                     </Button>
                   </div>
                 </form>
@@ -1016,7 +1025,13 @@ export default function SettingsView() {
                             className="px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors flex items-center justify-center min-w-[100px] outline-none cursor-pointer"
                           >
                             {isDeleting ? (
-                              <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                              <>
+                                <Loader2
+                                  className="w-4 h-4 mr-2 animate-spin shrink-0"
+                                  aria-hidden="true"
+                                />
+                                Deleting…
+                              </>
                             ) : (
                               'Confirm'
                             )}

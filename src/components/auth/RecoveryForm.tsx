@@ -154,8 +154,8 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  <span className="sr-only">Verifying phrase…</span>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin shrink-0" aria-hidden="true" />
+                  Verifying phrase…
                 </>
               ) : (
                 'Verify Phrase'
@@ -298,8 +298,8 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  <span className="sr-only">Resetting password…</span>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin shrink-0" aria-hidden="true" />
+                  Resetting password…
                 </>
               ) : (
                 'Reset Password'

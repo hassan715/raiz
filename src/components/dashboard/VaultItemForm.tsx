@@ -1181,7 +1181,17 @@ export default function VaultItemForm({
                         }
                         className={`h-10 px-6 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center min-w-20 outline-none ${kbRing}`}
                       >
-                        {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Save'}
+                        {isSaving ? (
+                          <>
+                            <Loader2
+                              className="w-4 h-4 mr-2 animate-spin shrink-0"
+                              aria-hidden="true"
+                            />
+                            Saving…
+                          </>
+                        ) : (
+                          'Save'
+                        )}
                       </Button>
                     </div>
                   </div>
