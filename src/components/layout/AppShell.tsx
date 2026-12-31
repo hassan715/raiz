@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useToast } from '../../context/ToastContext';
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow, getAllWindows } from '@tauri-apps/api/window';
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
@@ -59,6 +60,7 @@ export default function AppShell({
   selectedTag,
   setSelectedTag,
 }: AppShellProps) {
+  const toast = useToast();
   const { lockVault } = useVault();
   const [vaults, setVaults] = useState<InnerVault[]>([]);
   const [profileName, setProfileName] = useState('My Vault');
@@ -317,9 +319,11 @@ export default function AppShell({
 
       if (filePath) {
         await invoke('export_vault', { destinationPath: filePath });
+        toast.success('Vault exported');
       }
     } catch (error) {
       console.error('Failed to export vault:', error);
+      toast.error("Couldn't export the vault. Try again.");
     }
   };
 

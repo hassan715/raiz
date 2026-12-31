@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useToast } from '../../context/ToastContext';
 import { invoke } from '@tauri-apps/api/core';
 import {
   Copy,
@@ -76,6 +77,7 @@ export default function VaultItemDetail({
   const [isMoveModalOpen, setIsMoveModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const toast = useToast();
 
   // --- KEYBOARD NAVIGATION ---
   const [kbNav, setKbNav] = useState(false);
@@ -173,6 +175,7 @@ export default function VaultItemDetail({
         setRevealedSecrets({ ...revealedSecrets, [field]: secret });
       } catch (err) {
         console.error('Failed to decrypt secret', err);
+        toast.error("Couldn't reveal the field. Try again.");
       }
     }
   };
@@ -219,6 +222,7 @@ export default function VaultItemDetail({
       onUpdated();
     } catch (err) {
       console.error('Failed to update favorite status', err);
+      toast.error("Couldn't update favorites. Try again.");
     } finally {
       setIsUpdating(false);
     }
@@ -240,8 +244,10 @@ export default function VaultItemDetail({
       await invoke('save_account', { account: updatedAccount });
       onUpdated();
       onClose();
+      toast.success(isCurrentlyArchived ? 'Item restored' : 'Item archived');
     } catch (err) {
       console.error('Failed to toggle archive status', err);
+      toast.error("Couldn't update the item. Try again.");
     } finally {
       setIsUpdating(false);
     }
@@ -258,6 +264,7 @@ export default function VaultItemDetail({
       onUpdated();
       setIsMoveModalOpen(false);
       onClose();
+      toast.success('Item moved');
     } catch (err) {
       console.error('Failed to securely move account:', err);
       setActionError("Couldn't move the item. Try again.");
@@ -281,6 +288,7 @@ export default function VaultItemDetail({
       onUpdated();
     } catch (err) {
       console.error('Failed to update recovery code', err);
+      toast.error("Couldn't update the recovery code. Try again.");
     } finally {
       setIsUpdating(false);
     }
@@ -294,6 +302,7 @@ export default function VaultItemDetail({
       setIsDeleteModalOpen(false);
       onDeleted();
       onClose();
+      toast.success('Item deleted');
     } catch (err) {
       console.error('Failed to securely delete account:', err);
       setActionError("Couldn't delete the item. Try again.");
@@ -553,6 +562,7 @@ export default function VaultItemDetail({
                 onEditRequest(fullAccount);
               } catch (e) {
                 console.error('Failed to load account for editing', e);
+                toast.error("Couldn't open the item for editing. Try again.");
               }
             }}
             className={`flex items-center px-3 py-1.5 text-sm font-semibold text-text-muted hover:text-primary rounded-md hover:bg-primary/10 transition-colors ${kbRing}`}
