@@ -17,6 +17,7 @@ import {
   ChevronDown,
   Tag,
   Search,
+  Loader2,
 } from 'lucide-react';
 import { MenuTrigger, Button, Popover, Menu, MenuItem, Separator } from 'react-aria-components';
 import { Account } from '../../types';
@@ -360,8 +361,9 @@ export default function VaultDashboard({
               <p className="text-sm text-danger font-medium text-center">{error}</p>
             </div>
           ) : isLoading ? (
-            <div className="flex justify-center items-center h-48">
-              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+            <div className="flex justify-center items-center py-12" role="status">
+              <Loader2 className="w-5 h-5 text-text-muted animate-spin" aria-hidden="true" />
+              <span className="sr-only">Loading items…</span>
             </div>
           ) : filteredAccounts.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 px-4 text-center">

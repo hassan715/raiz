@@ -291,8 +291,8 @@ export default function SetupForm() {
             >
               {isProcessing ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  <span className="sr-only">Initializing Vault…</span>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin shrink-0" aria-hidden="true" />
+                  Initializing vault…
                 </>
               ) : (
                 'Initialize Vault'

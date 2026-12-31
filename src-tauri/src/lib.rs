@@ -126,7 +126,7 @@ fn check_vault_exists(state: tauri::State<'_, AppState>) -> bool {
 }
 
 #[cfg(not(tarpaulin_include))]
-#[tauri::command]
+#[tauri::command(async)]
 fn create_vault(
     password: &str,
     profile_name: &str,
@@ -149,7 +149,7 @@ fn create_vault(
 }
 
 #[cfg(not(tarpaulin_include))]
-#[tauri::command]
+#[tauri::command(async)]
 fn unlock_vault(password: &str, state: tauri::State<'_, AppState>) -> Result<String, String> {
     match load_vault(password, &state.file_path) {
         Ok((decrypted_vault, decrypted_dek)) => {
@@ -373,7 +373,7 @@ fn save_account(mut account: Account, state: tauri::State<'_, AppState>) -> Resu
 }
 
 #[cfg(not(tarpaulin_include))]
-#[tauri::command]
+#[tauri::command(async)]
 fn unlock_with_recovery(phrase: &str, state: tauri::State<'_, AppState>) -> Result<String, String> {
     match recover_vault(phrase, &state.file_path) {
         Ok((decrypted_vault, decrypted_dek)) => {
@@ -409,7 +409,7 @@ fn delete_account(account_id: Uuid, state: tauri::State<'_, AppState>) -> Result
 }
 
 #[cfg(not(tarpaulin_include))]
-#[tauri::command]
+#[tauri::command(async)]
 fn change_master_password(
     current_password: &str,
     new_password: &str,
@@ -466,7 +466,7 @@ fn delete_entire_vault(state: tauri::State<'_, AppState>) -> Result<(), String> 
 }
 
 #[cfg(not(tarpaulin_include))]
-#[tauri::command]
+#[tauri::command(async)]
 fn reset_master_password(
     new_password: &str,
     state: tauri::State<'_, AppState>,

@@ -27,6 +27,7 @@ import {
   CreditCard,
   User,
   Wallet,
+  Loader2,
 } from 'lucide-react';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { writeText } from '@tauri-apps/plugin-clipboard-manager';
@@ -924,9 +925,19 @@ export default function VaultItemDetail({
                   <Button
                     onPress={confirmAndDelete}
                     isDisabled={isDeleting}
-                    className={`px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors ${kbRing}`}
+                    className={`flex items-center justify-center px-4 py-2 bg-danger-solid text-white text-sm font-medium rounded-md hover:bg-danger-solid/90 disabled:opacity-50 transition-colors ${kbRing}`}
                   >
-                    {isDeleting ? 'Deleting...' : 'Permanently Delete'}
+                    {isDeleting ? (
+                      <>
+                        <Loader2
+                          className="w-4 h-4 mr-2 animate-spin shrink-0"
+                          aria-hidden="true"
+                        />
+                        Deleting…
+                      </>
+                    ) : (
+                      'Permanently delete'
+                    )}
                   </Button>
                 </div>
               </>
