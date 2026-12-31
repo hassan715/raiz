@@ -674,7 +674,7 @@ export default function AppShell({
                       role="alert"
                       className="p-3 bg-danger/10 border border-danger/20 rounded-md"
                     >
-                      <p className="text-sm text-danger font-medium text-center">{createError}</p>
+                      <p className="text-sm text-danger font-medium">{createError}</p>
                     </div>
                   )}
                   <div className="pt-2 flex justify-end gap-3">
@@ -754,7 +754,7 @@ export default function AppShell({
                       role="alert"
                       className="p-3 bg-danger/10 border border-danger/20 rounded-md"
                     >
-                      <p className="text-sm text-danger font-medium text-center">{editError}</p>
+                      <p className="text-sm text-danger font-medium">{editError}</p>
                     </div>
                   )}
                   <div className="pt-2 flex justify-end gap-3">

@@ -315,6 +315,7 @@ export default function SettingsView() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
   const [lastChecked, setLastChecked] = useState(() =>
     localStorage.getItem('raiz_last_update_check')
   );
@@ -372,6 +373,7 @@ export default function SettingsView() {
 
   const handleDeleteVault = async () => {
     if (deleteConfirmText !== 'DELETE') return;
+    setResetError(null);
     setIsDeleting(true);
     try {
       await invoke('delete_entire_vault');
@@ -379,7 +381,7 @@ export default function SettingsView() {
       getCurrentWindow().close();
     } catch (error) {
       const err = error as Error;
-      alert(`Failed to delete vault: ${err.toString()}`);
+      setResetError(`Couldn't reset Raiz: ${err.toString()}`);
       setIsDeleting(false);
     }
   };
@@ -838,7 +840,8 @@ export default function SettingsView() {
                   </div>
                   {pwdMessage && (
                     <div
-                      className={`p-3 rounded-md text-sm font-medium max-w-sm ${pwdMessage.type === 'success' ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger'}`}
+                      role={pwdMessage.type === 'success' ? 'status' : 'alert'}
+                      className={`p-3 border rounded-md text-sm font-medium max-w-sm ${pwdMessage.type === 'success' ? 'bg-success/10 border-success/20 text-success' : 'bg-danger/10 border-danger/20 text-danger'}`}
                     >
                       {pwdMessage.text}
                     </div>
@@ -1039,6 +1042,14 @@ export default function SettingsView() {
                         </div>
                       </div>
                     </TextField>
+                    {resetError && (
+                      <div
+                        role="alert"
+                        className="mt-3 p-3 bg-danger/10 border border-danger/20 rounded-md text-sm font-medium text-danger"
+                      >
+                        {resetError}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

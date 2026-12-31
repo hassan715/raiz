@@ -75,6 +75,7 @@ export default function VaultItemDetail({
   const [showMetadata, setShowMetadata] = useState(false);
   const [isMoveModalOpen, setIsMoveModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   // --- KEYBOARD NAVIGATION ---
   const [kbNav, setKbNav] = useState(false);
@@ -259,7 +260,7 @@ export default function VaultItemDetail({
       onClose();
     } catch (err) {
       console.error('Failed to securely move account:', err);
-      alert('Failed to move item.');
+      setActionError("Couldn't move the item. Try again.");
     } finally {
       setIsUpdating(false);
     }
@@ -295,7 +296,7 @@ export default function VaultItemDetail({
       onClose();
     } catch (err) {
       console.error('Failed to securely delete account:', err);
-      alert('Failed to permanently delete item.');
+      setActionError("Couldn't delete the item. Try again.");
       setIsDeleting(false);
     }
   };
@@ -584,7 +585,10 @@ export default function VaultItemDetail({
                   {account.is_favorite ? 'Remove Favorite' : 'Add to Favorites'}
                 </MenuItem>
                 <MenuItem
-                  onAction={() => setIsMoveModalOpen(true)}
+                  onAction={() => {
+                    setActionError(null);
+                    setIsMoveModalOpen(true);
+                  }}
                   className="w-full flex items-center rounded-md px-2 py-1.5 text-sm text-text-main cursor-pointer outline-none data-focused:bg-primary/10 transition-colors"
                 >
                   <FolderInput className="w-4 h-4 mr-3 text-text-muted" /> Move...
@@ -605,7 +609,10 @@ export default function VaultItemDetail({
                   )}
                 </MenuItem>
                 <MenuItem
-                  onAction={() => setIsDeleteModalOpen(true)}
+                  onAction={() => {
+                    setActionError(null);
+                    setIsDeleteModalOpen(true);
+                  }}
                   className="w-full flex items-center rounded-md px-2 py-1.5 text-sm text-danger cursor-pointer outline-none data-focused:bg-danger/10 transition-colors"
                 >
                   <Trash2 className="w-4 h-4 mr-3" /> Delete
@@ -882,6 +889,14 @@ export default function VaultItemDetail({
                       );
                     })}
                 </div>
+                {actionError && (
+                  <div
+                    role="alert"
+                    className="mt-4 p-3 bg-danger/10 border border-danger/20 rounded-md text-sm font-medium text-danger"
+                  >
+                    {actionError}
+                  </div>
+                )}
                 <div className="mt-5 flex justify-end">
                   <Button
                     onPress={close}
@@ -914,6 +929,14 @@ export default function VaultItemDetail({
                   <strong>{account.account_name}</strong>? This action cannot be undone and
                   credentials will be purged from disk immediately.
                 </p>
+                {actionError && (
+                  <div
+                    role="alert"
+                    className="mb-4 p-3 bg-danger/10 border border-danger/20 rounded-md text-sm font-medium text-danger"
+                  >
+                    {actionError}
+                  </div>
+                )}
                 <div className="flex justify-end space-x-3">
                   <Button
                     onPress={close}

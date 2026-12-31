@@ -46,7 +46,10 @@ export default function LoginForm() {
         {/* Dedicated Feedback Slot*/}
         <div className="h-6 flex items-center justify-start w-full">
           {error && (
-            <p className="text-xs text-danger font-medium animate-in fade-in duration-200 text-left">
+            <p
+              role="alert"
+              className="text-xs text-danger font-medium animate-in fade-in duration-200 text-left"
+            >
               {error}
             </p>
           )}
