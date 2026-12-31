@@ -227,7 +227,6 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
                     type="button"
                     onClick={() => setShowNewPassword((v) => !v)}
                     disabled={isLoading}
-                    tabIndex={-1}
                     aria-pressed={showNewPassword}
                     aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-text-muted hover:text-text-main transition-colors disabled:opacity-50 cursor-pointer"
@@ -270,7 +269,6 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
                     type="button"
                     onClick={() => setShowConfirmPassword((v) => !v)}
                     disabled={isLoading}
-                    tabIndex={-1}
                     aria-pressed={showConfirmPassword}
                     aria-label={
                       showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'

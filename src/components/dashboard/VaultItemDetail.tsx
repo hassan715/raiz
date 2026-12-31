@@ -360,7 +360,7 @@ export default function VaultItemDetail({
       </div>
       <Button
         onPress={() => copyPlaintext(value, field)}
-        className={`absolute right-3 top-1/2 -translate-y-1/2 p-2 text-text-muted opacity-0 group-hover:opacity-100 hover:text-primary hover:bg-primary/10 rounded-md transition-all ${kbRing}`}
+        className={`absolute right-3 top-1/2 -translate-y-1/2 p-2 text-text-muted opacity-0 group-hover:opacity-100 focus-within:opacity-100 hover:text-primary hover:bg-primary/10 rounded-md transition-all ${kbRing}`}
         aria-label={`Copy ${label}`}
       >
         {copiedField === field ? (
@@ -384,7 +384,7 @@ export default function VaultItemDetail({
             {isRevealed ? rawValue : '••••••••••••••••'}
           </p>
         </div>
-        <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center opacity-0 group-hover:opacity-100 transition-opacity bg-background pl-2">
+        <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity bg-background pl-2">
           <Button
             onPress={() => toggleSecretReveal(backendField)}
             className={`p-2 text-text-muted hover:text-text-main hover:bg-surface rounded-md transition-colors mr-1 ${kbRing}`}
@@ -411,20 +411,22 @@ export default function VaultItemDetail({
   };
 
   const UrlRow = ({ label, value }: { label: string; value: string }) => (
-    <div
-      className="group p-4 bg-background border border-border rounded-xl relative hover:border-primary/50 transition-colors flex items-center cursor-pointer"
+    <button
+      type="button"
+      className={`group w-full text-left p-4 bg-background border border-border rounded-xl relative hover:border-primary/50 transition-colors flex items-center cursor-pointer ${kbRing}`}
       onClick={() => openUrl(value)}
+      aria-label={`Open ${value}`}
     >
       <div className="flex flex-col flex-1 min-w-0 pr-8">
-        <label className="block text-xs font-medium text-text-muted mb-1 pointer-events-none">
+        <span className="block text-xs font-medium text-text-muted mb-1 pointer-events-none">
           {label}
-        </label>
+        </span>
         <div className="text-sm font-medium text-primary flex items-center min-w-0 pointer-events-none">
           <span className="truncate min-w-0">{value}</span>
           <ExternalLink className="w-3.5 h-3.5 ml-2 shrink-0" />
         </div>
       </div>
-    </div>
+    </button>
   );
 
   const NotesRow = () => {
@@ -441,7 +443,7 @@ export default function VaultItemDetail({
         </div>
         <Button
           onPress={() => copyPlaintext(finalNotesString, 'notes')}
-          className={`absolute right-3 top-3 p-2 text-text-muted opacity-0 group-hover:opacity-100 hover:text-primary hover:bg-primary/10 rounded-md transition-all ${kbRing}`}
+          className={`absolute right-3 top-3 p-2 text-text-muted opacity-0 group-hover:opacity-100 focus-within:opacity-100 hover:text-primary hover:bg-primary/10 rounded-md transition-all ${kbRing}`}
           aria-label="Copy Note"
         >
           {copiedField === 'notes' ? (
@@ -678,7 +680,7 @@ export default function VaultItemDetail({
                         <label className="block text-xs font-medium text-text-muted">
                           Recovery Codes
                         </label>
-                        <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="flex items-center opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                           <Button
                             onPress={() => toggleSecretReveal('recovery_codes')}
                             className={`p-1.5 text-text-muted hover:text-text-main hover:bg-surface rounded-md transition-colors mr-1 ${kbRing}`}
