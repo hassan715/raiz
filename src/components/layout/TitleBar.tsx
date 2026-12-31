@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Minus, Copy, Square, X, Search, Plus } from 'lucide-react';
 
@@ -10,6 +10,8 @@ interface TitleBarProps {
   setSearchQuery: (query: string) => void;
   onNewItemClick: () => void;
   disableActions?: boolean;
+  /** True once the vault is unlocked; search takes focus when it turns true. */
+  isUnlocked?: boolean;
   isSidebarVisible?: boolean;
   hasBottomBorder?: boolean;
 }
@@ -19,6 +21,7 @@ export default function TitleBar({
   setSearchQuery,
   onNewItemClick,
   disableActions = false,
+  isUnlocked = false,
   isSidebarVisible = true,
   hasBottomBorder = true,
 }: TitleBarProps) {
@@ -67,6 +70,27 @@ export default function TitleBar({
     return () => document.documentElement.classList.remove('window-outline');
   }, [isMaximized]);
 
+  // Search: focused once right after unlocking (not when it reappears on
+  // leaving Archived), Ctrl/Cmd+F focuses it, Escape clears it.
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (isUnlocked) searchRef.current?.focus();
+  }, [isUnlocked]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f') {
+        // Not behind an open dialog: focus belongs to the dialog.
+        if (!searchRef.current || document.querySelector('[role="dialog"]')) return;
+        e.preventDefault();
+        searchRef.current.focus();
+        searchRef.current.select();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   return (
     <div className="h-13 w-full select-none z-50 shrink-0 bg-background flex items-center overflow-hidden transition-colors">
       {/* BRAND ANCHOR */}
@@ -106,10 +130,20 @@ export default function TitleBar({
             >
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted pointer-events-none" />
               <input
+                ref={searchRef}
                 type="text"
+                aria-label="Search"
+                aria-keyshortcuts="Control+F Meta+F"
                 placeholder="Search credentials, notes, tags..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape' && searchQuery) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSearchQuery('');
+                  }
+                }}
                 className="w-full pl-9 pr-3 py-1.5 bg-surface border border-border rounded-md text-sm text-text-main focus:outline-none focus:border-primary transition-all"
               />
             </div>
