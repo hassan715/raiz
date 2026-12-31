@@ -218,7 +218,6 @@ export default function SetupForm() {
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
                       disabled={isProcessing}
-                      tabIndex={-1}
                       aria-pressed={showPassword}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                       className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-text-muted hover:text-text-main transition-colors disabled:opacity-50 cursor-pointer"
@@ -261,7 +260,6 @@ export default function SetupForm() {
                       type="button"
                       onClick={() => setShowConfirmPassword((v) => !v)}
                       disabled={isProcessing}
-                      tabIndex={-1}
                       aria-pressed={showConfirmPassword}
                       aria-label={
                         showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'

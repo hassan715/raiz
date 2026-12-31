@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import {
   Key,
@@ -159,6 +159,43 @@ export default function VaultDashboard({
       if (valA > valB) return sortOrder === 'asc' ? 1 : -1;
       return 0;
     });
+
+  // Item list keyboard support: Tab reaches the list once, then the arrow
+  // keys, Home and End move through it and select, like a mail list.
+  const listRef = useRef<HTMLDivElement>(null);
+  const selectedIndex = filteredAccounts.findIndex((a) => a.id === selectedAccount?.id);
+
+  const handleListKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const last = filteredAccounts.length - 1;
+    let next: number;
+    switch (e.key) {
+      case 'ArrowDown':
+        next = Math.min(selectedIndex + 1, last);
+        break;
+      case 'ArrowUp':
+        next = Math.max(selectedIndex - 1, 0);
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = last;
+        break;
+      case 'Enter':
+      case ' ': {
+        const id = (e.target as HTMLElement).dataset.accountId;
+        next = filteredAccounts.findIndex((a) => a.id === id);
+        break;
+      }
+      default:
+        return;
+    }
+    const account = filteredAccounts[next];
+    if (!account) return;
+    e.preventDefault();
+    setSelectedAccount(account);
+    listRef.current?.querySelector<HTMLElement>(`[data-account-id="${account.id}"]`)?.focus();
+  };
 
   const emptyState = searchQuery.trim()
     ? {
@@ -374,14 +411,25 @@ export default function VaultDashboard({
               <p className="text-xs text-text-muted mt-1 max-w-56 break-words">{emptyState.hint}</p>
             </div>
           ) : (
-            <div className="flex flex-col space-y-1.5">
-              {filteredAccounts.map((account) => {
+            <div
+              ref={listRef}
+              role="listbox"
+              aria-label="Items"
+              onKeyDown={handleListKeyDown}
+              className="flex flex-col space-y-1.5"
+            >
+              {filteredAccounts.map((account, index) => {
                 const isSelected = selectedAccount?.id === account.id;
+                const isTabStop = selectedIndex === -1 ? index === 0 : isSelected;
                 return (
                   <div
                     key={account.id}
+                    role="option"
+                    aria-selected={isSelected}
+                    tabIndex={isTabStop ? 0 : -1}
+                    data-account-id={account.id}
                     onClick={() => setSelectedAccount(account)}
-                    className={`group relative p-2.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between ${
+                    className={`group relative p-2.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
                       isSelected
                         ? 'bg-primary/5 border-primary ring-0 ring-primary shadow-sm'
                         : 'bg-surface border-border hover:border-primary/50'

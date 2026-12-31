@@ -260,6 +260,7 @@ function MainWindow({ appWindow, isBlurred }: { appWindow: Window; isBlurred: bo
           setSearchQuery={setSearchQuery}
           onNewItemClick={() => setIsCreatingTrigger(true)}
           disableActions={disableHeaderActions}
+          isUnlocked={isFullyUnlocked}
           isSidebarVisible={isFullyUnlocked}
           hasBottomBorder={isFullyUnlocked}
         />
