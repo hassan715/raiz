@@ -353,7 +353,11 @@ fn save_account(mut account: Account, state: tauri::State<'_, AppState>) -> Resu
             if is_changed {
                 account.metadata.updated_at = now;
             } else {
+                // Keep the stored timestamps, but take archiving from the
+                // request: archiving or restoring changes nothing else.
+                let archived_at = account.metadata.archived_at;
                 account.metadata = existing.metadata.clone();
+                account.metadata.archived_at = archived_at;
             }
 
             vault.accounts[pos] = account;
