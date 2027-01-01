@@ -710,7 +710,7 @@ export default function AppShell({
                     <button
                       type="submit"
                       disabled={isCreating || !newVaultName.trim()}
-                      className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 transition-colors"
+                      className="px-4 py-2 bg-primary-solid text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 transition-colors"
                     >
                       {isCreating ? 'Creating...' : 'Create Vault'}
                     </button>
@@ -791,7 +791,7 @@ export default function AppShell({
                     <button
                       type="submit"
                       disabled={isCreating || !editVaultName.trim()}
-                      className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 transition-colors"
+                      className="px-4 py-2 bg-primary-solid text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 transition-colors"
                     >
                       {isCreating ? 'Saving...' : 'Save Changes'}
                     </button>

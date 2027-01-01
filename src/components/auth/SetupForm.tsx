@@ -139,7 +139,7 @@ export default function SetupForm() {
           {/* FIX: Removed the extra pt-1 wrapper to ensure perfectly identical space-y-4 stacking */}
           <button
             onClick={handleFinishSetup}
-            className="w-full flex justify-center items-center px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors cursor-pointer"
+            className="w-full flex justify-center items-center px-4 py-2.5 bg-primary-solid text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors cursor-pointer"
           >
             I have saved my phrase
             <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
@@ -285,7 +285,7 @@ export default function SetupForm() {
               disabled={isProcessing || !password || !confirmPassword || !profileName.trim()}
               aria-disabled={isProcessing || !password || !confirmPassword || !profileName.trim()}
               aria-busy={isProcessing}
-              className="w-full flex justify-center items-center px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
+              className="w-full flex justify-center items-center px-4 py-2.5 bg-primary-solid text-white text-sm font-medium rounded-lg hover:bg-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               {isProcessing ? (
                 <>

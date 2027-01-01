@@ -78,7 +78,7 @@ const SettingsCheckbox = ({
           <div
             className={`mt-0.5 flex w-4 h-4 shrink-0 items-center justify-center rounded border transition-colors ${
               selected
-                ? 'bg-primary border-primary'
+                ? 'bg-primary-solid border-primary-solid'
                 : 'bg-background border-border group-hover:border-primary/50'
             }`}
           >
@@ -1181,7 +1181,7 @@ export default function SettingsView() {
                   </Button>
                   <div className="relative z-10 flex items-center space-x-4">
                     <Shield className="w-8 h-8 text-amber-500 opacity-80" />
-                    <div className="w-12 h-12 bg-primary rounded-full shadow-lg flex items-center justify-center z-20">
+                    <div className="w-12 h-12 bg-primary-solid rounded-full shadow-lg flex items-center justify-center z-20">
                       <Clock className="w-6 h-6 text-white" />
                     </div>
                     <Lock className="w-8 h-8 text-sky-500 opacity-80" />
@@ -1323,7 +1323,7 @@ export default function SettingsView() {
                 <div className="p-4 border-t border-border bg-surface flex flex-col space-y-2.5 shrink-0">
                   <Button
                     onPress={applySelectedPreset}
-                    className="w-full flex justify-center py-2 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
+                    className="w-full flex justify-center py-2 bg-primary-solid text-white text-sm font-medium rounded-md hover:bg-primary-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
                     Update settings
                   </Button>

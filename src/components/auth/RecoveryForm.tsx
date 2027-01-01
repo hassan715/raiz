@@ -150,7 +150,7 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
               disabled={isLoading || !phrase.trim()}
               aria-disabled={isLoading || !phrase.trim()}
               aria-busy={isLoading}
-              className="w-full flex justify-center items-center px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
+              className="w-full flex justify-center items-center px-4 py-2.5 bg-primary-solid text-white text-sm font-medium rounded-lg hover:bg-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               {isLoading ? (
                 <>
@@ -292,7 +292,7 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
               disabled={isLoading || newPassword.length < 12 || !confirmPassword}
               aria-disabled={isLoading || newPassword.length < 12 || !confirmPassword}
               aria-busy={isLoading}
-              className="w-full flex justify-center items-center px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
+              className="w-full flex justify-center items-center px-4 py-2.5 bg-primary-solid text-white text-sm font-medium rounded-lg hover:bg-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               {isLoading ? (
                 <>
@@ -362,7 +362,7 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
           <button
             type="button"
             onClick={() => setStatus('UNLOCKED')}
-            className="w-full flex justify-center items-center px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors cursor-pointer"
+            className="w-full flex justify-center items-center px-4 py-2.5 bg-primary-solid text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors cursor-pointer"
           >
             I have saved my new phrase
             <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />

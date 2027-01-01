@@ -2,9 +2,15 @@
 
 @theme {
   /* Map Tailwind classes to our dynamic CSS variables */
+  /* Primary: text, borders, rings and tints. primary-strong is its hover for text. */
   --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
+  --color-primary-strong: var(--primary-strong);
   --color-primary-muted: var(--primary-muted);
+  /* Solid fills under white text (buttons, checked boxes); primary-hover is their hover.
+     Split from primary because in dark mode text needs a lighter blue than white text
+     on a fill can sit on (same reason as danger / danger-solid). */
+  --color-primary-solid: var(--primary-solid);
+  --color-primary-hover: var(--primary-hover);
 
   --color-background: var(--bg-main);
   --color-surface: var(--bg-surface);
@@ -19,7 +25,7 @@
   --color-danger: var(--danger);
   /* Solid red fills under white text keep this red in both modes */
   --color-danger-solid: #e03131;
-  --color-success: #2f9e44;
+  --color-success: var(--success);
   --color-warning: #f08c00;
 
   /* Accessibility */
@@ -41,29 +47,39 @@
      ========================================= */
   :root,
   :root.light {
-    --primary: #0572ec;
-    --primary-hover: #045bbd;
-    --primary-muted: #0572ec33;
+    /* All text pairs meet WCAG AA (4.5:1), including text-primary on the
+       primary tints up to 12% (primary-muted) and white on primary-solid. */
+    --primary: #0563cf;
+    --primary-strong: #0452ae;
+    --primary-muted: #0563cf1f;
+    --primary-solid: #0563cf;
+    --primary-hover: #0452ae;
 
     --bg-main: #ffffff;
     --bg-surface: #ffffff;
     --bg-sidebar: #f9fafb;
     --border-color: #e5e7eb;
     --bg-hover: #e5e7eb;
-    --danger: #e03131;
+    /* Darker than danger-solid so red text passes on its 10% tint (error banners) */
+    --danger: #c92a2a;
+    --success: #27773a;
     --window-outline: rgb(0 0 0 / 0.22);
 
     --text-primary: #111827;
-    --text-secondary: #6b7280;
+    --text-secondary: #667085;
   }
 
   /* =========================================
      DARK MODE (Triggered by ThemeContext)
      ========================================= */
   :root.dark {
-    --primary: #0a84ff; /* Slightly brighter blue for dark mode readability */
-    --primary-hover: #0572ec;
-    --primary-muted: #0a84ff33;
+    /* Lighter blue for text on the dark surfaces and tints; fills under white text
+       use the darker primary-solid */
+    --primary: #4da3ff;
+    --primary-strong: #7ab8ff;
+    --primary-muted: #4da3ff1f;
+    --primary-solid: #0a6fe0;
+    --primary-hover: #0558b8;
 
     --bg-main: #1a1c1e;
     --bg-surface: #25282b;
@@ -72,10 +88,11 @@
     --bg-hover: #34383d;
     /* #e03131 is too dark for text on the dark surfaces (3.3:1) */
     --danger: #f87171;
+    --success: #51cf66;
     --window-outline: rgb(255 255 255 / 0.14);
 
     --text-primary: #f9f9fb;
-    --text-secondary: #8e949b;
+    --text-secondary: #9298a0;
   }
 
   /* 1px edge around the main window on Linux, unless maximized (see TitleBar.tsx) */
