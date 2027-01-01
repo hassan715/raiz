@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { emit } from '@tauri-apps/api/event';
@@ -62,35 +62,44 @@ const SettingsCheckbox = ({
   onChange: (val: boolean) => void;
   title: string;
   description?: string;
-}) => (
-  <Checkbox
-    isSelected={isSelected}
-    onChange={onChange}
-    className="flex items-start space-x-3 group outline-none cursor-pointer"
-  >
-    {({ isSelected: selected }) => (
-      <>
-        <div
-          className={`mt-0.5 flex w-4 h-4 shrink-0 items-center justify-center rounded border transition-colors ${
-            selected
-              ? 'bg-primary border-primary'
-              : 'bg-background border-border group-hover:border-primary/50'
-          }`}
-        >
-          {selected && <Check className="w-3 h-3 text-white" />}
-        </div>
-        <div className="flex flex-col">
-          <span className="text-sm font-medium text-text-main">{title}</span>
-          {description && (
-            <span className="text-xs text-text-muted mt-0.5 leading-relaxed max-w-xl">
-              {description}
-            </span>
-          )}
-        </div>
-      </>
-    )}
-  </Checkbox>
-);
+}) => {
+  // The checkbox is named by its title alone; the description is read after it.
+  const descriptionId = useId();
+  return (
+    <Checkbox
+      isSelected={isSelected}
+      onChange={onChange}
+      aria-label={title}
+      aria-describedby={description ? descriptionId : undefined}
+      className="flex items-start space-x-3 group outline-none cursor-pointer"
+    >
+      {({ isSelected: selected }) => (
+        <>
+          <div
+            className={`mt-0.5 flex w-4 h-4 shrink-0 items-center justify-center rounded border transition-colors ${
+              selected
+                ? 'bg-primary border-primary'
+                : 'bg-background border-border group-hover:border-primary/50'
+            }`}
+          >
+            {selected && <Check className="w-3 h-3 text-white" />}
+          </div>
+          <div className="flex flex-col">
+            <span className="text-sm font-medium text-text-main">{title}</span>
+            {description && (
+              <span
+                id={descriptionId}
+                className="text-xs text-text-muted mt-0.5 leading-relaxed max-w-xl"
+              >
+                {description}
+              </span>
+            )}
+          </div>
+        </>
+      )}
+    </Checkbox>
+  );
+};
 
 // Helper component for keyboard shortcut inputs
 const SelectOption = ({ id, children }: { id: string; children: string }) => (
@@ -418,7 +427,10 @@ export default function SettingsView() {
         className="flex h-screen w-full bg-background text-text-main overflow-hidden select-none"
       >
         {/* SETTINGS SIDEBAR */}
-        <div className="w-[276px] bg-sidebar border-r border-border flex flex-col shrink-0 py-6">
+        <nav
+          aria-label="Settings sections"
+          className="w-[276px] bg-sidebar border-r border-border flex flex-col shrink-0 py-6"
+        >
           <TabList
             aria-label="Settings Navigation"
             className="flex flex-col items-center w-full space-y-1.5 overflow-y-auto overflow-x-hidden px-[18.5px] outline-none"
@@ -497,10 +509,11 @@ export default function SettingsView() {
               <Info className="w-4 h-4 mr-3 shrink-0" /> About
             </Tab>
           </TabList>
-        </div>
+        </nav>
 
         {/* SETTINGS CONTENT PANE */}
-        <div className="flex-1 overflow-y-auto bg-background p-8 relative">
+        <main className="flex-1 overflow-y-auto bg-background p-8 relative">
+          <h1 className="sr-only">Settings</h1>
           {/* GENERAL TAB */}
           <TabPanel
             id="general"
@@ -569,7 +582,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">Default Vault</h4>
+                <h2 className="text-sm font-semibold text-text-main mb-3">Default Vault</h2>
                 <div className="flex items-center space-x-3">
                   <span className="text-sm text-text-main">Save new items in:</span>
                   <Select
@@ -604,7 +617,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">Keyboard Shortcut</h4>
+                <h2 className="text-sm font-semibold text-text-main mb-3">Keyboard Shortcut</h2>
                 <div className="space-y-2">
                   <ShortcutField
                     label="Lock Raiz:"
@@ -649,7 +662,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">Interface Zoom</h4>
+                <h2 className="text-sm font-semibold text-text-main mb-3">Interface Zoom</h2>
                 <div className="flex items-center space-x-3">
                   <div className="flex items-center bg-background border border-border rounded-md overflow-hidden">
                     <Button
@@ -683,9 +696,9 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">
+                <h2 className="text-sm font-semibold text-text-main mb-3">
                   Always Show in Sidebar
-                </h4>
+                </h2>
                 <div className="space-y-3">
                   <SettingsCheckbox
                     isSelected={showTags}
@@ -723,7 +736,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">Auto-lock</h4>
+                <h2 className="text-sm font-semibold text-text-main mb-3">Auto-lock</h2>
                 <div className="space-y-4">
                   <SettingsCheckbox
                     isSelected={lockOnSleep}
@@ -769,7 +782,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">Clipboard</h4>
+                <h2 className="text-sm font-semibold text-text-main mb-3">Clipboard</h2>
                 <SettingsCheckbox
                   isSelected={clearClipboard}
                   onChange={(v) => {
@@ -783,7 +796,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">Concealed Fields</h4>
+                <h2 className="text-sm font-semibold text-text-main mb-3">Concealed Fields</h2>
                 <div className="space-y-3">
                   <SettingsCheckbox
                     isSelected={concealedAlwaysShow}
@@ -807,7 +820,7 @@ export default function SettingsView() {
               <hr className="border-border my-6" />
 
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">Vault Password</h4>
+                <h2 className="text-sm font-semibold text-text-main mb-3">Vault Password</h2>
                 <form onSubmit={handleChangePassword} className="space-y-4">
                   <div className="space-y-3">
                     <TextField
@@ -880,9 +893,9 @@ export default function SettingsView() {
               <div className="p-5 border border-primary/20 rounded-xl bg-primary/5 flex items-start space-x-4">
                 <ShieldCheck className="w-6 h-6 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-text-main mb-1">
+                  <h2 className="text-sm font-semibold text-text-main mb-1">
                     Offline First Guarantee
-                  </h4>
+                  </h2>
                   <p className="text-sm text-text-muted leading-relaxed">
                     Raiz operates entirely offline locally on your machine. Your data never leaves
                     your device unless you explicitly export it. There is absolutely no telemetry,
@@ -895,9 +908,9 @@ export default function SettingsView() {
 
               {/* Shoulder Surfing Protection */}
               <div>
-                <h4 className="text-sm font-semibold text-text-main mb-3">
+                <h2 className="text-sm font-semibold text-text-main mb-3">
                   Shoulder Surfing Protection
-                </h4>
+                </h2>
                 <div className="space-y-4">
                   <SettingsCheckbox
                     isSelected={blurOnUnfocus}
@@ -1081,6 +1094,7 @@ export default function SettingsView() {
                   viewBox="0 0 256 256"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
                   className="w-10 h-10 shrink-0"
                 >
                   <circle cx="128" cy="128" r="120" fill="#0066FF" />
@@ -1139,7 +1153,7 @@ export default function SettingsView() {
               </div> */}
             </div>
           </TabPanel>
-        </div>
+        </main>
       </Tabs>
 
       {/* --- PRESET SELECTION MODAL OVERLAY --- */}

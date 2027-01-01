@@ -281,6 +281,17 @@ export default function AppShell({
     }
   };
 
+  const viewTitle =
+    activeView === 'archived'
+      ? 'Archived'
+      : activeView === 'favorites'
+        ? 'Favorites'
+        : selectedTag
+          ? `Tag: ${selectedTag}`
+          : selectedVaultId
+            ? (vaults.find((v) => v.id === selectedVaultId)?.name ?? 'Vault')
+            : 'All Vaults';
+
   const [kbNav, setKbNav] = useState(false);
 
   useEffect(() => {
@@ -377,7 +388,10 @@ export default function AppShell({
             className={`w-full h-14 flex items-center justify-between px-4 border-b border-border hover:bg-surface transition-colors cursor-pointer outline-none ${kbRingInset} group`}
           >
             <div className="flex items-center overflow-hidden">
-              <div className="w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-semibold mr-3 shrink-0">
+              <div
+                aria-hidden="true"
+                className="w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-semibold mr-3 shrink-0"
+              >
                 {profileName.charAt(0).toUpperCase()}
               </div>
               <span className="text-sm font-semibold truncate text-text-main">{profileName}</span>
@@ -578,7 +592,11 @@ export default function AppShell({
         </nav>
       </aside>
 
-      <main className="flex-1 flex flex-col relative overflow-hidden">{children}</main>
+      <main className="flex-1 flex flex-col relative overflow-hidden">
+        {/* Names the current view for screen readers (heading navigation). */}
+        <h1 className="sr-only">{viewTitle}</h1>
+        {children}
+      </main>
 
       {/* CONTEXT MENU */}
       {contextMenu && (
@@ -637,6 +655,7 @@ export default function AppShell({
                   </Heading>
                   <Button
                     onPress={close}
+                    aria-label="Close"
                     className={`p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-surface-hover transition-colors outline-none ${kbRing}`}
                   >
                     <X className="w-5 h-5" aria-hidden="true" />
@@ -721,6 +740,7 @@ export default function AppShell({
                   <Heading className="text-lg font-semibold text-text-main">Edit Vault</Heading>
                   <Button
                     onPress={close}
+                    aria-label="Close"
                     className={`p-1.5 text-text-muted hover:text-text-main rounded-md hover:bg-surface-hover transition-colors outline-none ${kbRing}`}
                   >
                     <X className="w-5 h-5" aria-hidden="true" />
@@ -794,7 +814,7 @@ export default function AppShell({
         className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
       >
         <Modal className="relative bg-surface border border-danger/30 shadow-2xl rounded-xl w-full max-w-sm p-6 data-[entering]:animate-in data-[entering]:zoom-in-95 data-[exiting]:animate-out data-[exiting]:zoom-out-95 outline-none select-none">
-          <Dialog className="outline-none" aria-label="Delete Vault">
+          <Dialog role="alertdialog" className="outline-none" aria-label="Delete Vault">
             {({ close }) => (
               <>
                 <div className="flex items-center mb-4 text-danger">

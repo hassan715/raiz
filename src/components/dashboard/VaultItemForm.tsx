@@ -479,7 +479,10 @@ export default function VaultItemForm({
           placeholder="https://"
           className={`text-sm w-full pl-3 pr-10 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-invalid:border-danger ${kbRing}`}
         />
-        <Button className="absolute inset-y-0 right-0 flex items-center px-2 cursor-pointer text-text-muted hover:text-text-main outline-none">
+        <Button
+          aria-label="Show suggestions"
+          className="absolute inset-y-0 right-0 flex items-center px-2 cursor-pointer text-text-muted hover:text-text-main outline-none"
+        >
           <ChevronDown className="w-4 h-4 transition-transform group-data-open:rotate-180" />
         </Button>
       </div>
@@ -550,6 +553,7 @@ export default function VaultItemForm({
               </div>
               <div className="relative">
                 <Input
+                  aria-label="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   type={showPassword ? 'text' : 'password'}
@@ -557,6 +561,7 @@ export default function VaultItemForm({
                 />
                 <Button
                   onPress={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                   className={`absolute right-2 top-2 text-text-muted hover:text-text-main transition-colors rounded-sm ${kbRing}`}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -641,6 +646,7 @@ export default function VaultItemForm({
               </div>
               <div className="relative">
                 <Input
+                  aria-label="Password / secret key"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   type={showPassword ? 'text' : 'password'}
@@ -648,6 +654,9 @@ export default function VaultItemForm({
                 />
                 <Button
                   onPress={() => setShowPassword(!showPassword)}
+                  aria-label={
+                    showPassword ? 'Hide password / secret key' : 'Show password / secret key'
+                  }
                   className={`absolute right-2 top-2 text-text-muted hover:text-text-main transition-colors rounded-sm ${kbRing}`}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -710,6 +719,7 @@ export default function VaultItemForm({
                 <Label className="text-sm font-medium text-text-muted">CVV / Security Code</Label>
                 <div className="relative">
                   <Input
+                    aria-label="CVV"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     type={showPassword ? 'text' : 'password'}
@@ -718,6 +728,7 @@ export default function VaultItemForm({
                   />
                   <Button
                     onPress={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide CVV' : 'Show CVV'}
                     className={`absolute right-2 top-2 text-text-muted hover:text-text-main transition-colors rounded-sm ${kbRing}`}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -817,6 +828,7 @@ export default function VaultItemForm({
               <div className="relative">
                 {showPassword ? (
                   <textarea
+                    aria-label="Seed phrase"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     rows={3}
@@ -825,6 +837,7 @@ export default function VaultItemForm({
                   />
                 ) : (
                   <Input
+                    aria-label="Seed phrase"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     type="password"
@@ -833,6 +846,7 @@ export default function VaultItemForm({
                 )}
                 <Button
                   onPress={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide seed phrase' : 'Show seed phrase'}
                   className={`absolute right-2 top-2 text-text-muted hover:text-text-main transition-colors rounded-sm ${kbRing}`}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -870,7 +884,7 @@ export default function VaultItemForm({
                       <ChevronLeft className="w-5 h-5" />
                     </Button>
                   )}
-                  <Heading className="text-lg font-semibold text-text-main">
+                  <Heading slot="title" className="text-lg font-semibold text-text-main">
                     {step === 1
                       ? 'Choose Item Type'
                       : initialData
@@ -974,6 +988,7 @@ export default function VaultItemForm({
                                   onClick={() =>
                                     setSelectedTags(selectedTags.filter((t) => t !== tag))
                                   }
+                                  aria-label={`Remove tag ${tag}`}
                                   className="ml-1.5 text-primary/70 hover:text-primary outline-none cursor-pointer"
                                 >
                                   <X className="w-3 h-3" />
