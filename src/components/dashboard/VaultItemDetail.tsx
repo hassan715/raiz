@@ -646,18 +646,20 @@ export default function VaultItemDetail({
         className="flex-1 overflow-y-auto overflow-x-hidden z-0 min-w-0 flex flex-col"
         onScroll={handleScroll}
       >
-        <div className="flex flex-col px-8 pt-4 pb-6 min-w-0">
+        <div className="flex flex-col px-8 pt-4 pb-6 min-w-0 w-full max-w-3xl mx-auto">
           <div className="flex items-center space-x-4 mb-1 min-w-0">
             <div className="w-14 h-14 bg-background border border-border rounded-2xl flex items-center justify-center text-text-muted overflow-hidden shrink-0">
               {renderItemIcon()}
             </div>
             <div className="flex flex-col min-w-0">
-              <h2 className="text-xl font-semibold text-text-main">{account.account_name}</h2>
+              <h2 className="text-xl font-semibold text-text-main break-words">
+                {account.account_name}
+              </h2>
             </div>
           </div>
         </div>
 
-        <div className="px-4 pb-8 space-y-8 min-w-0 flex-1">
+        <div className="px-4 pb-8 space-y-8 min-w-0 flex-1 w-full max-w-3xl mx-auto">
           {account.account_type !== 'Secure Note' && (
             <div className="space-y-5 min-w-0 w-full">{renderCredentials()}</div>
           )}
