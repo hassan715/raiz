@@ -541,7 +541,7 @@ export default function VaultItemForm({
                 <Button
                   onPress={generatePassword}
                   isDisabled={isGenerating}
-                  className={`text-xs font-medium text-primary hover:text-primary-hover flex items-center transition-colors rounded-sm ${kbRing}`}
+                  className={`text-xs font-medium text-primary hover:text-primary-strong flex items-center transition-colors rounded-sm ${kbRing}`}
                 >
                   {isGenerating ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" />
@@ -585,7 +585,7 @@ export default function VaultItemForm({
                 <span className="text-xs text-text-muted">Is 2FA enabled on this service?</span>
               </div>
               <div
-                className={`w-11 h-6 bg-border rounded-full flex items-center transition-colors group-data-selected:bg-primary ${kbRing}`}
+                className={`w-11 h-6 bg-border rounded-full flex items-center transition-colors group-data-selected:bg-primary-solid ${kbRing}`}
               >
                 <div className="w-5 h-5 bg-text-main rounded-full transform transition-transform group-data-selected:translate-x-5 translate-x-0.5" />
               </div>
@@ -634,7 +634,7 @@ export default function VaultItemForm({
                 <Button
                   onPress={generatePassword}
                   isDisabled={isGenerating}
-                  className={`text-xs font-medium text-primary hover:text-primary-hover flex items-center transition-colors rounded-sm ${kbRing}`}
+                  className={`text-xs font-medium text-primary hover:text-primary-strong flex items-center transition-colors rounded-sm ${kbRing}`}
                 >
                   {isGenerating ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" />
@@ -1194,7 +1194,7 @@ export default function VaultItemForm({
                           ((accountType === 'Login' || accountType === 'Password') && !password) ||
                           (accountType === 'Secure Note' && !notes)
                         }
-                        className={`h-10 px-6 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center min-w-20 outline-none ${kbRing}`}
+                        className={`h-10 px-6 bg-primary-solid text-white text-sm font-medium rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center min-w-20 outline-none ${kbRing}`}
                       >
                         {isSaving ? (
                           <>

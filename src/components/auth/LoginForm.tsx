@@ -75,7 +75,7 @@ export default function LoginForm() {
             disabled={isProcessing || !password}
             aria-label={isProcessing ? 'Unlocking…' : 'Unlock'}
             aria-busy={isProcessing}
-            className="absolute right-2 top-2 p-1.5 bg-primary text-white rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center cursor-pointer"
+            className="absolute right-2 top-2 p-1.5 bg-primary-solid text-white rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center cursor-pointer"
           >
             {isProcessing ? (
               <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -103,7 +103,7 @@ export default function LoginForm() {
               />
               <div
                 className={`w-4 h-4 rounded border flex items-center justify-center mr-2.5 transition-colors
-                ${disableNetwork ? 'bg-primary border-primary' : 'bg-surface border-border'}`}
+                ${disableNetwork ? 'bg-primary-solid border-primary-solid' : 'bg-surface border-border'}`}
               >
                 {disableNetwork && (
                   <div className="w-3 h-3 flex items-center justify-center">

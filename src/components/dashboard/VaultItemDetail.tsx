@@ -749,7 +749,7 @@ export default function VaultItemDetail({
                                 onPress={() => toggleRecoveryCode(idx)}
                                 className={`p-2.5 border rounded-lg transition-colors shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
                                   rc.is_used
-                                    ? 'bg-primary border-primary text-white'
+                                    ? 'bg-primary-solid border-primary-solid text-white'
                                     : 'bg-background border-border text-text-muted hover:border-primary hover:text-primary'
                                 }`}
                                 aria-label={
@@ -826,7 +826,7 @@ export default function VaultItemDetail({
                     </div>
                   </div>
                   <div className="relative">
-                    <div className="absolute -left-7.25 top-0.5 w-2.5 h-2.5 bg-primary rounded-full ring-4 ring-background" />
+                    <div className="absolute -left-7.25 top-0.5 w-2.5 h-2.5 bg-primary-solid rounded-full ring-4 ring-background" />
                     <div className="flex flex-col min-w-0">
                       <div className="flex items-center text-xs font-medium text-text-muted mb-1">
                         <Edit className="w-3.5 h-3.5 mr-1.5 opacity-70" /> Last Updated
