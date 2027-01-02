@@ -862,9 +862,9 @@ export default function VaultItemDetail({
       <ModalOverlay
         isOpen={isMoveModalOpen}
         onOpenChange={setIsMoveModalOpen}
-        className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in"
+        className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
       >
-        <Modal className="relative bg-surface border border-border shadow-2xl rounded-xl w-full max-w-sm p-6 animate-in zoom-in-95 outline-none select-none">
+        <Modal className="relative bg-surface border border-border shadow-2xl rounded-xl w-full max-w-sm p-6 data-[entering]:animate-in data-[entering]:zoom-in-95 data-[exiting]:animate-out data-[exiting]:zoom-out-95 outline-none select-none">
           <Dialog className="outline-none">
             {({ close }) => (
               <>
@@ -949,9 +949,9 @@ export default function VaultItemDetail({
       <ModalOverlay
         isOpen={isDeleteModalOpen}
         onOpenChange={setIsDeleteModalOpen}
-        className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in"
+        className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
       >
-        <Modal className="relative bg-surface border border-danger/30 shadow-2xl rounded-xl w-full max-w-sm p-6 animate-in zoom-in-95 outline-none select-none">
+        <Modal className="relative bg-surface border border-danger/30 shadow-2xl rounded-xl w-full max-w-sm p-6 data-[entering]:animate-in data-[entering]:zoom-in-95 data-[exiting]:animate-out data-[exiting]:zoom-out-95 outline-none select-none">
           <Dialog role="alertdialog" className="outline-none">
             {({ close }) => (
               <>

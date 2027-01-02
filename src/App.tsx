@@ -34,7 +34,7 @@ const sanitizeShortcut = (sc: string) => {
 const PrivacyOverlay = ({ isBlurred }: { isBlurred: boolean }) => {
   if (!isBlurred) return null;
   return (
-    <div className="fixed inset-0 z-[99999] bg-background/60 backdrop-blur-2xl flex flex-col items-center justify-center pointer-events-none select-none animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[99999] bg-background/60 backdrop-blur-2xl flex flex-col items-center justify-center pointer-events-none select-none">
       <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-full flex items-center justify-center mb-3 shadow-xl">
         <Shield className="w-8 h-8 text-primary" />
       </div>

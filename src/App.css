@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Enter/exit animation utilities (animate-in, fade-in, zoom-in-95, slide-in-from-*) */
+@import 'tw-animate-css';
 
 @theme {
   /* Map Tailwind classes to our dynamic CSS variables */
@@ -143,8 +145,21 @@
   animation: toast-in 160ms ease-out;
 }
 
+/* Reduce motion (system setting): no movement or fades anywhere. Enter and exit
+   animations still run for a moment so React Aria sees them finish, and spinners keep
+   turning, slower, because they show that something is in progress. */
 @media (prefers-reduced-motion: reduce) {
-  .toast-enter {
-    animation: none;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-spin {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
   }
 }
