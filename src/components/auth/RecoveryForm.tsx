@@ -2,6 +2,7 @@ import React, { useState, useId } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { useVault } from '../../context/VaultContext';
 import { ArrowRight, Loader2, Eye, EyeOff, Copy, Check } from 'lucide-react';
+import { friendlyError } from '../../utils/errors';
 
 interface RecoveryFormProps {
   onBack: () => void;
@@ -81,7 +82,7 @@ export default function RecoveryForm({ onBack }: RecoveryFormProps) {
       setNewPhrase(generatedPhrase);
       setStep('NEW_PHRASE');
     } catch (err) {
-      setError(err as string);
+      setError(friendlyError(err, "Couldn't set the new password. Try again."));
     } finally {
       setIsLoading(false);
     }

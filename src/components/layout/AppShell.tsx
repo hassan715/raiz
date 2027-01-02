@@ -40,6 +40,7 @@ import {
   Disclosure,
   DisclosurePanel,
 } from 'react-aria-components';
+import { friendlyError, isVaultNameError } from '../../utils/errors';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -170,7 +171,7 @@ export default function AppShell({
       setNewVaultName('');
       setNewVaultDescription('');
     } catch (error) {
-      setCreateError(error as string);
+      setCreateError(friendlyError(error, "Couldn't create the vault. Try again."));
     } finally {
       setIsCreating(false);
     }
@@ -255,7 +256,7 @@ export default function AppShell({
       fetchVaults();
       setIsEditModalOpen(false);
     } catch (error) {
-      setEditError(error as string);
+      setEditError(friendlyError(error, "Couldn't save the vault. Try again."));
     } finally {
       setIsCreating(false);
     }
@@ -275,7 +276,7 @@ export default function AppShell({
       setIsDeleteModalOpen(false);
       window.dispatchEvent(new Event('vault-deleted'));
     } catch (error) {
-      setDeleteError(error as string);
+      setDeleteError(friendlyError(error, "Couldn't delete the vault. Try again."));
     } finally {
       setIsCreating(false);
     }
@@ -670,6 +671,7 @@ export default function AppShell({
                       setNewVaultName(v);
                       setCreateError('');
                     }}
+                    isInvalid={isVaultNameError(createError)}
                     className="w-full flex flex-col gap-1"
                   >
                     <Label className="text-sm font-medium text-text-muted">Vault Name *</Label>
@@ -677,6 +679,9 @@ export default function AppShell({
                       className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-[invalid]:border-danger"
                       placeholder="e.g., Work, Finance, Travel"
                     />
+                    <FieldError className="text-xs text-danger font-medium">
+                      <span role="alert">{createError}</span>
+                    </FieldError>
                   </TextField>
                   <TextField
                     value={newVaultDescription}
@@ -692,7 +697,7 @@ export default function AppShell({
                       rows={3}
                     />
                   </TextField>
-                  {createError && (
+                  {createError && !isVaultNameError(createError) && (
                     <div
                       role="alert"
                       className="p-3 bg-danger/10 border border-danger/20 rounded-md"
@@ -755,10 +760,14 @@ export default function AppShell({
                       setEditVaultName(v);
                       setEditError('');
                     }}
+                    isInvalid={isVaultNameError(editError)}
                     className="w-full flex flex-col gap-1"
                   >
                     <Label className="text-sm font-medium text-text-muted">Vault Name *</Label>
                     <Input className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-[invalid]:border-danger" />
+                    <FieldError className="text-xs text-danger font-medium">
+                      <span role="alert">{editError}</span>
+                    </FieldError>
                   </TextField>
                   <TextField
                     value={editVaultDescription}
@@ -773,7 +782,7 @@ export default function AppShell({
                       rows={3}
                     />
                   </TextField>
-                  {editError && (
+                  {editError && !isVaultNameError(editError) && (
                     <div
                       role="alert"
                       className="p-3 bg-danger/10 border border-danger/20 rounded-md"
@@ -822,7 +831,9 @@ export default function AppShell({
                   <Heading className="text-lg font-semibold">Delete Vault?</Heading>
                 </div>
                 <p className="text-sm text-text-main mb-6 leading-relaxed">
-                  This vault and its {vaultToDeleteItemCount} items will be permanently deleted.
+                  {vaultToDeleteItemCount === 0
+                    ? 'This empty vault will be permanently deleted.'
+                    : `This vault and its ${vaultToDeleteItemCount} ${vaultToDeleteItemCount === 1 ? 'item' : 'items'} will be permanently deleted.`}
                 </p>
                 <TextField
                   isRequired
@@ -838,12 +849,15 @@ export default function AppShell({
                     className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-danger transition-colors data-[invalid]:border-danger"
                     placeholder={vaultToDelete?.name}
                   />
-                  {deleteError && (
-                    <FieldError className="text-sm text-danger text-center">
-                      {deleteError}
-                    </FieldError>
-                  )}
                 </TextField>
+                {deleteError && (
+                  <div
+                    role="alert"
+                    className="-mt-3 mb-6 p-3 bg-danger/10 border border-danger/20 rounded-md"
+                  >
+                    <p className="text-sm text-danger font-medium">{deleteError}</p>
+                  </div>
+                )}
                 <div className="flex justify-end space-x-3">
                   <Button
                     onPress={close}

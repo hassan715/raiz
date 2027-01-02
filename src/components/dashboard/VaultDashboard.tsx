@@ -24,6 +24,7 @@ import { Account } from '../../types';
 import VaultItemForm from './VaultItemForm';
 import BrandIcon from './BrandIcon';
 import VaultItemDetail from './VaultItemDetail';
+import { friendlyError } from '../../utils/errors';
 
 interface VaultDashboardProps {
   selectedVaultId: string | null;
@@ -75,8 +76,7 @@ export default function VaultDashboard({
         return data.find((a) => a.id === current.id) || null;
       });
     } catch (error) {
-      const err = error as Error;
-      setError(err.toString());
+      setError(friendlyError(error, "Couldn't load your items. Try locking and unlocking Raiz."));
     } finally {
       if (showSpinner) setIsLoading(false);
     }

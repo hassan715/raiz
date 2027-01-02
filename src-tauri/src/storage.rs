@@ -5,6 +5,7 @@ use rand::{rngs::OsRng, RngCore};
 use serde::{Deserialize, Serialize};
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
+use zeroize::Zeroize;
 
 /// The upgraded outer envelope featuring dual-key architecture.
 #[derive(Serialize, Deserialize)]
@@ -161,6 +162,56 @@ pub fn update_vault(vault: &Vault, dek: &[u8; 32], file_path: &str) -> Result<()
     Ok(())
 }
 
+/// Changes the Master Password. Only Box 1 (the password's copy of the DEK) is locked again,
+/// with the new password and a new salt. Box 2 (the recovery phrase's copy) and the vault data
+/// are left as they are, so the user's recovery phrase keeps working.
+pub fn change_password(
+    current_password: &str,
+    new_password: &str,
+    file_path: &str,
+) -> Result<(), String> {
+    let mut file = File::open(file_path).map_err(|_| "Vault file not found".to_string())?;
+    let mut file_bytes = Vec::new();
+    file.read_to_end(&mut file_bytes)
+        .map_err(|e| e.to_string())?;
+
+    let mut envelope: VaultEnvelope = rmp_serde::from_slice(&file_bytes)
+        .map_err(|_| "Failed to parse vault file.".to_string())?;
+
+    // 1. Open Box 1 with the current password (this also checks that it is correct)
+    let salt = SaltString::from_b64(&envelope.salt).map_err(|_| "Invalid salt".to_string())?;
+    let mut kek = derive_key(current_password, &salt)?;
+    let opened = decrypt(&kek, &envelope.dek_nonce, &envelope.encrypted_dek);
+    kek.zeroize();
+    let mut dek_bytes = opened.map_err(|_| "Incorrect current Master Password.".to_string())?;
+    let mut dek = [0u8; 32];
+    dek.copy_from_slice(&dek_bytes);
+    dek_bytes.zeroize();
+
+    // 2. Lock the same DEK with the new password
+    let new_salt = generate_salt();
+    let mut new_kek = derive_key(new_password, &new_salt)?;
+    let locked = encrypt(&new_kek, &dek);
+    new_kek.zeroize();
+    dek.zeroize();
+    let (dek_nonce, encrypted_dek) = locked?;
+
+    envelope.salt = new_salt.to_string();
+    envelope.dek_nonce = dek_nonce;
+    envelope.encrypted_dek = encrypted_dek;
+
+    // 3. Save the envelope
+    let new_file_bytes = rmp_serde::to_vec(&envelope).map_err(|e| e.to_string())?;
+    let mut file = OpenOptions::new()
+        .write(true)
+        .truncate(true)
+        .open(file_path)
+        .map_err(|e| e.to_string())?;
+    file.write_all(&new_file_bytes).map_err(|e| e.to_string())?;
+
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -244,6 +295,49 @@ mod tests {
             "Profile name was not saved/recovered correctly"
         );
         // Cleanup
+        let _ = fs::remove_file(test_file);
+    }
+
+    #[test]
+    fn change_password_keeps_the_recovery_phrase() {
+        let test_file = "test_change_password_vault.enc";
+        let phrase = generate_recovery_phrase();
+        save_vault(&Vault::new(), "old-password-123", &phrase, test_file).unwrap();
+        let (_, dek_before) = load_vault("old-password-123", test_file).unwrap();
+
+        change_password("old-password-123", "new-password-456", test_file).unwrap();
+
+        // The new password opens the vault, the old one doesn't
+        let (_, dek_after) = load_vault("new-password-456", test_file).unwrap();
+        assert!(load_vault("old-password-123", test_file).is_err());
+        // The recovery phrase still works, and the vault key is unchanged
+        let (_, dek_recovered) = recover_vault(&phrase, test_file).unwrap();
+        assert_eq!(dek_after, dek_before);
+        assert_eq!(dek_recovered, dek_before);
+
+        let _ = fs::remove_file(test_file);
+    }
+
+    #[test]
+    fn change_password_rejects_a_wrong_current_password() {
+        let test_file = "test_change_password_wrong_vault.enc";
+        save_vault(
+            &Vault::new(),
+            "right-password-1",
+            &generate_recovery_phrase(),
+            test_file,
+        )
+        .unwrap();
+        let before = fs::read(test_file).unwrap();
+
+        let result = change_password("wrong-password-1", "new-password-456", test_file);
+        assert_eq!(
+            result,
+            Err("Incorrect current Master Password.".to_string())
+        );
+        // Nothing was written
+        assert_eq!(fs::read(test_file).unwrap(), before);
+
         let _ = fs::remove_file(test_file);
     }
 }
