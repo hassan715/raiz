@@ -828,6 +828,36 @@ mod tests {
     }
 
     #[test]
+    fn persist_writes_the_file_then_updates_memory() {
+        let test_file = "test_persist_vault.enc";
+        let phrase = generate_recovery_phrase();
+        save_vault(&Vault::new(), "a-password-123", &phrase, test_file).unwrap();
+        let (vault, dek) = load_vault("a-password-123", test_file).unwrap();
+
+        let state = AppState {
+            encrypted_vault_ram: Mutex::new(None),
+            ram_key: [7; 32],
+            dek: Mutex::new(Some(dek)),
+            file_path: test_file.to_string(),
+        };
+        state.set_vault(&vault).unwrap();
+
+        let mut changed = vault.clone();
+        changed.add_inner_vault("Travel", None).unwrap();
+        state.persist(&changed, &dek).unwrap();
+
+        // Both the copy in memory and the file have the change
+        assert_eq!(
+            state.get_vault().unwrap().vaults.len(),
+            changed.vaults.len()
+        );
+        let (on_disk, _) = load_vault("a-password-123", test_file).unwrap();
+        assert_eq!(on_disk.vaults.len(), changed.vaults.len());
+
+        let _ = fs::remove_file(test_file);
+    }
+
+    #[test]
     fn wipe_vault_keys_drops_the_vault_and_the_key() {
         let state = AppState {
             encrypted_vault_ram: Mutex::new(Some((vec![1, 2, 3], vec![4, 5, 6]))),
