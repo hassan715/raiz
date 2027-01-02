@@ -52,6 +52,7 @@ import {
 } from 'react-aria-components';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { getVersion, getName } from '@tauri-apps/api/app';
+import { friendlyError } from '../../utils/errors';
 
 // Helper component for clean, reusable checkboxes
 const SettingsCheckbox = ({
@@ -397,12 +398,8 @@ export default function SettingsView() {
       setNewPassword('');
       setConfirmNewPassword('');
     } catch (error) {
-      const text = String(error);
-      if (text.startsWith('Incorrect current')) {
-        showPwdError('current', 'Current password is incorrect.');
-      } else {
-        showPwdError('form', text || "Couldn't change the password. Try again.");
-      }
+      const text = friendlyError(error, "Couldn't change the password. Try again.");
+      showPwdError(text === 'Current password is incorrect.' ? 'current' : 'form', text);
     } finally {
       setIsChangingPwd(false);
     }
@@ -420,8 +417,7 @@ export default function SettingsView() {
       await emit('vault-deleted-global');
       getCurrentWindow().close();
     } catch (error) {
-      const err = error as Error;
-      setResetError(`Couldn't reset Raiz: ${err.toString()}`);
+      setResetError(friendlyError(error, "Couldn't reset Raiz. Try again."));
       setIsDeleting(false);
     }
   };

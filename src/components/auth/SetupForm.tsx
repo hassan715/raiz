@@ -2,6 +2,7 @@ import React, { useState, useId } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { useVault } from '../../context/VaultContext';
 import { ArrowRight, Loader2, Copy, Check, Eye, EyeOff } from 'lucide-react';
+import { friendlyError } from '../../utils/errors';
 
 export default function SetupForm() {
   const { setStatus } = useVault();
@@ -62,8 +63,7 @@ export default function SetupForm() {
       });
       setRecoveryPhrase(phrase);
     } catch (error) {
-      const err = error as Error;
-      setError(err.toString());
+      setError(friendlyError(error, "Couldn't create the vault. Try again."));
     } finally {
       setIsProcessing(false);
     }

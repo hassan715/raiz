@@ -40,6 +40,7 @@ import {
   Select,
   SelectValue,
 } from 'react-aria-components';
+import { friendlyError } from '../../utils/errors';
 
 interface VaultItemFormProps {
   isOpen: boolean;
@@ -455,8 +456,7 @@ export default function VaultItemForm({
       onSaved();
       onClose();
     } catch (error) {
-      const err = error as Error;
-      setError(err.toString() || "Couldn't save the item. Try again.");
+      setError(friendlyError(error, "Couldn't save the item. Try again."));
     } finally {
       setIsSaving(false);
     }

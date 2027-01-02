@@ -3,6 +3,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { useVault } from '../../context/VaultContext';
 import { ArrowRight, Loader2, User, Check } from 'lucide-react';
 import RecoveryForm from './RecoveryForm';
+import { friendlyError } from '../../utils/errors';
 
 export default function LoginForm() {
   const { setStatus } = useVault();
@@ -24,8 +25,7 @@ export default function LoginForm() {
       await invoke('unlock_vault', { password });
       setStatus('UNLOCKED');
     } catch (error) {
-      const err = error as Error;
-      setError(err.toString() || 'Invalid Password');
+      setError(friendlyError(error, "Couldn't unlock Raiz."));
       setPassword('');
     } finally {
       setIsProcessing(false);

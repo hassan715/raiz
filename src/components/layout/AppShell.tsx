@@ -40,6 +40,7 @@ import {
   Disclosure,
   DisclosurePanel,
 } from 'react-aria-components';
+import { friendlyError, isVaultNameError } from '../../utils/errors';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -170,7 +171,7 @@ export default function AppShell({
       setNewVaultName('');
       setNewVaultDescription('');
     } catch (error) {
-      setCreateError(error as string);
+      setCreateError(friendlyError(error, "Couldn't create the vault. Try again."));
     } finally {
       setIsCreating(false);
     }
@@ -255,7 +256,7 @@ export default function AppShell({
       fetchVaults();
       setIsEditModalOpen(false);
     } catch (error) {
-      setEditError(error as string);
+      setEditError(friendlyError(error, "Couldn't save the vault. Try again."));
     } finally {
       setIsCreating(false);
     }
@@ -275,7 +276,7 @@ export default function AppShell({
       setIsDeleteModalOpen(false);
       window.dispatchEvent(new Event('vault-deleted'));
     } catch (error) {
-      setDeleteError(error as string);
+      setDeleteError(friendlyError(error, "Couldn't delete the vault. Try again."));
     } finally {
       setIsCreating(false);
     }
@@ -670,7 +671,7 @@ export default function AppShell({
                       setNewVaultName(v);
                       setCreateError('');
                     }}
-                    isInvalid={!!createError}
+                    isInvalid={isVaultNameError(createError)}
                     className="w-full flex flex-col gap-1"
                   >
                     <Label className="text-sm font-medium text-text-muted">Vault Name *</Label>
@@ -696,6 +697,14 @@ export default function AppShell({
                       rows={3}
                     />
                   </TextField>
+                  {createError && !isVaultNameError(createError) && (
+                    <div
+                      role="alert"
+                      className="p-3 bg-danger/10 border border-danger/20 rounded-md"
+                    >
+                      <p className="text-sm text-danger font-medium">{createError}</p>
+                    </div>
+                  )}
                   <div className="pt-2 flex justify-end gap-3">
                     <Button
                       onPress={close}
@@ -751,7 +760,7 @@ export default function AppShell({
                       setEditVaultName(v);
                       setEditError('');
                     }}
-                    isInvalid={!!editError}
+                    isInvalid={isVaultNameError(editError)}
                     className="w-full flex flex-col gap-1"
                   >
                     <Label className="text-sm font-medium text-text-muted">Vault Name *</Label>
@@ -773,6 +782,14 @@ export default function AppShell({
                       rows={3}
                     />
                   </TextField>
+                  {editError && !isVaultNameError(editError) && (
+                    <div
+                      role="alert"
+                      className="p-3 bg-danger/10 border border-danger/20 rounded-md"
+                    >
+                      <p className="text-sm text-danger font-medium">{editError}</p>
+                    </div>
+                  )}
                   <div className="pt-2 flex justify-end gap-3">
                     <Button
                       onPress={close}
