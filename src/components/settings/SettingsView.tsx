@@ -393,7 +393,10 @@ export default function SettingsView() {
     setPwdMessage(null);
     try {
       await invoke('change_master_password', { currentPassword, newPassword });
-      setPwdMessage({ type: 'success', text: 'Vault password changed.' });
+      setPwdMessage({
+        type: 'success',
+        text: 'Vault password changed. Your recovery phrase stays the same.',
+      });
       setCurrentPassword('');
       setNewPassword('');
       setConfirmNewPassword('');

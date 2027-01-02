@@ -423,15 +423,12 @@ fn change_master_password(
     current_password: &str,
     new_password: &str,
     state: tauri::State<'_, AppState>,
-) -> Result<String, String> {
-    if load_vault(current_password, &state.file_path).is_err() {
-        return Err("Incorrect current Master Password.".to_string());
+) -> Result<(), String> {
+    if state.dek.lock().unwrap().is_none() {
+        return Err("Vault is locked.".to_string());
     }
-
-    let vault = state.get_vault()?;
-    let new_phrase = generate_recovery_phrase();
-    save_vault(&vault, new_password, &new_phrase, &state.file_path)?;
-    Ok(new_phrase)
+    // Keeps the vault key and the recovery phrase: only the password's lock changes
+    storage::change_password(current_password, new_password, &state.file_path)
 }
 
 #[cfg(not(tarpaulin_include))]
