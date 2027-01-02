@@ -517,7 +517,7 @@ export default function SettingsView() {
           {/* GENERAL TAB */}
           <TabPanel
             id="general"
-            className="max-w-2xl outline-none animate-in slide-in-from-bottom-2 fade-in duration-300 pb-12"
+            className="max-w-2xl outline-none animate-in slide-in-from-bottom-2 fade-in duration-200 pb-12"
           >
             <div className="space-y-6">
               <div className="space-y-3">
@@ -632,7 +632,7 @@ export default function SettingsView() {
           {/* APPEARANCE TAB */}
           <TabPanel
             id="appearance"
-            className="max-w-2xl outline-none animate-in slide-in-from-bottom-2 fade-in duration-300 pb-12"
+            className="max-w-2xl outline-none animate-in slide-in-from-bottom-2 fade-in duration-200 pb-12"
           >
             <div className="space-y-8">
               <div className="flex items-center space-x-3">
@@ -716,7 +716,7 @@ export default function SettingsView() {
           {/* SECURITY TAB */}
           <TabPanel
             id="security"
-            className="max-w-2xl outline-none space-y-6 animate-in slide-in-from-bottom-2 fade-in duration-300 pb-12"
+            className="max-w-2xl outline-none space-y-6 animate-in slide-in-from-bottom-2 fade-in duration-200 pb-12"
           >
             <div className="space-y-6">
               <div className="flex items-center space-x-3">
@@ -886,7 +886,7 @@ export default function SettingsView() {
           {/* PRIVACY TAB */}
           <TabPanel
             id="privacy"
-            className="max-w-2xl outline-none animate-in slide-in-from-bottom-2 fade-in duration-300 pb-12"
+            className="max-w-2xl outline-none animate-in slide-in-from-bottom-2 fade-in duration-200 pb-12"
           >
             <div className="space-y-6">
               {/* Core Philosophy Banner */}
@@ -938,7 +938,7 @@ export default function SettingsView() {
           {/* ADVANCED TAB */}
           <TabPanel
             id="advanced"
-            className="max-w-2xl outline-none space-y-6 animate-in slide-in-from-bottom-2 fade-in duration-300 pb-12"
+            className="max-w-2xl outline-none space-y-6 animate-in slide-in-from-bottom-2 fade-in duration-200 pb-12"
           >
             <div className="space-y-6">
               <div>
@@ -1072,7 +1072,7 @@ export default function SettingsView() {
           {/* ABOUT TAB */}
           <TabPanel
             id="about"
-            className="max-w-2xl outline-none animate-in slide-in-from-bottom-2 fade-in duration-300 pb-12"
+            className="max-w-2xl outline-none animate-in slide-in-from-bottom-2 fade-in duration-200 pb-12"
           >
             {/* Custom Illustration Header */}
             <div className="-mx-8 -mt-8 h-36 bg-gradient-to-r from-teal-400 to-sky-400 overflow-hidden relative flex items-center justify-center border-b border-border/30">
