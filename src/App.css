@@ -31,7 +31,8 @@
   --color-warning: #f08c00;
 
   /* Accessibility */
-  --color-ring: var(--primary-muted);
+  /* Focus indicator: solid primary, 3:1+ against every surface in both themes */
+  --color-ring: var(--primary);
 
   /* Inter, bundled with the app (no network), so text looks the same on every platform;
      the system fonts are only a fallback */

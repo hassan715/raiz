@@ -41,6 +41,7 @@ import {
   SelectValue,
 } from 'react-aria-components';
 import { friendlyError } from '../../utils/errors';
+import { focusRing } from '../../utils/focus';
 
 interface VaultItemFormProps {
   isOpen: boolean;
@@ -139,22 +140,7 @@ export default function VaultItemForm({
   const [globalTags, setGlobalTags] = useState<string[]>([]);
 
   // Keyboard navigation focus ring management
-  const [kbNav, setKbNav] = useState(false);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Tab' || e.key.startsWith('Arrow')) setKbNav(true);
-    };
-    const onPointer = () => setKbNav(false);
-    window.addEventListener('keydown', onKey, true);
-    window.addEventListener('pointerdown', onPointer, true);
-    return () => {
-      window.removeEventListener('keydown', onKey, true);
-      window.removeEventListener('pointerdown', onPointer, true);
-    };
-  }, []);
-
-  const kbRing = kbNav ? 'focus:ring-2 focus:ring-primary/60 focus:outline-none' : 'outline-none';
+  const kbRing = focusRing;
 
   useEffect(() => {
     if (isOpen) {
@@ -593,7 +579,7 @@ export default function VaultItemForm({
                 <span className="text-xs text-text-muted">Is 2FA enabled on this service?</span>
               </div>
               <div
-                className={`w-11 h-6 bg-border rounded-full flex items-center transition-colors group-data-selected:bg-primary-solid ${kbRing}`}
+                className={`w-11 h-6 bg-border rounded-full flex items-center transition-colors group-data-selected:bg-primary-solid group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-ring`}
               >
                 <div className="w-5 h-5 bg-text-main rounded-full transform transition-transform group-data-selected:translate-x-5 translate-x-0.5" />
               </div>
@@ -983,7 +969,7 @@ export default function VaultItemForm({
 
                           {/* 1. The Input and Selected Badges */}
                           <div
-                            className={`flex flex-wrap items-center gap-1.5 p-1.5 min-h-[40px] bg-background border border-border rounded-md focus-within:border-primary transition-colors ${kbNav ? 'focus-within:ring-2 focus-within:ring-primary/60' : ''}`}
+                            className={`flex flex-wrap items-center gap-1.5 p-1.5 min-h-[40px] bg-background border border-border rounded-md focus-within:border-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring transition-colors`}
                           >
                             {selectedTags.map((tag) => (
                               <div
@@ -1113,7 +1099,7 @@ export default function VaultItemForm({
                                     key={`quick-add-${tag}`}
                                     type="button"
                                     onClick={() => setSelectedTags([...selectedTags, tag])}
-                                    className="px-2 py-1 bg-surface border border-border rounded-md text-xs text-text-muted hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                                    className="px-2 py-1 bg-surface border border-border rounded-md text-xs text-text-muted hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                   >
                                     + {tag}
                                   </button>

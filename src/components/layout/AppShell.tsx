@@ -41,6 +41,7 @@ import {
   DisclosurePanel,
 } from 'react-aria-components';
 import { friendlyError, isVaultNameError } from '../../utils/errors';
+import { focusRing, focusRingInset } from '../../utils/focus';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -293,25 +294,8 @@ export default function AppShell({
             ? (vaults.find((v) => v.id === selectedVaultId)?.name ?? 'Vault')
             : 'All Vaults';
 
-  const [kbNav, setKbNav] = useState(false);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Tab' || e.key.startsWith('Arrow')) setKbNav(true);
-    };
-    const onPointer = () => setKbNav(false);
-    window.addEventListener('keydown', onKey, true);
-    window.addEventListener('pointerdown', onPointer, true);
-    return () => {
-      window.removeEventListener('keydown', onKey, true);
-      window.removeEventListener('pointerdown', onPointer, true);
-    };
-  }, []);
-
-  const blurRestoredFocus = () => setKbNav(false);
-
-  const kbRing = kbNav ? 'focus:ring-2 focus:ring-primary/60' : '';
-  const kbRingInset = kbNav ? 'focus:ring-2 focus:ring-primary/60 focus:ring-inset' : '';
+  const kbRing = focusRing;
+  const kbRingInset = focusRingInset;
 
   // --- EXPORT VAULT ---
   const handleExportVault = async () => {
@@ -380,11 +364,7 @@ export default function AppShell({
         aria-label="Application sidebar"
         className="w-52 bg-sidebar border-r border-border flex flex-col z-10 relative shrink-0"
       >
-        <MenuTrigger
-          onOpenChange={(open) => {
-            if (!open) blurRestoredFocus();
-          }}
-        >
+        <MenuTrigger>
           <Button
             className={`w-full h-14 flex items-center justify-between px-4 border-b border-border hover:bg-surface transition-colors cursor-pointer outline-none ${kbRingInset} group`}
           >
@@ -511,7 +491,7 @@ export default function AppShell({
                   aria-current={
                     activeView === 'vaults' && selectedVaultId === vault.id ? 'page' : undefined
                   }
-                  className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
+                  className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     activeView === 'vaults' && selectedVaultId === vault.id
                       ? 'bg-primary-muted text-primary'
                       : 'text-text-muted hover:bg-surface hover:text-text-main'
@@ -555,7 +535,7 @@ export default function AppShell({
                           setSelectedVaultId(null);
                           setSelectedTag(tag); // Set active tag!
                         }}
-                        className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
+                        className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                           isSelected
                             ? 'bg-primary-muted text-primary'
                             : 'text-text-muted hover:bg-surface hover:text-text-main'
@@ -641,7 +621,6 @@ export default function AppShell({
         isOpen={isCreateModalOpen}
         onOpenChange={(open) => {
           setIsCreateModalOpen(open);
-          if (!open) blurRestoredFocus();
         }}
         isDismissable
         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
@@ -732,7 +711,6 @@ export default function AppShell({
         isOpen={isEditModalOpen}
         onOpenChange={(open) => {
           setIsEditModalOpen(open);
-          if (!open) blurRestoredFocus();
         }}
         isDismissable
         className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"
@@ -817,7 +795,6 @@ export default function AppShell({
         isOpen={isDeleteModalOpen}
         onOpenChange={(open) => {
           setIsDeleteModalOpen(open);
-          if (!open) blurRestoredFocus();
         }}
         isDismissable
         className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm data-[entering]:animate-in data-[entering]:fade-in data-[exiting]:animate-out data-[exiting]:fade-out"

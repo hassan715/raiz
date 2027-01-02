@@ -108,10 +108,10 @@ export default function LoginForm() {
                 checked={disableNetwork}
                 onChange={(e) => setDisableNetwork(e.target.checked)}
                 disabled={isProcessing}
-                className="sr-only"
+                className="sr-only peer"
               />
               <div
-                className={`w-4 h-4 rounded border flex items-center justify-center mr-2.5 transition-colors
+                className={`w-4 h-4 rounded border flex items-center justify-center mr-2.5 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring
                 ${disableNetwork ? 'bg-primary-solid border-primary-solid' : 'bg-surface border-border'}`}
               >
                 {disableNetwork && (
