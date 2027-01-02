@@ -127,6 +127,13 @@ export default function VaultItemForm({
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
+  // The error box sits at the end of a scrolling form: bring it into view when it appears
+  const errorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!error) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    errorRef.current?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }, [error]);
   const [suggestions, setSuggestions] = useState<ServiceTemplate[]>([]);
   const [globalTags, setGlobalTags] = useState<string[]>([]);
 
@@ -301,7 +308,7 @@ export default function VaultItemForm({
       setPassword(newPassword);
       setShowPassword(true);
     } catch {
-      setError('Failed to generate password');
+      setError("Couldn't generate a password. Try again.");
     } finally {
       setIsGenerating(false);
     }
@@ -332,9 +339,9 @@ export default function VaultItemForm({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name) return setError('Item Name is required.');
+    if (!name.trim()) return setError('Enter a name for the item.');
     if ((accountType === 'Login' || accountType === 'Password') && !password)
-      return setError('Password is required.');
+      return setError('Enter a password, or generate one.');
 
     setIsSaving(true);
     setError('');
@@ -449,7 +456,7 @@ export default function VaultItemForm({
       onClose();
     } catch (error) {
       const err = error as Error;
-      setError(err.toString() || 'Failed to save account');
+      setError(err.toString() || "Couldn't save the item. Try again.");
     } finally {
       setIsSaving(false);
     }
@@ -554,6 +561,7 @@ export default function VaultItemForm({
               <div className="relative">
                 <Input
                   aria-label="Password"
+                  aria-required="true"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   type={showPassword ? 'text' : 'password'}
@@ -1134,6 +1142,7 @@ export default function VaultItemForm({
 
                       {error && (
                         <div
+                          ref={errorRef}
                           role="alert"
                           className="p-3 bg-danger/10 border border-danger/20 rounded-md animate-in fade-in mb-4"
                         >
@@ -1190,7 +1199,7 @@ export default function VaultItemForm({
                         form="vault-form"
                         isDisabled={
                           isSaving ||
-                          !name ||
+                          !name.trim() ||
                           ((accountType === 'Login' || accountType === 'Password') && !password) ||
                           (accountType === 'Secure Note' && !notes)
                         }

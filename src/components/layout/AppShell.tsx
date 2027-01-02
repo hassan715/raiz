@@ -670,6 +670,7 @@ export default function AppShell({
                       setNewVaultName(v);
                       setCreateError('');
                     }}
+                    isInvalid={!!createError}
                     className="w-full flex flex-col gap-1"
                   >
                     <Label className="text-sm font-medium text-text-muted">Vault Name *</Label>
@@ -677,6 +678,9 @@ export default function AppShell({
                       className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-[invalid]:border-danger"
                       placeholder="e.g., Work, Finance, Travel"
                     />
+                    <FieldError className="text-xs text-danger font-medium">
+                      <span role="alert">{createError}</span>
+                    </FieldError>
                   </TextField>
                   <TextField
                     value={newVaultDescription}
@@ -692,14 +696,6 @@ export default function AppShell({
                       rows={3}
                     />
                   </TextField>
-                  {createError && (
-                    <div
-                      role="alert"
-                      className="p-3 bg-danger/10 border border-danger/20 rounded-md"
-                    >
-                      <p className="text-sm text-danger font-medium">{createError}</p>
-                    </div>
-                  )}
                   <div className="pt-2 flex justify-end gap-3">
                     <Button
                       onPress={close}
@@ -755,10 +751,14 @@ export default function AppShell({
                       setEditVaultName(v);
                       setEditError('');
                     }}
+                    isInvalid={!!editError}
                     className="w-full flex flex-col gap-1"
                   >
                     <Label className="text-sm font-medium text-text-muted">Vault Name *</Label>
                     <Input className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-primary transition-colors data-[invalid]:border-danger" />
+                    <FieldError className="text-xs text-danger font-medium">
+                      <span role="alert">{editError}</span>
+                    </FieldError>
                   </TextField>
                   <TextField
                     value={editVaultDescription}
@@ -773,14 +773,6 @@ export default function AppShell({
                       rows={3}
                     />
                   </TextField>
-                  {editError && (
-                    <div
-                      role="alert"
-                      className="p-3 bg-danger/10 border border-danger/20 rounded-md"
-                    >
-                      <p className="text-sm text-danger font-medium">{editError}</p>
-                    </div>
-                  )}
                   <div className="pt-2 flex justify-end gap-3">
                     <Button
                       onPress={close}
@@ -822,7 +814,9 @@ export default function AppShell({
                   <Heading className="text-lg font-semibold">Delete Vault?</Heading>
                 </div>
                 <p className="text-sm text-text-main mb-6 leading-relaxed">
-                  This vault and its {vaultToDeleteItemCount} items will be permanently deleted.
+                  {vaultToDeleteItemCount === 0
+                    ? 'This empty vault will be permanently deleted.'
+                    : `This vault and its ${vaultToDeleteItemCount} ${vaultToDeleteItemCount === 1 ? 'item' : 'items'} will be permanently deleted.`}
                 </p>
                 <TextField
                   isRequired
@@ -838,12 +832,15 @@ export default function AppShell({
                     className="text-sm w-full px-3 py-2 bg-background border border-border rounded-md text-text-main outline-none focus-visible:border-danger transition-colors data-[invalid]:border-danger"
                     placeholder={vaultToDelete?.name}
                   />
-                  {deleteError && (
-                    <FieldError className="text-sm text-danger text-center">
-                      {deleteError}
-                    </FieldError>
-                  )}
                 </TextField>
+                {deleteError && (
+                  <div
+                    role="alert"
+                    className="-mt-3 mb-6 p-3 bg-danger/10 border border-danger/20 rounded-md"
+                  >
+                    <p className="text-sm text-danger font-medium">{deleteError}</p>
+                  </div>
+                )}
                 <div className="flex justify-end space-x-3">
                   <Button
                     onPress={close}

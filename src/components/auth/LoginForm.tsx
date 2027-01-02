@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { useVault } from '../../context/VaultContext';
 import { ArrowRight, Loader2, User, Check } from 'lucide-react';
@@ -11,6 +11,7 @@ export default function LoginForm() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [isRecovering, setIsRecovering] = useState(false);
   const [disableNetwork, setDisableNetwork] = useState(false);
+  const errorId = useId();
 
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,6 +49,7 @@ export default function LoginForm() {
         <div className="h-6 flex items-center justify-start w-full">
           {error && (
             <p
+              id={errorId}
               role="alert"
               className="text-xs text-danger font-medium animate-in fade-in duration-200 text-left"
             >
@@ -64,8 +66,15 @@ export default function LoginForm() {
           <input
             type="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setError('');
+            }}
             disabled={isProcessing}
+            aria-label="Password"
+            aria-invalid={!!error}
+            aria-describedby={error ? errorId : undefined}
+            autoComplete="current-password"
             className="w-full pl-4 pr-12 py-3 bg-surface border border-border rounded-lg text-sm text-text-main focus:outline-none focus:border-primary transition-colors disabled:opacity-50"
             placeholder="Enter your password"
             autoFocus

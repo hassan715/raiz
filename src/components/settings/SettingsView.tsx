@@ -47,6 +47,8 @@ import {
   Modal,
   Dialog,
   Heading,
+  FieldError,
+  Text,
 } from 'react-aria-components';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { getVersion, getName } from '@tauri-apps/api/app';
@@ -267,6 +269,11 @@ export default function SettingsView() {
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  // Which field a password-change error belongs to; 'form' errors show under the fields
+  const [pwdErrorField, setPwdErrorField] = useState<'current' | 'new' | 'confirm' | 'form'>(
+    'form'
+  );
   const [isChangingPwd, setIsChangingPwd] = useState(false);
   const [pwdMessage, setPwdMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
@@ -359,26 +366,50 @@ export default function SettingsView() {
     fetchData();
   }, []);
 
+  const showPwdError = (field: 'current' | 'new' | 'confirm' | 'form', text: string) => {
+    setPwdErrorField(field);
+    setPwdMessage({ type: 'error', text });
+  };
+
+  // Editing any password field clears the last message
+  const onPwdFieldChange = (setter: (v: string) => void) => (v: string) => {
+    setter(v);
+    setPwdMessage(null);
+  };
+
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword.length < 12) {
-      setPwdMessage({ type: 'error', text: 'New password must be at least 12 characters.' });
-      return;
+      return showPwdError('new', 'Use at least 12 characters.');
+    }
+    if (newPassword !== confirmNewPassword) {
+      return showPwdError('confirm', "Passwords don't match.");
+    }
+    if (newPassword === currentPassword) {
+      return showPwdError('new', 'Choose a password different from the current one.');
     }
     setIsChangingPwd(true);
     setPwdMessage(null);
     try {
       await invoke('change_master_password', { currentPassword, newPassword });
-      setPwdMessage({ type: 'success', text: 'Vault password updated successfully.' });
+      setPwdMessage({ type: 'success', text: 'Vault password changed.' });
       setCurrentPassword('');
       setNewPassword('');
+      setConfirmNewPassword('');
     } catch (error) {
-      const err = error as Error;
-      setPwdMessage({ type: 'error', text: err.toString() || 'Failed to change password.' });
+      const text = String(error);
+      if (text.startsWith('Incorrect current')) {
+        showPwdError('current', 'Current password is incorrect.');
+      } else {
+        showPwdError('form', text || "Couldn't change the password. Try again.");
+      }
     } finally {
       setIsChangingPwd(false);
     }
   };
+
+  const pwdFieldError = (field: 'current' | 'new' | 'confirm') =>
+    pwdMessage?.type === 'error' && pwdErrorField === field ? pwdMessage.text : null;
 
   const handleDeleteVault = async () => {
     if (deleteConfirmText !== 'DELETE') return;
@@ -826,7 +857,9 @@ export default function SettingsView() {
                     <TextField
                       isRequired
                       value={currentPassword}
-                      onChange={setCurrentPassword}
+                      onChange={onPwdFieldChange(setCurrentPassword)}
+                      isInvalid={!!pwdFieldError('current')}
+                      autoComplete="current-password"
                       className="flex flex-col gap-1 max-w-sm"
                     >
                       <Label className="text-xs font-medium text-text-muted">
@@ -834,24 +867,56 @@ export default function SettingsView() {
                       </Label>
                       <Input
                         type="password"
-                        className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus:outline-none focus:border-primary text-sm transition-colors"
+                        className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus:outline-none focus:border-primary text-sm transition-colors data-[invalid]:border-danger"
                       />
+                      <FieldError className="text-xs text-danger font-medium">
+                        <span role="alert">{pwdFieldError('current')}</span>
+                      </FieldError>
                     </TextField>
                     <TextField
                       isRequired
                       value={newPassword}
-                      onChange={setNewPassword}
+                      onChange={onPwdFieldChange(setNewPassword)}
+                      isInvalid={!!pwdFieldError('new')}
+                      autoComplete="new-password"
                       className="flex flex-col gap-1 max-w-sm"
                     >
                       <Label className="text-xs font-medium text-text-muted">New Password</Label>
                       <Input
                         type="password"
-                        placeholder="At least 12 characters"
-                        className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus:outline-none focus:border-primary text-sm transition-colors"
+                        className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus:outline-none focus:border-primary text-sm transition-colors data-[invalid]:border-danger"
                       />
+                      {pwdFieldError('new') ? (
+                        <FieldError className="text-xs text-danger font-medium">
+                          <span role="alert">{pwdFieldError('new')}</span>
+                        </FieldError>
+                      ) : (
+                        <Text slot="description" className="text-xs text-text-muted">
+                          At least 12 characters.
+                        </Text>
+                      )}
+                    </TextField>
+                    <TextField
+                      isRequired
+                      value={confirmNewPassword}
+                      onChange={onPwdFieldChange(setConfirmNewPassword)}
+                      isInvalid={!!pwdFieldError('confirm')}
+                      autoComplete="new-password"
+                      className="flex flex-col gap-1 max-w-sm"
+                    >
+                      <Label className="text-xs font-medium text-text-muted">
+                        Confirm New Password
+                      </Label>
+                      <Input
+                        type="password"
+                        className="w-full px-3 py-2 bg-background border border-border rounded-md text-text-main focus:outline-none focus:border-primary text-sm transition-colors data-[invalid]:border-danger"
+                      />
+                      <FieldError className="text-xs text-danger font-medium">
+                        <span role="alert">{pwdFieldError('confirm')}</span>
+                      </FieldError>
                     </TextField>
                   </div>
-                  {pwdMessage && (
+                  {pwdMessage && (pwdMessage.type === 'success' || pwdErrorField === 'form') && (
                     <div
                       role={pwdMessage.type === 'success' ? 'status' : 'alert'}
                       className={`p-3 border rounded-md text-sm font-medium max-w-sm ${pwdMessage.type === 'success' ? 'bg-success/10 border-success/20 text-success' : 'bg-danger/10 border-danger/20 text-danger'}`}
@@ -862,7 +927,9 @@ export default function SettingsView() {
                   <div className="pt-2">
                     <Button
                       type="submit"
-                      isDisabled={isChangingPwd || !currentPassword || !newPassword}
+                      isDisabled={
+                        isChangingPwd || !currentPassword || !newPassword || !confirmNewPassword
+                      }
                       className="flex justify-center items-center px-4 py-1.5 bg-background border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary/60 cursor-pointer w-fit"
                     >
                       {isChangingPwd ? (
