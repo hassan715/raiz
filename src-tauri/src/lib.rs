@@ -65,6 +65,13 @@ impl AppState {
         }
     }
 
+    /// Saves a changed vault: writes the file first, and updates the copy in memory only
+    /// if that worked, so the running app never shows a change that isn't on disk.
+    fn persist(&self, vault: &Vault, dek: &[u8; 32]) -> Result<(), String> {
+        update_vault(vault, dek, &self.file_path)?;
+        self.set_vault(vault)
+    }
+
     fn set_vault(&self, vault: &Vault) -> Result<(), String> {
         let vault_bytes = rmp_serde::to_vec(vault).map_err(|e| e.to_string())?;
         let (nonce, ciphertext) = crate::crypto::encrypt(&self.ram_key, &vault_bytes)?;
@@ -259,8 +266,8 @@ fn get_full_account(
 
         let dek_guard = state.dek.lock().unwrap();
         if let Some(dek) = dek_guard.as_ref() {
-            state.set_vault(&vault)?;
-            let _ = update_vault(&vault, dek, &state.file_path);
+            // Only records when the item was opened: not worth an error if it can't be saved
+            let _ = state.persist(&vault, dek);
         }
         Ok(cloned_account)
     } else {
@@ -295,8 +302,8 @@ fn copy_secret_to_clipboard(
 
             let dek_guard = state.dek.lock().unwrap();
             if let Some(dek) = dek_guard.as_ref() {
-                state.set_vault(&vault)?;
-                let _ = update_vault(&vault, dek, &state.file_path);
+                // Only records when the item was opened: not worth an error if it can't be saved
+                let _ = state.persist(&vault, dek);
             }
             Ok(())
         } else {
@@ -368,8 +375,7 @@ fn save_account(mut account: Account, state: tauri::State<'_, AppState>) -> Resu
             vault.accounts.push(account);
         }
 
-        state.set_vault(&vault)?;
-        update_vault(&vault, dek, &state.file_path)?;
+        state.persist(&vault, dek)?;
         Ok(())
     } else {
         Err("Vault is locked. Cannot save.".to_string())
@@ -404,8 +410,7 @@ fn delete_account(account_id: Uuid, state: tauri::State<'_, AppState>) -> Result
 
     if let Some(dek) = dek_guard.as_ref() {
         vault.accounts.retain(|a| a.id != account_id);
-        state.set_vault(&vault)?;
-        update_vault(&vault, dek, &state.file_path)?;
+        state.persist(&vault, dek)?;
         Ok(())
     } else {
         Err("Vault is locked.".to_string())
@@ -514,8 +519,7 @@ fn add_global_tag(tag: String, state: tauri::State<'_, AppState>) -> Result<(), 
         let clean_tag = tag.trim().to_string();
         if !clean_tag.is_empty() && !vault.tags.contains(&clean_tag) {
             vault.tags.push(clean_tag);
-            state.set_vault(&vault)?;
-            storage::update_vault(&vault, dek, &state.file_path)?;
+            state.persist(&vault, dek)?;
         }
         Ok(())
     } else {
@@ -531,8 +535,7 @@ fn delete_global_tag(tag: String, state: tauri::State<'_, AppState>) -> Result<(
 
     if let Some(dek) = dek_guard.as_ref() {
         vault.tags.retain(|t| t != &tag);
-        state.set_vault(&vault)?;
-        storage::update_vault(&vault, dek, &state.file_path)?;
+        state.persist(&vault, dek)?;
         Ok(())
     } else {
         Err("Vault is locked.".to_string())
@@ -563,8 +566,7 @@ fn create_inner_vault(
         };
 
         vault.add_inner_vault(&name, desc_opt)?;
-        state.set_vault(&vault)?;
-        crate::storage::update_vault(&vault, dek, &state.file_path)?;
+        state.persist(&vault, dek)?;
         Ok(())
     } else {
         Err("Vault is locked.".to_string())
@@ -587,8 +589,7 @@ fn edit_inner_vault(
         let desc_opt = description.filter(|d| !d.trim().is_empty());
 
         vault.update_inner_vault(uuid, &name, desc_opt)?;
-        state.set_vault(&vault)?;
-        crate::storage::update_vault(&vault, dek, &state.file_path)?;
+        state.persist(&vault, dek)?;
         Ok(())
     } else {
         Err("Vault is locked.".to_string())
@@ -604,8 +605,7 @@ fn delete_inner_vault(id: String, state: tauri::State<'_, AppState>) -> Result<(
 
     if let Some(dek) = dek_guard.as_ref() {
         vault.delete_inner_vault(uuid)?;
-        state.set_vault(&vault)?;
-        crate::storage::update_vault(&vault, dek, &state.file_path)?;
+        state.persist(&vault, dek)?;
         Ok(())
     } else {
         Err("Vault is locked.".to_string())
@@ -628,8 +628,7 @@ fn update_profile_name(new_name: String, state: tauri::State<'_, AppState>) -> R
         let clean_name = new_name.trim().to_string();
         if !clean_name.is_empty() {
             vault.profile_name = clean_name;
-            state.set_vault(&vault)?;
-            storage::update_vault(&vault, dek, &state.file_path)?;
+            state.persist(&vault, dek)?;
         }
         Ok(())
     } else {
@@ -650,8 +649,7 @@ fn move_account_to_vault(
     if let Some(dek) = dek_guard.as_ref() {
         if let Some(account) = vault.accounts.iter_mut().find(|a| a.id == account_id) {
             account.vault_id = Some(new_vault_id);
-            state.set_vault(&vault)?;
-            crate::storage::update_vault(&vault, dek, &state.file_path)?;
+            state.persist(&vault, dek)?;
             Ok(())
         } else {
             Err("Account not found in active memory.".to_string())
@@ -703,8 +701,7 @@ fn update_accessed_at(account_id: Uuid, state: tauri::State<'_, AppState>) -> Re
                 .as_millis() as u64;
 
             account.metadata.accessed_at = now;
-            state.set_vault(&vault)?;
-            update_vault(&vault, dek, &state.file_path)?;
+            state.persist(&vault, dek)?;
             Ok(())
         } else {
             Err("Account not found.".to_string())
@@ -811,6 +808,26 @@ mod tests {
             parent_data.exists(),
             "The .raiz/data directory should exist on the filesystem after resolution"
         );
+    }
+
+    #[test]
+    fn persist_leaves_memory_unchanged_when_the_write_fails() {
+        let state = AppState {
+            encrypted_vault_ram: Mutex::new(None),
+            ram_key: [7; 32],
+            dek: Mutex::new(Some([9; 32])),
+            file_path: String::new(),
+        };
+        let before = Vault::new();
+        state.set_vault(&before).unwrap();
+
+        // No vault file at this path, so the write fails
+        let mut changed = before.clone();
+        changed.add_inner_vault("Work", None).unwrap();
+        assert!(state.persist(&changed, &[9; 32]).is_err());
+
+        let in_memory = state.get_vault().unwrap();
+        assert_eq!(in_memory.vaults.len(), before.vaults.len());
     }
 
     #[test]
