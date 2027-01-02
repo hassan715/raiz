@@ -724,7 +724,7 @@ export default function VaultItemDetail({
                                       ? `Copy recovery code ${idx + 1}: ${codeString}`
                                       : `Recovery code ${idx + 1}, hidden`
                                 }
-                                className={`flex-1 min-w-0 text-sm font-mono p-2.5 rounded-lg text-left transition-colors border flex items-center justify-between outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                                className={`flex-1 min-w-0 text-sm font-mono p-2.5 rounded-lg text-left transition-colors border flex items-center justify-between outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring ${
                                   rc.is_used
                                     ? 'bg-surface border-transparent text-text-muted line-through opacity-40 cursor-not-allowed'
                                     : 'bg-background border-border text-text-main hover:border-primary hover:text-primary cursor-pointer'
@@ -737,7 +737,7 @@ export default function VaultItemDetail({
                               </Button>
                               <Button
                                 onPress={() => toggleRecoveryCode(idx)}
-                                className={`p-2.5 border rounded-lg transition-colors shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                                className={`p-2.5 border rounded-lg transition-colors shrink-0 outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring ${
                                   rc.is_used
                                     ? 'bg-primary-solid border-primary-solid text-white'
                                     : 'bg-background border-border text-text-muted hover:border-primary hover:text-primary'
@@ -877,7 +877,7 @@ export default function VaultItemDetail({
                     isDisabled={
                       isUpdating || account.vault_id === '00000000-0000-0000-0000-000000000000'
                     }
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border ${account.vault_id === '00000000-0000-0000-0000-000000000000' ? 'bg-primary/5 border-primary text-primary cursor-default' : 'bg-background border-border text-text-main hover:border-primary/50 hover:text-primary cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring'}`}
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border ${account.vault_id === '00000000-0000-0000-0000-000000000000' ? 'bg-primary/5 border-primary text-primary cursor-default' : 'bg-background border-border text-text-main hover:border-primary/50 hover:text-primary cursor-pointer outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring'}`}
                   >
                     <span className="flex items-center">
                       <Folder className="w-4 h-4 mr-3 shrink-0" /> Personal (Default)
@@ -897,7 +897,7 @@ export default function VaultItemDetail({
                           key={vault.id}
                           onPress={() => handleMoveToVault(vault.id)}
                           isDisabled={isUpdating || isCurrent}
-                          className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border ${isCurrent ? 'bg-primary/5 border-primary text-primary cursor-default' : 'bg-background border-border text-text-main hover:border-primary/50 hover:text-primary cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring'}`}
+                          className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border ${isCurrent ? 'bg-primary/5 border-primary text-primary cursor-default' : 'bg-background border-border text-text-main hover:border-primary/50 hover:text-primary cursor-pointer outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring'}`}
                         >
                           <span className="flex items-center truncate pr-2">
                             <Folder className="w-4 h-4 mr-3 shrink-0" />

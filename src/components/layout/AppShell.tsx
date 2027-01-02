@@ -491,7 +491,7 @@ export default function AppShell({
                   aria-current={
                     activeView === 'vaults' && selectedVaultId === vault.id ? 'page' : undefined
                   }
-                  className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring ${
                     activeView === 'vaults' && selectedVaultId === vault.id
                       ? 'bg-primary-muted text-primary'
                       : 'text-text-muted hover:bg-surface hover:text-text-main'
@@ -535,7 +535,7 @@ export default function AppShell({
                           setSelectedVaultId(null);
                           setSelectedTag(tag); // Set active tag!
                         }}
-                        className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                        className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring ${
                           isSelected
                             ? 'bg-primary-muted text-primary'
                             : 'text-text-muted hover:bg-surface hover:text-text-main'
@@ -602,14 +602,14 @@ export default function AppShell({
           <button
             role="menuitem"
             onClick={openEditModal}
-            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-primary/10 focus-visible:bg-primary/10 outline-none rounded-md transition-colors"
+            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-primary/10 keyboard-focus:bg-primary/10 outline-none rounded-md transition-colors"
           >
             Edit Details
           </button>
           <button
             role="menuitem"
             onClick={openDeleteModal}
-            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-primary/10 focus-visible:bg-primary/10 outline-none rounded-md transition-colors"
+            className="w-full text-left px-2 py-1.5 text-sm text-text-main hover:bg-primary/10 keyboard-focus:bg-primary/10 outline-none rounded-md transition-colors"
           >
             Delete Vault
           </button>

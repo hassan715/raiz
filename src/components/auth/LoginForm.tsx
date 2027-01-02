@@ -111,7 +111,7 @@ export default function LoginForm() {
                 className="sr-only peer"
               />
               <div
-                className={`w-4 h-4 rounded border flex items-center justify-center mr-2.5 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring
+                className={`w-4 h-4 rounded border flex items-center justify-center mr-2.5 transition-colors peer-keyboard-focus:outline-2 peer-keyboard-focus:outline-offset-2 peer-keyboard-focus:outline-ring
                 ${disableNetwork ? 'bg-primary-solid border-primary-solid' : 'bg-surface border-border'}`}
               >
                 {disableNetwork && (

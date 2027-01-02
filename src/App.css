@@ -2,6 +2,10 @@
 /* Enter/exit animation utilities (animate-in, fade-in, zoom-in-95, slide-in-from-*) */
 @import 'tw-animate-css';
 
+/* Focus while the keyboard is in use (src/utils/focus.ts sets data-keyboard) */
+@custom-variant keyboard-focus (:root[data-keyboard] &:focus);
+@custom-variant peer-keyboard-focus (:root[data-keyboard] .peer:focus ~ &);
+
 @theme {
   /* Map Tailwind classes to our dynamic CSS variables */
   /* Primary: text, borders, rings and tints. primary-strong is its hover for text. */
@@ -117,8 +121,8 @@
       color 0.2s ease;
   }
 
-  /* Clean default focus outline for keyboard navigation */
-  *:focus-visible {
+  /* Default focus outline while the keyboard is in use (see src/utils/focus.ts) */
+  :root[data-keyboard] *:focus {
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }

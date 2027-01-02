@@ -146,7 +146,7 @@ const ShortcutField = ({
       {value && (
         <Button
           onPress={() => onChange('')}
-          className="absolute right-2 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-main outline-none focus-visible:ring-2 focus-visible:ring-ring flex items-center justify-center bg-text-muted/20 hover:bg-text-muted/40 rounded-full p-0.5 transition-colors"
+          className="absolute right-2 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-main outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring flex items-center justify-center bg-text-muted/20 hover:bg-text-muted/40 rounded-full p-0.5 transition-colors"
           aria-label="Clear shortcut"
         >
           <X className="w-3 h-3" />
@@ -468,7 +468,7 @@ export default function SettingsView() {
             <Tab
               id="general"
               className={({ isSelected }) =>
-                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer ${
+                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer ${
                   isSelected
                     ? 'bg-primary/10 text-primary'
                     : 'text-text-muted hover:bg-surface-hover hover:text-text-main'
@@ -480,7 +480,7 @@ export default function SettingsView() {
             <Tab
               id="appearance"
               className={({ isSelected }) =>
-                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer ${
+                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer ${
                   isSelected
                     ? 'bg-primary/10 text-primary'
                     : 'text-text-muted hover:bg-surface-hover hover:text-text-main'
@@ -492,7 +492,7 @@ export default function SettingsView() {
             <Tab
               id="security"
               className={({ isSelected }) =>
-                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer ${
+                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer ${
                   isSelected
                     ? 'bg-primary/10 text-primary'
                     : 'text-text-muted hover:bg-surface-hover hover:text-text-main'
@@ -504,7 +504,7 @@ export default function SettingsView() {
             <Tab
               id="privacy"
               className={({ isSelected }) =>
-                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer ${
+                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer ${
                   isSelected
                     ? 'bg-primary/10 text-primary'
                     : 'text-text-muted hover:bg-surface-hover hover:text-text-main'
@@ -517,7 +517,7 @@ export default function SettingsView() {
             <Tab
               id="advanced"
               className={({ isSelected }) =>
-                `relative mt-3.5 before:content-[''] before:absolute before:-top-[7px] before:left-1 before:right-1 before:h-px before:bg-border before:opacity-50 w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer ${
+                `relative mt-3.5 before:content-[''] before:absolute before:-top-[7px] before:left-1 before:right-1 before:h-px before:bg-border before:opacity-50 w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer ${
                   isSelected
                     ? 'bg-primary/10 text-primary'
                     : 'text-text-muted hover:bg-surface-hover hover:text-text-main'
@@ -529,7 +529,7 @@ export default function SettingsView() {
             <Tab
               id="about"
               className={({ isSelected }) =>
-                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer ${
+                `w-full flex items-center px-3 py-2.5 rounded-md transition-colors text-sm font-medium outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer ${
                   isSelected
                     ? 'bg-primary/10 text-primary'
                     : 'text-text-muted hover:bg-surface-hover hover:text-text-main'
@@ -571,7 +571,7 @@ export default function SettingsView() {
                     }}
                     aria-label="Tray action"
                   >
-                    <Button className="flex items-center justify-between min-w-[240px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+                    <Button className="flex items-center justify-between min-w-[240px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer">
                       <SelectValue />
                       <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                     </Button>
@@ -623,7 +623,7 @@ export default function SettingsView() {
                     }}
                     aria-label="Default Vault"
                   >
-                    <Button className="flex items-center justify-between min-w-[200px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+                    <Button className="flex items-center justify-between min-w-[200px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer">
                       <SelectValue />
                       <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                     </Button>
@@ -672,7 +672,7 @@ export default function SettingsView() {
                   onSelectionChange={(k) => setTheme(k as 'light' | 'dark' | 'system')}
                   aria-label="Theme Selection"
                 >
-                  <Button className="flex items-center justify-between min-w-[160px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+                  <Button className="flex items-center justify-between min-w-[160px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer">
                     <SelectValue />
                     <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                   </Button>
@@ -697,7 +697,7 @@ export default function SettingsView() {
                   <div className="flex items-center bg-background border border-border rounded-md overflow-hidden">
                     <Button
                       onPress={() => updateZoom(zoomLevel - 10)}
-                      className="p-1.5 text-text-muted hover:bg-surface hover:text-text-main transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset cursor-pointer"
+                      className="p-1.5 text-text-muted hover:bg-surface hover:text-text-main transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring keyboard-focus:ring-inset cursor-pointer"
                       aria-label="Zoom Out"
                     >
                       <Minus className="w-4 h-4" />
@@ -707,7 +707,7 @@ export default function SettingsView() {
                     </span>
                     <Button
                       onPress={() => updateZoom(zoomLevel + 10)}
-                      className="p-1.5 text-text-muted hover:bg-surface hover:text-text-main transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset cursor-pointer"
+                      className="p-1.5 text-text-muted hover:bg-surface hover:text-text-main transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring keyboard-focus:ring-inset cursor-pointer"
                       aria-label="Zoom In"
                     >
                       <Plus className="w-4 h-4" />
@@ -716,7 +716,7 @@ export default function SettingsView() {
                   <Button
                     onPress={() => updateZoom(100)}
                     isDisabled={zoomLevel === 100}
-                    className="px-3 py-1.5 text-sm font-medium text-text-main bg-background border border-border rounded-md hover:bg-surface-hover disabled:opacity-50 transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+                    className="px-3 py-1.5 text-sm font-medium text-text-main bg-background border border-border rounded-md hover:bg-surface-hover disabled:opacity-50 transition-colors outline-none cursor-pointer keyboard-focus:ring-2 keyboard-focus:ring-ring"
                   >
                     Reset to Default
                   </Button>
@@ -754,7 +754,7 @@ export default function SettingsView() {
                 <span className="text-sm text-text-muted font-medium">({activePreset})</span>
                 <Button
                   onPress={handleOpenPresetModal}
-                  className="ml-auto px-4 py-1.5 bg-background border border-border text-primary text-sm font-medium rounded-md hover:bg-primary/5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                  className="ml-auto px-4 py-1.5 bg-background border border-border text-primary text-sm font-medium rounded-md hover:bg-primary/5 transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer"
                 >
                   Choose preset
                 </Button>
@@ -785,7 +785,7 @@ export default function SettingsView() {
                       onSelectionChange={(k) => updateLockTimeout(Number(k))}
                       aria-label="Auto-lock timeout"
                     >
-                      <Button className="flex items-center justify-between min-w-[120px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+                      <Button className="flex items-center justify-between min-w-[120px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer">
                         <SelectValue />
                         <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                       </Button>
@@ -929,7 +929,7 @@ export default function SettingsView() {
                       isDisabled={
                         isChangingPwd || !currentPassword || !newPassword || !confirmNewPassword
                       }
-                      className="flex justify-center items-center px-4 py-1.5 bg-background border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer w-fit"
+                      className="flex justify-center items-center px-4 py-1.5 bg-background border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors disabled:opacity-50 outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer w-fit"
                     >
                       {isChangingPwd ? (
                         <>
@@ -1018,7 +1018,7 @@ export default function SettingsView() {
                     }}
                     aria-label="Release channel"
                   >
-                    <Button className="flex items-center justify-between min-w-[140px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+                    <Button className="flex items-center justify-between min-w-[140px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer">
                       <SelectValue />
                       <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                     </Button>
@@ -1047,7 +1047,7 @@ export default function SettingsView() {
                   }}
                   aria-label="Language"
                 >
-                  <Button className="flex items-center justify-between min-w-[180px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+                  <Button className="flex items-center justify-between min-w-[180px] px-3 py-1.5 bg-background border border-border rounded-md text-text-main text-sm outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer">
                     <SelectValue />
                     <ChevronDown className="w-4 h-4 text-text-muted opacity-70 shrink-0 ml-2" />
                   </Button>
@@ -1067,7 +1067,7 @@ export default function SettingsView() {
                 {!showDeleteConfirm && (
                   <Button
                     onPress={() => setShowDeleteConfirm(true)}
-                    className="px-4 py-1.5 bg-background border border-danger text-danger text-sm font-medium rounded-md hover:bg-danger/5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-danger cursor-pointer"
+                    className="px-4 py-1.5 bg-background border border-danger text-danger text-sm font-medium rounded-md hover:bg-danger/5 transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-danger cursor-pointer"
                   >
                     Reset Raiz
                   </Button>
@@ -1202,7 +1202,7 @@ export default function SettingsView() {
 
               <Button
                 onPress={handleCheckForUpdates}
-                className="col-start-2 row-start-2 justify-self-end self-center px-4 py-1.5 bg-background border border-border text-primary text-sm font-medium rounded-md hover:bg-primary/5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer whitespace-nowrap"
+                className="col-start-2 row-start-2 justify-self-end self-center px-4 py-1.5 bg-background border border-border text-primary text-sm font-medium rounded-md hover:bg-primary/5 transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring cursor-pointer whitespace-nowrap"
               >
                 Check for Updates
               </Button>
@@ -1272,7 +1272,7 @@ export default function SettingsView() {
                         <Button
                           key={key}
                           onPress={() => setPreviewPreset(key)}
-                          className={`p-3 rounded-xl border-2 transition-all cursor-pointer relative flex flex-col text-left outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                          className={`p-3 rounded-xl border-2 transition-all cursor-pointer relative flex flex-col text-left outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring ${
                             isSelected
                               ? 'bg-primary/5 border-primary shadow-sm'
                               : 'bg-background border-border hover:border-primary/40'
@@ -1389,13 +1389,13 @@ export default function SettingsView() {
                 <div className="p-4 border-t border-border bg-surface flex flex-col space-y-2.5 shrink-0">
                   <Button
                     onPress={applySelectedPreset}
-                    className="w-full flex justify-center py-2 bg-primary-solid text-white text-sm font-medium rounded-md hover:bg-primary-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+                    className="w-full flex justify-center py-2 bg-primary-solid text-white text-sm font-medium rounded-md hover:bg-primary-hover transition-colors outline-none cursor-pointer keyboard-focus:ring-2 keyboard-focus:ring-ring"
                   >
                     Update settings
                   </Button>
                   <Button
                     onPress={close}
-                    className="w-full flex justify-center py-2 bg-background border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+                    className="w-full flex justify-center py-2 bg-background border border-border text-text-main text-sm font-medium rounded-md hover:bg-surface-hover transition-colors outline-none cursor-pointer keyboard-focus:ring-2 keyboard-focus:ring-ring"
                   >
                     Keep existing settings
                   </Button>

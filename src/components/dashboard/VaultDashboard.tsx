@@ -276,7 +276,7 @@ export default function VaultDashboard({
             <MenuTrigger>
               <Button
                 aria-label="Filter items by type"
-                className="flex items-center gap-1.5 px-2 py-1.5 rounded-md text-sm font-semibold text-text-main hover:bg-text-main/5 transition-colors outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring"
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded-md text-sm font-semibold text-text-main hover:bg-text-main/5 transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring"
               >
                 <Filter className="w-4 h-4 text-text-muted" />
                 <span>{typeFilter === 'All' ? 'All Types' : typeFilter}</span>
@@ -313,7 +313,7 @@ export default function VaultDashboard({
             <MenuTrigger>
               <Button
                 aria-label="Sort items"
-                className="p-1.5 rounded-md text-text-muted hover:bg-text-main/10 hover:text-text-main transition-colors outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring"
+                className="p-1.5 rounded-md text-text-muted hover:bg-text-main/10 hover:text-text-main transition-colors outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring"
               >
                 <ArrowUpDown className="w-4 h-4" />
               </Button>
@@ -429,7 +429,7 @@ export default function VaultDashboard({
                     tabIndex={isTabStop ? 0 : -1}
                     data-account-id={account.id}
                     onClick={() => setSelectedAccount(account)}
-                    className={`group relative p-2.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    className={`group relative p-2.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between outline-none keyboard-focus:ring-2 keyboard-focus:ring-ring ${
                       isSelected
                         ? 'bg-primary/5 border-primary ring-0 ring-ring shadow-sm'
                         : 'bg-surface border-border hover:border-primary/50'
